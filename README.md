@@ -1,5 +1,7 @@
 # Agent Storefront
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-roamloop-agent-storefront-96803487/badge.svg)](https://www.tensorblock.co/mcp/servers/github-roamloop-agent-storefront-96803487)
+
 <!-- mcp-name: io.github.roamloop/agent-storefront -->
 
 [**Try Agent Storefront in your browser →**](https://roamloop.github.io/storefront/) · [**中文交互试算台 →**](https://roamloop.github.io/storefront/#zh) · [Six-shop field study](BENCHMARK_2026_12.md)
