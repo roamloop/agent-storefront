@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.roamloop/agent-storefront",
+  "title": "Agent Storefront",
+  "description": "Search a sample catalog and simulate local checkout with shipping, discounts and tax.",
+  "repository": {
+    "url": "https://github.com/roamloop/agent-storefront",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "agent-storefront",
+      "version": "0.2.0",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [
+        { "type": "positional", "value": "mcp", "isRequired": true }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Agent Storefront
 
+<!-- mcp-name: io.github.roamloop/agent-storefront -->
+
 [**Try Agent Storefront in your browser →**](https://roamloop.github.io/storefront/) · [**中文交互试算台 →**](https://roamloop.github.io/storefront/#zh) · [Six-shop field study](BENCHMARK_2026_12.md)
 
 Can a shopping agent quote the right variant, including delivery and tax? Give it a product table, change one option, and compare the receipt with what your shop would charge.
