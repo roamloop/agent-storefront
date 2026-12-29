@@ -1,0 +1,518 @@
+[
+  {
+    "store_name": "www.allbirds.com",
+    "base_url": "https://www.allbirds.com",
+    "scanned_at_utc": "2026-12-29T05:34:00+00:00",
+    "user_agent": "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)",
+    "robots": {
+      "path": "/robots.txt",
+      "http_status": 200,
+      "ms": 1223,
+      "media": "text/plain",
+      "outcome": "matched",
+      "size": 2301,
+      "sha256": "8cad5d1b947e20d43ae684342acda0b56d5cbfabd9c45f10687caae8213c590b"
+    },
+    "documents": {
+      "ucp": {
+        "path": "/.well-known/ucp",
+        "http_status": 200,
+        "ms": 1890,
+        "media": "application/json",
+        "outcome": "matched",
+        "size": 6485,
+        "sha256": "5ea803e025185c55778a20e1f018d8221ff20cef581aab8be9bcc85c7f3604ac"
+      },
+      "acp": {
+        "path": "/.well-known/acp.json",
+        "http_status": 404,
+        "ms": 1384,
+        "media": "application/json",
+        "outcome": "not_found"
+      },
+      "mcp_index": {
+        "path": "/.well-known/mcp.json",
+        "http_status": 404,
+        "ms": 1470,
+        "media": "application/json",
+        "outcome": "not_found"
+      },
+      "llms": {
+        "path": "/llms.txt",
+        "http_status": 200,
+        "ms": 2880,
+        "media": "text/markdown",
+        "outcome": "matched",
+        "size": 5793,
+        "sha256": "395540becefdea073dd165a413b1ad2845fff0157c8abe6260ba8ebd3747e8fd"
+      },
+      "products": {
+        "path": "/products.json?limit=5",
+        "http_status": 200,
+        "ms": 3873,
+        "media": "application/json",
+        "outcome": "matched",
+        "size": 34946,
+        "sha256": "79d3197eb5cc9f8150d30be859297a7037bbd51e12cf62b7a6092fa1906eab3d"
+      }
+    },
+    "source_type": "shopify_products_json",
+    "ucp_transports": [
+      "mcp"
+    ],
+    "ucp_version": "2026-08-25",
+    "live_probe": true,
+    "products_found": 5,
+    "variants_found": 59,
+    "stock_and_price": 59,
+    "priced_available_with_currency": 0,
+    "currency": null,
+    "evidence": {
+      "ucp": true,
+      "acp_draft": false,
+      "mcp": true,
+      "catalog": true,
+      "llms": true,
+      "inventory": true
+    },
+    "weights": {
+      "ucp": 30,
+      "acp_draft": 25,
+      "mcp": 20,
+      "catalog": 15,
+      "llms": 5,
+      "inventory": 5
+    },
+    "confirmed_points": 75,
+    "elapsed_ms": 18010
+  },
+  {
+    "store_name": "www.gymshark.com",
+    "base_url": "https://www.gymshark.com",
+    "scanned_at_utc": "2026-12-29T05:34:00+00:00",
+    "user_agent": "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)",
+    "robots": {
+      "path": "/robots.txt",
+      "http_status": 200,
+      "ms": 1991,
+      "media": "text/plain",
+      "outcome": "matched",
+      "size": 3123,
+      "sha256": "8b1027003bcdd5e1bb392d057f6cb818939c109df42b6270ca03a9384c29fe82"
+    },
+    "documents": {
+      "ucp": {
+        "path": "/.well-known/ucp",
+        "http_status": 404,
+        "ms": 2326,
+        "media": "text/html",
+        "outcome": "not_found"
+      },
+      "acp": {
+        "path": "/.well-known/acp.json",
+        "http_status": 404,
+        "ms": 2241,
+        "media": "text/html",
+        "outcome": "not_found"
+      },
+      "mcp_index": {
+        "path": "/.well-known/mcp.json",
+        "http_status": 404,
+        "ms": 1636,
+        "media": "text/html",
+        "outcome": "not_found"
+      },
+      "llms": {
+        "path": "/llms.txt",
+        "http_status": 404,
+        "ms": 3009,
+        "media": "text/html",
+        "outcome": "not_found"
+      },
+      "products": {
+        "path": "/products.json?limit=5",
+        "http_status": 403,
+        "ms": 1624,
+        "media": "text/html",
+        "outcome": "blocked"
+      },
+      "home": {
+        "path": "/",
+        "http_status": null,
+        "ms": 0,
+        "media": "",
+        "outcome": "stopped"
+      }
+    },
+    "source_type": "none",
+    "ucp_transports": [],
+    "live_probe": true,
+    "products_found": 0,
+    "variants_found": 0,
+    "stock_and_price": 0,
+    "priced_available_with_currency": 0,
+    "currency": null,
+    "evidence": {
+      "ucp": false,
+      "acp_draft": false,
+      "mcp": false,
+      "catalog": false,
+      "llms": false,
+      "inventory": false
+    },
+    "weights": {
+      "ucp": 30,
+      "acp_draft": 25,
+      "mcp": 20,
+      "catalog": 15,
+      "llms": 5,
+      "inventory": 5
+    },
+    "confirmed_points": 0,
+    "elapsed_ms": 18435
+  },
+  {
+    "store_name": "www.brooklinen.com",
+    "base_url": "https://www.brooklinen.com",
+    "scanned_at_utc": "2026-12-29T05:34:00+00:00",
+    "user_agent": "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)",
+    "robots": {
+      "path": "/robots.txt",
+      "http_status": 200,
+      "ms": 3815,
+      "media": "text/plain",
+      "outcome": "matched",
+      "size": 3716,
+      "sha256": "2ffd5dcf7176e103664ad3b66f85704267d269d2a532dedd431f515259f919ea"
+    },
+    "documents": {
+      "ucp": {
+        "path": "/.well-known/ucp",
+        "http_status": 200,
+        "ms": 1809,
+        "media": "application/json",
+        "outcome": "matched",
+        "size": 6480,
+        "sha256": "1ff009197f1602ef77e1ad4a6b294425cbe0dc9bac514958bcac8502a80d560d"
+      },
+      "acp": {
+        "path": "/.well-known/acp.json",
+        "http_status": 404,
+        "ms": 1281,
+        "media": "application/json",
+        "outcome": "not_found"
+      },
+      "mcp_index": {
+        "path": "/.well-known/mcp.json",
+        "http_status": 404,
+        "ms": 1660,
+        "media": "application/json",
+        "outcome": "not_found"
+      },
+      "llms": {
+        "path": "/llms.txt",
+        "http_status": 200,
+        "ms": 1576,
+        "media": "text/markdown",
+        "outcome": "matched",
+        "size": 5736,
+        "sha256": "c2dace605d5f98b0bbdb7eded74407c4c3145acb86c38ceb50e4193e1ebc29c5"
+      },
+      "products": {
+        "path": "/products.json?limit=5",
+        "http_status": 200,
+        "ms": 1321,
+        "media": "application/json",
+        "outcome": "matched",
+        "size": 32672,
+        "sha256": "34ceee44ae71034f44b92896c8a181b39acc8d433933501bda9286824b52d011"
+      }
+    },
+    "source_type": "shopify_products_json",
+    "ucp_transports": [
+      "mcp"
+    ],
+    "ucp_version": "2026-08-25",
+    "live_probe": true,
+    "products_found": 5,
+    "variants_found": 11,
+    "stock_and_price": 11,
+    "priced_available_with_currency": 0,
+    "currency": null,
+    "evidence": {
+      "ucp": true,
+      "acp_draft": false,
+      "mcp": true,
+      "catalog": true,
+      "llms": true,
+      "inventory": true
+    },
+    "weights": {
+      "ucp": 30,
+      "acp_draft": 25,
+      "mcp": 20,
+      "catalog": 15,
+      "llms": 5,
+      "inventory": 5
+    },
+    "confirmed_points": 75,
+    "elapsed_ms": 16670
+  },
+  {
+    "store_name": "www.glossier.com",
+    "base_url": "https://www.glossier.com",
+    "scanned_at_utc": "2026-12-29T05:34:17+00:00",
+    "user_agent": "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)",
+    "robots": {
+      "path": "/robots.txt",
+      "http_status": 200,
+      "ms": 2391,
+      "media": "text/plain",
+      "outcome": "matched",
+      "size": 3714,
+      "sha256": "6cdd0ab87e344bfab2318e14061ef97f5b8833f7927c504307012abb079afc27"
+    },
+    "documents": {
+      "ucp": {
+        "path": "/.well-known/ucp",
+        "http_status": 200,
+        "ms": 1049,
+        "media": "application/json",
+        "outcome": "matched",
+        "size": 6494,
+        "sha256": "d8152e4d3aee8b048068fe2110d677537d536e624d6cc90854e49f481b2e6224"
+      },
+      "acp": {
+        "path": "/.well-known/acp.json",
+        "http_status": 404,
+        "ms": 1471,
+        "media": "application/json",
+        "outcome": "not_found"
+      },
+      "mcp_index": {
+        "path": "/.well-known/mcp.json",
+        "http_status": 404,
+        "ms": 1296,
+        "media": "application/json",
+        "outcome": "not_found"
+      },
+      "llms": {
+        "path": "/llms.txt",
+        "http_status": 200,
+        "ms": 1189,
+        "media": "text/markdown",
+        "outcome": "matched",
+        "size": 5720,
+        "sha256": "81f2d7ec2e00f5068b848ebfbf9eff9ba1d3485d8663f608754fa78fb4999c63"
+      },
+      "products": {
+        "path": "/products.json?limit=5",
+        "http_status": 200,
+        "ms": 1496,
+        "media": "application/json",
+        "outcome": "matched",
+        "size": 14113,
+        "sha256": "f8f40a2927080b9a60a5332d114f0acf6d40b9542a32155e0b914ce4a4d7b2f2"
+      }
+    },
+    "source_type": "shopify_products_json",
+    "ucp_transports": [
+      "mcp"
+    ],
+    "ucp_version": "2026-08-25",
+    "live_probe": true,
+    "products_found": 5,
+    "variants_found": 6,
+    "stock_and_price": 6,
+    "priced_available_with_currency": 0,
+    "currency": null,
+    "evidence": {
+      "ucp": true,
+      "acp_draft": false,
+      "mcp": true,
+      "catalog": true,
+      "llms": true,
+      "inventory": true
+    },
+    "weights": {
+      "ucp": 30,
+      "acp_draft": 25,
+      "mcp": 20,
+      "catalog": 15,
+      "llms": 5,
+      "inventory": 5
+    },
+    "confirmed_points": 75,
+    "elapsed_ms": 14024
+  },
+  {
+    "store_name": "ruggable.com",
+    "base_url": "https://ruggable.com",
+    "scanned_at_utc": "2026-12-29T05:34:18+00:00",
+    "user_agent": "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)",
+    "robots": {
+      "path": "/robots.txt",
+      "http_status": 200,
+      "ms": 2038,
+      "media": "text/plain",
+      "outcome": "matched",
+      "size": 3206,
+      "sha256": "744cb999842e52126ffb00ae19afa04893eb81671e8a304ca75e5589756d3de1"
+    },
+    "documents": {
+      "ucp": {
+        "path": "/.well-known/ucp",
+        "http_status": 404,
+        "ms": 1433,
+        "media": "text/html",
+        "outcome": "not_found"
+      },
+      "acp": {
+        "path": "/.well-known/acp.json",
+        "http_status": 404,
+        "ms": 2041,
+        "media": "text/html",
+        "outcome": "not_found"
+      },
+      "mcp_index": {
+        "path": "/.well-known/mcp.json",
+        "http_status": 404,
+        "ms": 1897,
+        "media": "text/html",
+        "outcome": "not_found"
+      },
+      "llms": {
+        "path": "/llms.txt",
+        "http_status": 404,
+        "ms": 1438,
+        "media": "text/html",
+        "outcome": "not_found"
+      },
+      "products": {
+        "path": "/products.json?limit=5",
+        "http_status": 404,
+        "ms": 2280,
+        "media": "text/html",
+        "outcome": "not_found"
+      },
+      "home": {
+        "path": "/",
+        "http_status": 200,
+        "ms": 835,
+        "media": "text/markdown",
+        "outcome": "other_content",
+        "size": 3105,
+        "sha256": "e47d18fa44be6e0c2c539fb40bfae381d1745f754381effd643e2bfdc98aa06f"
+      }
+    },
+    "source_type": "none",
+    "ucp_transports": [],
+    "live_probe": true,
+    "products_found": 0,
+    "variants_found": 0,
+    "stock_and_price": 0,
+    "priced_available_with_currency": 0,
+    "currency": null,
+    "evidence": {
+      "ucp": false,
+      "acp_draft": false,
+      "mcp": false,
+      "catalog": false,
+      "llms": false,
+      "inventory": false
+    },
+    "weights": {
+      "ucp": 30,
+      "acp_draft": 25,
+      "mcp": 20,
+      "catalog": 15,
+      "llms": 5,
+      "inventory": 5
+    },
+    "confirmed_points": 0,
+    "elapsed_ms": 18106
+  },
+  {
+    "store_name": "bombas.com",
+    "base_url": "https://bombas.com",
+    "scanned_at_utc": "2026-12-29T05:34:18+00:00",
+    "user_agent": "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)",
+    "robots": {
+      "path": "/robots.txt",
+      "http_status": 429,
+      "ms": 1326,
+      "media": "text/html",
+      "outcome": "blocked"
+    },
+    "documents": {
+      "ucp": {
+        "path": "/.well-known/ucp",
+        "http_status": null,
+        "ms": 0,
+        "media": "",
+        "outcome": "robots_unconfirmed"
+      },
+      "acp": {
+        "path": "/.well-known/acp.json",
+        "http_status": null,
+        "ms": 0,
+        "media": "",
+        "outcome": "robots_unconfirmed"
+      },
+      "mcp_index": {
+        "path": "/.well-known/mcp.json",
+        "http_status": null,
+        "ms": 0,
+        "media": "",
+        "outcome": "robots_unconfirmed"
+      },
+      "llms": {
+        "path": "/llms.txt",
+        "http_status": null,
+        "ms": 0,
+        "media": "",
+        "outcome": "robots_unconfirmed"
+      },
+      "products": {
+        "path": "/products.json?limit=5",
+        "http_status": null,
+        "ms": 0,
+        "media": "",
+        "outcome": "robots_unconfirmed"
+      },
+      "home": {
+        "path": "/",
+        "http_status": null,
+        "ms": 0,
+        "media": "",
+        "outcome": "robots_unconfirmed"
+      }
+    },
+    "source_type": "none",
+    "ucp_transports": [],
+    "live_probe": true,
+    "products_found": 0,
+    "variants_found": 0,
+    "stock_and_price": 0,
+    "priced_available_with_currency": 0,
+    "currency": null,
+    "evidence": {
+      "ucp": false,
+      "acp_draft": false,
+      "mcp": false,
+      "catalog": false,
+      "llms": false,
+      "inventory": false
+    },
+    "weights": {
+      "ucp": 30,
+      "acp_draft": 25,
+      "mcp": 20,
+      "catalog": 15,
+      "llms": 5,
+      "inventory": 5
+    },
+    "confirmed_points": 0,
+    "elapsed_ms": 1505
+  }
+]
