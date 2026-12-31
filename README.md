@@ -84,6 +84,12 @@ python -IB tests/official_acp.py acpcheckout.yaml
 
 Compare [UCP schemas and checks](tests/ucp-2026-08-25.json) and [ACP exchanges](tests/acp-2026-04-17.json). Subsequent UCP runs accept `--offline`. The ACP check stops if the upstream file differs. Payload validation covers the listed messages only.
 
+## Glama MCP Listing
+
+[![Agent Storefront MCP server](https://glama.ai/mcp/servers/roamloop/agent-storefront/badges/score.svg)](https://glama.ai/mcp/servers/roamloop/agent-storefront)
+
+Browse tool definitions, view maintenance metadata, or test the server using [MCP Inspector](https://glama.ai/mcp/inspector) via the [Glama listing](https://glama.ai/mcp/servers/roamloop/agent-storefront). Also available via PyPI (`uvx agent-storefront mcp`) and the Official MCP Registry (`io.github.roamloop/agent-storefront`).
+
 ## 中文上手
 
 在源码目录运行上方安装和导出命令，双击 `Studio.html`，点「中文」。选机械臂、欧英规、两件、加急配送和九折，模拟收据的总额应为 **518.92 美元**。用「打开商品表」载入自有商品，先试在售、缺货和币种待确认三种情况。修改只留在当前标签页。下载商品表后，可用 `agent-storefront serve --source catalog.json` 把同一批商品交给本机助手。
