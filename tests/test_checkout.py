@@ -139,6 +139,10 @@ class TestTill(unittest.TestCase):
         variants = products[0]["variants"]
         assert isinstance(variants, list)
         variants[0]["currency"] = "GBP"
+        with self.assertRaisesRegex(ValueError, "Mixed currencies"):
+            StorefrontRuntime(cat)
+        # Distinct products can use different currencies. Basket and price caps still require one.
+        products.append({**products[0], "product_id": "uk", "variants": [variants.pop(0)]})
         t = StorefrontRuntime(cat)
         with self.assertRaises(ValueError):
             t.create_checkout([LINE, {"variant_id": "so101-12v-us", "quantity": 1}])
@@ -147,8 +151,8 @@ class TestTill(unittest.TestCase):
         self.assertEqual(
             t.search_catalog(max_price_cents=25000, currency="GBP")["variants_found"], 1
         )
-        with self.assertRaises(ValueError):
-            ucp_search(t, {"query": "so101"})
+        results = ucp_search(t, {"query": "so101"})["products"]
+        self.assertEqual({p["price_range"]["min"]["currency"] for p in results}, {"GBP", "USD"})
 
     def test_no_currency_or_stock_no_assumed_sale(self):
         p = parse_shopify_products_json(

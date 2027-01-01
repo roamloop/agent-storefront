@@ -17,7 +17,9 @@ import urllib.request
 import urllib.robotparser
 from dataclasses import dataclass, field
 
+from . import USER_AGENT
 from .catalog import (
+    CatalogCurrencyError,
     load_catalog_file,
     parse_catalog_csv,
     parse_catalog_records,
@@ -25,6 +27,7 @@ from .catalog import (
     parse_shopify_products_json,
     variant_currency,
 )
+from .observations import ACCESS_RESULTS, access_result, receipt_outcome
 
 __all__ = [
     "load_catalog_file",
@@ -35,7 +38,6 @@ __all__ = [
     "parse_shopify_products_json",
     "scan_live_store",
 ]
-USER_AGENT = "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)"
 DOCS = (
     ("ucp", "/.well-known/ucp"),
     ("acp", "/.well-known/acp.json"),
@@ -93,7 +95,9 @@ class Document:
             "http_status": self.status,
             "ms": self.elapsed_ms,
             "media": self.media,
-            "outcome": self.error or ("matched" if match else "other_content"),
+            "outcome": receipt_outcome(
+                self.status, self.error or ("matched" if match else "other_content")
+            ),
         }
         if self.body:
             d.update(size=len(self.body), sha256=hashlib.sha256(self.body).hexdigest())
@@ -134,7 +138,7 @@ def _http_get(url, timeout_s):
                 return result(200, media=media, error="encoded_response")
             head = bytes(data[:8000]).lower()
             if b"captcha" in head or b"cf-chl-" in head or b"just a moment..." in head:
-                return result(200, media=media, error="challenge")
+                return result(200, media=media, error="challenge response")
             return result(200, media=media, body=bytes(data))
     except urllib.error.HTTPError as exc:
         with exc:
@@ -143,9 +147,7 @@ def _http_get(url, timeout_s):
                 if 300 <= exc.code < 400
                 else "not_found"
                 if exc.code in (404, 410)
-                else "blocked"
-                if exc.code in (401, 403, 429)
-                else "http_error"
+                else access_result(exc.code) or "http_error"
             )
             return result(
                 exc.code, media=exc.headers.get_content_type() if exc.headers else "", error=why
@@ -340,10 +342,15 @@ def scan_live_store(raw_url, timeout_s=6.0, max_products=5, *, summary_only=Fals
             return Document(None, error="disallowed")
         time.sleep(wait)
         doc = _http_get(origin + path, timeout_s)
-        if doc.error in ("blocked", "challenge", "timeout", "unavailable") or doc.status in (
-            502,
-            503,
-            504,
+        if (
+            access_result(doc.status)
+            or doc.error in (*ACCESS_RESULTS, "timeout", "unavailable")
+            or doc.status
+            in (
+                502,
+                503,
+                504,
+            )
         ):
             stop = "stopped"
         return doc
@@ -368,6 +375,8 @@ def scan_live_store(raw_url, timeout_s=6.0, max_products=5, *, summary_only=Fals
         if not home.error and home.media == "text/html":
             try:
                 products = parse_jsonld_products(home.text, origin)[:max_products]
+            except CatalogCurrencyError:
+                raise
             except (ValueError, RecursionError):
                 products = []
         report["documents"]["home"] = home.record("/", bool(products))
@@ -375,7 +384,7 @@ def scan_live_store(raw_url, timeout_s=6.0, max_products=5, *, summary_only=Fals
             report["source_type"] = "schema_org_jsonld"
     variants = [v for p in products for v in p["variants"]]
     matches = {k: v["outcome"] == "matched" for k, v in report["documents"].items()}
-    # A point is a document signal. Missing and blocked signals cannot prove the absence of a service.
+    # A point is a document signal. A single response describes only the sampled path.
     inventory = sum(
         type(v.get("in_stock")) is bool and v.get("price_cents") is not None for v in variants
     )

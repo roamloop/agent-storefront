@@ -1,0 +1,5774 @@
+{
+  "title": "Agentic commerce observations · selected stores",
+  "version": 1,
+  "last_observation_utc": "2027-01-01T03:18:36Z",
+  "user_agent": "AgentStorefront/1.0 (+https://github.com/roamloop/agent-storefront)",
+  "scoring": {
+    "protocol": {
+      "ucp": 10,
+      "acp": 5,
+      "mcp": 7,
+      "llms": 3
+    },
+    "catalog": {
+      "product": 5,
+      "variant_id": 4,
+      "price": 4,
+      "currency": 4,
+      "in_stock": 4,
+      "sku": 4
+    },
+    "robots": {
+      "OAI-SearchBot": 5,
+      "ClaudeBot": 5,
+      "PerplexityBot": 5
+    },
+    "schema": {
+      "product": 5,
+      "offer": 4,
+      "returns": 3,
+      "shipping": 3
+    },
+    "policy": {
+      "policy_query_or_faq": 5,
+      "policy_detail": 5
+    },
+    "handoff": {
+      "permalink": 10
+    }
+  },
+  "csv_fields": [
+    "rank",
+    "brand",
+    "domain",
+    "platform",
+    "score",
+    "status",
+    "status_http_code",
+    "status_endpoint",
+    "ucp_status",
+    "ucp_http_code",
+    "observed_utc",
+    "protocol",
+    "catalog",
+    "robots",
+    "schema",
+    "policy",
+    "handoff"
+  ],
+  "summary": {
+    "brands": 50,
+    "ranked": 30,
+    "median_score": 80.0,
+    "statuses": {
+      "measured": 30,
+      "partial": 1,
+      "rate-limited": 4,
+      "restricted": 10,
+      "robots-unconfirmed": 1,
+      "unavailable": 4
+    },
+    "ucp_detected": 29,
+    "ucp_unranked": 5,
+    "links_opened": 0,
+    "direct_links": 25
+  },
+  "brands": [
+    {
+      "brand": "Away",
+      "domain": "www.awaytravel.com",
+      "started_utc": "2027-01-01T03:09:32Z",
+      "observed_utc": "2027-01-01T03:09:54Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 83,
+      "confirmed_points": 83,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 3,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 3,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:33Z",
+          "sha256": "e3e2f2df23c2cf9921bdc1cbb704878d83b09ca3dd8665b4e705b06011805952"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:35Z",
+          "sha256": "7ae7132a06ce24689f1aa4de5d29ef387482420234743e923fd87efcfb66bffd"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:38Z",
+          "sha256": "10d1ba389f1f79c9e3a89a2d42cf825f17abb68c03497b8401078b0940df91a5"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:40Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:43Z",
+          "sha256": "6ed431733b28d1f16d9f8ee86d35a99d4e160fc253cf0fd04ff3ade8723d4e87"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:46Z",
+          "sha256": "34cf98eada93e314a1bf560c0efae2e35d1a9a0123cdd1aef38e50c5f98d3856"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:09:49Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:09:51Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:54Z",
+          "sha256": "de63ab9b6071816d8001b196645f4b412946bde403a1b7700e2a8fce54b150f6"
+        }
+      },
+      "rank": 1,
+      "input_sha256": "8f498507ab6d03d465dede77425e71335efae6f99bdaaeff2153a4c5de84aa9e",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Olaplex",
+      "domain": "olaplex.com",
+      "started_utc": "2027-01-01T03:10:12Z",
+      "observed_utc": "2027-01-01T03:10:35Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 83,
+      "confirmed_points": 83,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 3,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 3,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:13Z",
+          "sha256": "ae29ee9f53eb46c963ba8054c27ba2644188372f22907cc4831fe41bcd3a6d1f"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:15Z",
+          "sha256": "c2af9545c62ab7fd05d02bf8127116121b0d6fde84eac9b62e49c2fd1c77ae4e"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:18Z",
+          "sha256": "25ad4797b2dba466584875294c0d0b7d6585c4aa45ee384cae4f73ee3bace227"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:20Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:23Z",
+          "sha256": "5009c6d46e5398f0bde26fb3ea8b55b9ca4d38dd1b908b74fc4a1a7af6da15cf"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:26Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:30Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:33Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:35Z",
+          "sha256": "8908e5d257674ac00e7546f314531432d39de79a697570cde01fcb5c59c3a732"
+        }
+      },
+      "rank": 1,
+      "input_sha256": "5a564a515f758a722395c8ce62b9ac63470efcac7d6145fb6493af447c46385a",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Alo Yoga",
+      "domain": "www.aloyoga.com",
+      "started_utc": "2027-01-01T03:10:57Z",
+      "observed_utc": "2027-01-01T03:11:21Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:58Z",
+          "sha256": "fdc9bcdb7d26e1bda6eac11347524d227543fdaa7e1689c3e0c322d5337c99ca"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:00Z",
+          "sha256": "c2422c621d5253c289fc4529992548050cefe5edf87b297bfcc115c4764d1bfc"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:03Z",
+          "sha256": "ce42eaf24b99944af364d297a8510d3327853a5d8b3a96ab11baf2e7335c99de"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:05Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:08Z",
+          "sha256": "08a0ae5a2e4748cdd65bcb78ca5d357ff588783891031f859eedd3dc636016ac"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:11Z",
+          "sha256": "34cf98eada93e314a1bf560c0efae2e35d1a9a0123cdd1aef38e50c5f98d3856"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:14Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:18Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:21Z",
+          "sha256": "4a35b5eaa83d1390e45cff6c8f400c2f3750a69615e5045cefc1a1cac7de4330"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "1737fac4c99c1129e0b3307f3e7ef7783d69781d530264e8e6a03a1b3d6b558a",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Caraway",
+      "domain": "www.carawayhome.com",
+      "started_utc": "2027-01-01T03:11:50Z",
+      "observed_utc": "2027-01-01T03:12:17Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 17,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 3,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 3,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:51Z",
+          "sha256": "9f51d3ec98dee6f6d4f70af6c42407ff50dd6f9fd17a94fe789d1cbe5a65804f"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:53Z",
+          "sha256": "072cc5c00072a359c71e4f7ef87b60461b4906b9528f968256918daeebdc1f85"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:56Z",
+          "sha256": "cd580b0693e1001e6991b99cdc40984755cb2030aec4bdc7124ae79ca25e1d39"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:58Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:01Z",
+          "sha256": "9cda0262934ea89aedd7b2688680734165e853886aa87ea07b04e9709345c338"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:04Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:12:09Z",
+          "sha256": "c0a987489665d40d5e8d1ea24b60c4f2fd0ca2de99a1947d3525b63f0ab8ce98"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:12:13Z",
+          "sha256": "e285b979ab65e2fa95b9ae49a63a5650bac143dc2b5c2f242774ba1e564d7f47"
+        },
+        "llms": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:12:17Z",
+          "sha256": "70fe3981bcb80556699997a729b8fcf55c5ba1fbdc3df40243cd817a16482040"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "119a7e29b51ea8fc795f821caf99dfb5514c32f629ddf4c5098ad04766a39b0f",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Chubbies",
+      "domain": "www.chubbiesshorts.com",
+      "started_utc": "2027-01-01T03:11:02Z",
+      "observed_utc": "2027-01-01T03:11:28Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:04Z",
+          "sha256": "2ebcee65328036ba0700a5893437dc5c1cc801a71bf145ef06fc76ec8358644a"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:06Z",
+          "sha256": "395e8f2eb3d846b54f77b52c3966332cb60864c7813b5f021c7631ff88f2795b"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:08Z",
+          "sha256": "9e3c3f54a5626f1d4ad55aaa74008f4e5e48b01578e25c1c3815356a4959fa11"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:11Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:14Z",
+          "sha256": "cfa02025c0b1d4226aa003841b8f41b2acd10c6dc399f8eb5171a8b43c433255"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:17Z",
+          "sha256": "34cf98eada93e314a1bf560c0efae2e35d1a9a0123cdd1aef38e50c5f98d3856"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:22Z",
+          "sha256": "c7f4b932653421ce30bc03b228f2c7982aefc1ed13e3d1746ada11d898a5dbe7"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:25Z",
+          "sha256": "292586c26808613a02361b7b64cfd475bab1de2cef182fea4d6f07125bed382e"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:28Z",
+          "sha256": "dced09308ab9ab1c8c49772890fd7ccf7bb46ad32fc20b09ba3bfae427de1c73"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "6c8a3737aa7213fc08e0bfa7ecccfd29867b621c44318e3df01e2fb77fb3642a",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "ColourPop",
+      "domain": "colourpop.com",
+      "started_utc": "2027-01-01T03:10:10Z",
+      "observed_utc": "2027-01-01T03:10:33Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:11Z",
+          "sha256": "dc78682bd758c39fefaa36deb5f2904f1fb9a90e2220e9534c74190b05acf859"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:13Z",
+          "sha256": "de573afebca031bcd9918ec7c6ea063ffecc23e356685a264e9e2414ab6ff3fe"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:15Z",
+          "sha256": "3e2ce059efa3a85f42d3385a6f66e4b1a58d85357fff7e02e3e102becfc4ee03"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:18Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:21Z",
+          "sha256": "56dd6944c40fc7a8008006f8809b3e6ccc6f84e1fc298d0dcf0baedde8f9e6f7"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:24Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:26Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:31Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:33Z",
+          "sha256": "e72778c1349044acc5534e9c7c2528940c3dfcfbd7bc448db2cd47f7af27c0dd"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "09eac57ebe49196a945237d8e65627a0560afd47d8833052213340737ae74080",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Death Wish Coffee",
+      "domain": "www.deathwishcoffee.com",
+      "started_utc": "2027-01-01T03:12:08Z",
+      "observed_utc": "2027-01-01T03:12:32Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:10Z",
+          "sha256": "d79822aab79d23fd446a9b42f0f35c78b226a086dfcc2f5f1e7fe07560f25fe1"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:13Z",
+          "sha256": "86f04ed1c009d377fc24f610db103b15df1fdde94d9227e90206652011a1a4c9"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:16Z",
+          "sha256": "bcddeecc60ddbb095bc63eb87271087ed08b2f2e883611af2b95f03f98fed8b8"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:19Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:22Z",
+          "sha256": "1dd47eb76e8bbb999dec6a804f3cacc7e2eba6c5b96e2a4ddf768ae818d4d765"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:24Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:12:27Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:12:30Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:32Z",
+          "sha256": "737a6397567ca5360ad9c32ebedcfe74396993c0180734a570d7b6b8785b1e81"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "e81341b2093c131ea6f54fc5dec7b7af7506a8be59b43c0a9332baea4d23db83",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Fenty Beauty",
+      "domain": "fentybeauty.com",
+      "started_utc": "2027-01-01T03:09:49Z",
+      "observed_utc": "2027-01-01T03:10:12Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:50Z",
+          "sha256": "af7ee7e57af04c8710747e51e1d65e1172d18f029f8bc5fa2b3e7824a95f2f91"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:52Z",
+          "sha256": "18165381c605680d25562e43026808c6faee3330f5399b39ef45490780bb9eea"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:55Z",
+          "sha256": "d487aee3b0a1804354e12674cb7cfb1f7f57a2d727dced4446beb7b631842cee"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:57Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:01Z",
+          "sha256": "e173ebc242763e0345e6ffc823f600ad7a6f00b60c4c76a5a86cf8aced169bed"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:04Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:07Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:09Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:12Z",
+          "sha256": "c93f0693bb672bfbb585d2fd585ace93668091440abeb26eab4e50e389dd745f"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "3a3e9f3f354e800166e6c96e81a26789b9dbc545cb20d2e0fcf71c7d9e6a0430",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Frank Body",
+      "domain": "frankbody.com",
+      "started_utc": "2027-01-01T03:16:18Z",
+      "observed_utc": "2027-01-01T03:16:42Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:20Z",
+          "sha256": "3ce630d445439e6af45b9d748e707635f1cfe6ce72333811eebcf2fc80ddec2c"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:24Z",
+          "sha256": "20ee23c015801e15319a7366d450afbabdbbedde18f0cffe2eb0bb476677502a"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:26Z",
+          "sha256": "55ec7ccd058138b4b228d6753f54345192023dd583fe9f851d1754367168f7be"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:29Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:31Z",
+          "sha256": "f43cb029150a6a585795dd12d123d99bc369f5f4e547970076d293b991e3e6cb"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:34Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:16:37Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:16:39Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:42Z",
+          "sha256": "db3d4378667f95653393cb4ccb7c65c62459c4c75ed1764d1b5d99f33ad4ba66"
+        }
+      },
+      "input_sha256": "811fe668cd6045cf63bf6f333e9cf879429bdd80035eedd8d5126268ee815ccb",
+      "prior": {
+        "domain": "www.frankbody.com",
+        "started_utc": "2027-01-01T03:12:53Z",
+        "observed_utc": "2027-01-01T03:12:55Z",
+        "status": "redirect",
+        "ucp_status": "unobserved",
+        "receipts": {
+          "robots": {
+            "http_status": 301,
+            "outcome": "redirect",
+            "utc": "2027-01-01T03:12:55Z",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "ucp_http_code": null,
+        "status_endpoint": "robots",
+        "status_http_code": 301
+      },
+      "rank": 3,
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Kylie Cosmetics",
+      "domain": "kyliecosmetics.com",
+      "started_utc": "2027-01-01T03:09:48Z",
+      "observed_utc": "2027-01-01T03:10:10Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:49Z",
+          "sha256": "06858548de481e814f79e8ff24a7071f6e136bdf5a411205bb90a83302f4419e"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:51Z",
+          "sha256": "559a8fb4d644c643f87b272f41dcfa1b96b96c244e7ce0a7f3387d239f24b5da"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:54Z",
+          "sha256": "8c274eea66e1d84931421564aaafcf3fc58987536c4a670164322d62902525fd"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:56Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:59Z",
+          "sha256": "5ff0515d182ccaddf1e0e89ac4655a97cd12202cbc2dfc992da2a1478fa7080e"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:02Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:05Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:07Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:10Z",
+          "sha256": "1be971f511a491b86a27274109279519df7e3dd93599a8db5b70f655c32cc100"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "7dff568e5bbe57de0b1c903567e8b4bbe3b2c9f1e24e2577743f6461c059892c",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "MUJI",
+      "domain": "www.muji.us",
+      "started_utc": "2027-01-01T03:13:58Z",
+      "observed_utc": "2027-01-01T03:14:20Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:00Z",
+          "sha256": "368ef656e1b377ac8a0a3bfc240b431a6e3601ff6f890c1cd285f9891e31684e"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:02Z",
+          "sha256": "945533cecfc0926b34d40f07ccf196448a0a2cfbdd3d3476fe45f8443c38c8b4"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:04Z",
+          "sha256": "cadd1f435416edcb6c500a8c05f9abdd4a12e61c4f3954bc71f87610204b9cae"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:07Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:10Z",
+          "sha256": "b7257ebf638f04bac8eceead153d847b4cc10d3d3c5b3ef2f428778e5b430d49"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:12Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:14:15Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:14:18Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:20Z",
+          "sha256": "9bbf707aff0fdc9e83b40e8f5851cbd63423cb9f03096c7645eef60aa409d145"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "2694445900258eed16a3137e6e4f9734a77c3d450d0fb92d808614537ae23141",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Ooni",
+      "domain": "ooni.com",
+      "started_utc": "2027-01-01T03:11:45Z",
+      "observed_utc": "2027-01-01T03:12:08Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:46Z",
+          "sha256": "125a0f7de430feb7bd96264b038401815c0ed4618720dcbf048f6ecf56b59203"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:49Z",
+          "sha256": "9da25c2c350eef9ea9cdd701fa155f3189fd041364448aa323fc9d54d7e7f5d2"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:51Z",
+          "sha256": "279981512ccc4ed22fa3c4bf3c85984141899d65adbd402529a1bf142d1fdf62"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:53Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:57Z",
+          "sha256": "cce943d9f9e9d5e897c6d8211f83cfd99e316811c93087a4119f18f8a11e3f77"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:59Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:12:02Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:12:05Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:08Z",
+          "sha256": "26fc009626a566d82642dfe70c5c67c8bf44442d53eecb229c9889ae7d3e9dc0"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "f843fbc1d4babfdaf28fd9a3322a49b420a454f8ad4647f483a863974e546d63",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Pura Vida",
+      "domain": "www.puravidabracelets.com",
+      "started_utc": "2027-01-01T03:11:19Z",
+      "observed_utc": "2027-01-01T03:11:45Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:21Z",
+          "sha256": "d7ce8510cdfabe606b4257f0e2b241526b8a192e554a0dda195ec67b9105f537"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:24Z",
+          "sha256": "d45ab0edcf9ecef32b59e8f0c2ed87dc569f57e8b6a18992544b8371dd08879e"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:27Z",
+          "sha256": "e31c3f7f7a69b4e9dbef7ae3c21c7fe5897b22bdb20f2701d4ffc4962da17cce"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:29Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:33Z",
+          "sha256": "15458b49d117d48568416f1e165692af7b85afba4a29969e8d28c17ce761964b"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:37Z",
+          "sha256": "34cf98eada93e314a1bf560c0efae2e35d1a9a0123cdd1aef38e50c5f98d3856"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:40Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:43Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:45Z",
+          "sha256": "4402aef3fe7665e7b6d209a078993cdfbd255b9ccb08fb0096b4fa87854b358f"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "f1a73ff3d617804f5c08eb62aad9256a419fdc680d55b3b3c9ce7713af9befff",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Rare Beauty",
+      "domain": "www.rarebeauty.com",
+      "started_utc": "2027-01-01T03:09:54Z",
+      "observed_utc": "2027-01-01T03:10:15Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:54Z",
+          "sha256": "79e4eec6f80e289da812f093fdeb1122d4718893537b60f3a1b4199eb0c21f41"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:57Z",
+          "sha256": "409db8dd81223342ada0217fccf2393dbc1aa4008f3a62663117a9b7d33305ec"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:59Z",
+          "sha256": "03c488ada1742460fee52b121ca93675abf5bb17f1be6d4c38c4175d3761bac5"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:02Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:04Z",
+          "sha256": "f1815d8627467cd8b28a769da35d7ce0bd19e806d62451ddfdd913a30fa027c8"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:07Z",
+          "sha256": "34cf98eada93e314a1bf560c0efae2e35d1a9a0123cdd1aef38e50c5f98d3856"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:10Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:12Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:15Z",
+          "sha256": "92960df1535bbb13dce13111c2064d9d4ac30b834b7f2f129028fa2fb86e172b"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "e56136c2c904601c34c54538f5c0ce7bb8ceb353a1f0110057ec22f0b4d83573",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Rothy’s",
+      "domain": "rothys.com",
+      "started_utc": "2027-01-01T03:09:25Z",
+      "observed_utc": "2027-01-01T03:09:48Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:26Z",
+          "sha256": "420ffc135e963f0d825a50b2730e9083ed938f8fca4a13219ad7d0af011a7642"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:30Z",
+          "sha256": "eed1af254b7d8e9820bcb7ddb2b48e5d03ac1627e9aebc16fd3503ef369beada"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:32Z",
+          "sha256": "a7a977c79a101f07351e58c66e45d5209cfb11d53ab561f88d3a631e4e171f00"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:35Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:38Z",
+          "sha256": "0a5a53cebe9fe1723e6a2f72b134d08420b910c53d2c819fdabe30fe0d0ac090"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:41Z",
+          "sha256": "34cf98eada93e314a1bf560c0efae2e35d1a9a0123cdd1aef38e50c5f98d3856"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:09:43Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:09:46Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:48Z",
+          "sha256": "e581c5a5586ffe273b9728f045257fd3d563eef35cd5209c6a67eb560efdbddb"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "838d70e3b24c3505a5a59bba90415eff348dbf34d24b68e57942ee8588812c52",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Stanley 1913",
+      "domain": "www.stanley1913.com",
+      "started_utc": "2027-01-01T03:11:28Z",
+      "observed_utc": "2027-01-01T03:11:50Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:28Z",
+          "sha256": "72947ecdb4a85c5a3f8b32ad017e845a24e380291dcb1aa7b9253fe5dcbf926a"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:31Z",
+          "sha256": "85248a6614baaa1445e21b2e6921e1a6e6b5b9e15f140aace363a40ffd78a53f"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:33Z",
+          "sha256": "e52730cba47661dabf21f7b7f8b40dff89825ab31c4fc76265ece3ae12d873e5"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:36Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:39Z",
+          "sha256": "640eb3e7f03c00e681f00660afdca3489da5e36b11a4120dfee6205d84ed04b4"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:42Z",
+          "sha256": "34cf98eada93e314a1bf560c0efae2e35d1a9a0123cdd1aef38e50c5f98d3856"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:45Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:47Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:50Z",
+          "sha256": "97830b7da83f3529c6a387f3aacfabad02c83042eacf2ffe835b728012eabd25"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "d5e9e25a1a4ea34e13881523a4670e91d7d0c764a26746e964486508792255ba",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Supergoop!",
+      "domain": "supergoop.com",
+      "started_utc": "2027-01-01T03:10:15Z",
+      "observed_utc": "2027-01-01T03:10:42Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:16Z",
+          "sha256": "304d8cb188d138fdebc59f42e9f2233bad2bbef6c21f294ac334335cac2008bb"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:18Z",
+          "sha256": "57f7283fc097b91a58d8ab8bde274934a4d9bcabb98a58ad3617c6047f49e436"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:21Z",
+          "sha256": "e98dd11a50be89bd7aaa2c749b37c197f58a920d2f7269662c8973d9b6640960"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:23Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:26Z",
+          "sha256": "d9ed695b3e357611382a0012aeab7ca6021da31cb4058ccee5aa0545760c86e8"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:32Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:36Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:40Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:42Z",
+          "sha256": "e8214c69f013e53a82f7d2b87d631b037f5d23fd4836ce0c4d34398d7f49c501"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "9b7af25282879c4331a367adba9fdc46c3ffe78cb7c642e7b6941a757e7c8a7b",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Who Gives A Crap",
+      "domain": "us.whogivesacrap.org",
+      "started_utc": "2027-01-01T03:12:32Z",
+      "observed_utc": "2027-01-01T03:12:55Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 80,
+      "confirmed_points": 80,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:33Z",
+          "sha256": "b4538eb131c2b3fab54fac1a12c1e3617a04798655698cecb02b4c2ba63fea08"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:35Z",
+          "sha256": "fbee3b560e61b4e7c4d77e149fbdb9e882384fc5ee35665e3ba8b673e21fc822"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:38Z",
+          "sha256": "8fe76f4a6405193214bbffeee2ca67067b5a1317448ecfe0a1d3fe4a907e84ba"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:40Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:43Z",
+          "sha256": "8d8af3f2d5e6e4c7bee499f5d79c7c13a3ca6af5b7c37da8f8547f68a625c032"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:46Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:12:49Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:12:53Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:55Z",
+          "sha256": "546cb01e5754fb9d69ebf6c57fd0221cf223fe38079180141ca4ea8aaf63f9f6"
+        }
+      },
+      "rank": 3,
+      "input_sha256": "1973e299f0f487eb8e577d74ed95253d5a0860a3d2bc0d5a93ffa56847e40da8",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Casper",
+      "domain": "casper.com",
+      "started_utc": "2027-01-01T03:09:26Z",
+      "observed_utc": "2027-01-01T03:09:49Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 79,
+      "confirmed_points": 79,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 24,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 3
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:28Z",
+          "sha256": "6e6587ea669a129a38e2634861b44064254162291a0958e4d67c19852800d6e0"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:31Z",
+          "sha256": "46e6b9930e6bafc659530ff78343dcbbab485ffd1cfa3885ec468a6cab8f4783"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:33Z",
+          "sha256": "1d10d056487c78f56eae0e1e40f751a272e06afb7236662373a539d595562a8b"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:35Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:38Z",
+          "sha256": "428bb18a4980f724b987a6569557c001726d2435395fead85247f39eb0c947e6"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:41Z",
+          "sha256": "34cf98eada93e314a1bf560c0efae2e35d1a9a0123cdd1aef38e50c5f98d3856"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:09:44Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:09:47Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:49Z",
+          "sha256": "d893715134c208c27a79a34f18d3597e766782398152ca77440fa4362c5207c9"
+        }
+      },
+      "rank": 19,
+      "input_sha256": "85b579d203c6c4c8cdd82cd5728ef7c6931ecb4e101db30bb154bac4cf450174",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Our Place",
+      "domain": "fromourplace.com",
+      "started_utc": "2027-01-01T03:11:49Z",
+      "observed_utc": "2027-01-01T03:12:16Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 79,
+      "confirmed_points": 79,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 24,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 3
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:50Z",
+          "sha256": "ce32c0f425cd4d3624c836643bff78c3cfb8f8176743236772d00db751ada15c"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:52Z",
+          "sha256": "68677293c37c39e2803c3ddee5d58a438e060e895807208932398b7987562cbb"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:55Z",
+          "sha256": "d40d7ada960721901dc5a8fe1c73b3de85bdfb7098b9195bb79637b3b29bb3b2"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:57Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:00Z",
+          "sha256": "ae291202a33543f51d472a67e93ad40f11bd8127eb37dfd2833ea063c02ab301"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:04Z",
+          "sha256": "34cf98eada93e314a1bf560c0efae2e35d1a9a0123cdd1aef38e50c5f98d3856"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:12:08Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:12:12Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:16Z",
+          "sha256": "c10fe98f8cc7fc52eb8c97e69c182b8dff21efee0ec7b6823ad66c871ba81e7a"
+        }
+      },
+      "rank": 19,
+      "input_sha256": "38d048504e7ba0b3fe9610ac2b60ba3373bd50247063d137a79710c5be87fdbd",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "SKIMS",
+      "domain": "skims.com",
+      "started_utc": "2027-01-01T03:10:35Z",
+      "observed_utc": "2027-01-01T03:11:02Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 77,
+      "confirmed_points": 77,
+      "dimensions": {
+        "protocol": 17,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:37Z",
+          "sha256": "3e8a2aca8f3cb609669ec213f77da2cf296ff27742d0b64577b0b8eb9496130f"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:41Z",
+          "sha256": "3d1601876dc2c1e459c6f9bfebeb376f4c80bbb2172476275dfe522592a4d78f"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:43Z",
+          "sha256": "cf421b68202c2d07ef41da7d3490baf45f1fff582096dbf72706b0f36c6f9b2e"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:46Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 302,
+          "outcome": "redirect",
+          "utc": "2027-01-01T03:10:49Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:51Z",
+          "sha256": "34cf98eada93e314a1bf560c0efae2e35d1a9a0123cdd1aef38e50c5f98d3856"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:55Z",
+          "sha256": "eaab0f79fff19c3b8d9a44026a4d5d8d35e9842f3befc909f2c8602d5cc84063"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:59Z",
+          "sha256": "fde16b8a050003f20533042822f605e833fc1493ebaf6239943c30beacfcdd79"
+        },
+        "llms": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:02Z",
+          "sha256": "359cc5151e3891a7203dd28059df7ad1aa434024bfbad0bb7c3f63997f72e169"
+        }
+      },
+      "rank": 21,
+      "input_sha256": "276ef71da44a735cead1c9b8279f4c5ffa6ca6e48aa5022055704a61709cbe1c",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Chamberlain Coffee",
+      "domain": "chamberlaincoffee.com",
+      "started_utc": "2027-01-01T03:16:28Z",
+      "observed_utc": "2027-01-01T03:16:59Z",
+      "platform": "Schema.org",
+      "catalog_adapter": "json_ld",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 76,
+      "confirmed_points": 76,
+      "dimensions": {
+        "protocol": 17,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 9,
+        "policy": 10,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 5,
+          "offer": 4,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:29Z",
+          "sha256": "46116db78588c95eaff144528ba0625909f4b9e02502f2ab38d80a66bf3bb8e9"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:31Z",
+          "sha256": "6c7230448022bafd0022af3a4770f269fac6a760ca63080bab7f2e05983cc1b3"
+        },
+        "graphql_2026-01": {
+          "http_status": 405,
+          "outcome": "http_error",
+          "utc": "2027-01-01T03:16:33Z",
+          "sha256": "0da907fef3887433ae13729aeb3385f30fa3834a53f1d51c75afe1d647ca0cdb"
+        },
+        "graphql_2025-10": {
+          "http_status": 405,
+          "outcome": "http_error",
+          "utc": "2027-01-01T03:16:36Z",
+          "sha256": "9761761b4a3b836b3e0afa3dbc9c54cf7d2481a5a3c9735eb9a5520be69096bc"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:38Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "products_json": {
+          "http_status": 302,
+          "outcome": "redirect",
+          "utc": "2027-01-01T03:16:41Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "woo": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:16:44Z",
+          "sha256": "39aa06bf95022da71b965c2daace1588951292a6efc2844174b0815760ada1be"
+        },
+        "product_page": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:47Z",
+          "sha256": "dbd7acc8dfd667f880de587646c497f4d7e281b4ce52294794cbcdcb6427e0c3"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:50Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:16:53Z",
+          "sha256": "ee3ddc6df54a22aa46205a352cd6856af8764a94083d229ea3cf8be928cea9ab"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:16:57Z",
+          "sha256": "c16ccabd924bb405c22a61a3c3efe9565769b45fd14b4777588d9050a9d0c799"
+        },
+        "llms": {
+          "http_status": 302,
+          "outcome": "redirect",
+          "utc": "2027-01-01T03:16:59Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "input_sha256": "cfad605aa3e3016a15038644958a6c8fe938a7033f4529a75549ecded71bacc3",
+      "prior": {
+        "domain": "chamberlaincoffee.com",
+        "started_utc": "2027-01-01T03:12:16Z",
+        "observed_utc": "2027-01-01T03:12:53Z",
+        "status": "partial",
+        "ucp_status": "detected",
+        "receipts": {
+          "robots": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:12:17Z",
+            "sha256": "46116db78588c95eaff144528ba0625909f4b9e02502f2ab38d80a66bf3bb8e9"
+          },
+          "ucp": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:12:20Z",
+            "sha256": "6c7230448022bafd0022af3a4770f269fac6a760ca63080bab7f2e05983cc1b3"
+          },
+          "graphql_2026-01": {
+            "http_status": 405,
+            "outcome": "http_error",
+            "utc": "2027-01-01T03:12:22Z",
+            "sha256": "c1b81a6cd4e6d134172b869212a056403c36b906d4036d49af29fb6e5676ff53"
+          },
+          "graphql_2025-10": {
+            "http_status": 405,
+            "outcome": "http_error",
+            "utc": "2027-01-01T03:12:24Z",
+            "sha256": "5b953936b9d23a74ec71b9a96c8e5557184d0d37d43b13d3b9cf26297a8a37ef"
+          },
+          "policy_mcp": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:12:27Z",
+            "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+          },
+          "products_json": {
+            "http_status": 302,
+            "outcome": "redirect",
+            "utc": "2027-01-01T03:12:30Z",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "woo": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:12:33Z",
+            "sha256": "44d3d02ba666b77ff3ae5dd56a06f9934ad34059940967e55ef42c92bee08f15"
+          },
+          "home": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:12:36Z",
+            "sha256": "adc3713e811ff1e58ab73107625513baa54b30abbb3ccfee1773b320cd628146"
+          },
+          "ucp_mcp": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:12:39Z",
+            "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+          },
+          "acp": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:12:44Z",
+            "sha256": "57f5ffe56026d9e118b45b1e028d412fe22af41aaf82b3cb5e20872f8436d874"
+          },
+          "mcp_index": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:12:49Z",
+            "sha256": "23e747acc60a415beac2a6cf52f211fb7cf9a9e7a40dfb12c25f3144c899dcd9"
+          },
+          "llms": {
+            "http_status": 302,
+            "outcome": "redirect",
+            "utc": "2027-01-01T03:12:53Z",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "ucp_http_code": 200,
+        "status_endpoint": null,
+        "status_http_code": null
+      },
+      "rank": 22,
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Kith",
+      "domain": "kith.com",
+      "started_utc": "2027-01-01T03:10:33Z",
+      "observed_utc": "2027-01-01T03:10:57Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 70,
+      "confirmed_points": 70,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:34Z",
+          "sha256": "2b2f0b58e4fe3c27c34015ec6261cd3333edec218437814c7645cfde8801c682"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:37Z",
+          "sha256": "d5427497b459cca4da63daa11778bd83a42adf01786eb20e3cb406c780b0567e"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:41Z",
+          "sha256": "fcc1f30391e3c090826674c2de3f1fb17658b1963a9d93c2e040266829366dcf"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:43Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:47Z",
+          "sha256": "906f8d82d351a7e477caaa969e4f706efcb5c6eb01066ede7f8c4dcda9b893bc"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:49Z",
+          "sha256": "39dfac023dd3023ec1f724c91d28e6c7e53fdd3446f5473875606149c89f783c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:52Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:55Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:57Z",
+          "sha256": "38f8ba96e468125c402de9fc6153ce46d5f82b22864f1442f399920c158488af"
+        }
+      },
+      "rank": 23,
+      "input_sha256": "bd0458e6b5c63bd55ac79d9bb4efc253dd6273722d34bc83c2dc65baa120a791",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Nothing",
+      "domain": "nothing.tech",
+      "started_utc": "2027-01-01T03:14:05Z",
+      "observed_utc": "2027-01-01T03:14:29Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "measured",
+      "ucp_status": "detected",
+      "score": 70,
+      "confirmed_points": 70,
+      "dimensions": {
+        "protocol": 20,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:06Z",
+          "sha256": "525a78a66aecb15ccbc78924ce2919bc8559bff43bd4835c3fb358a4f5c00d72"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:09Z",
+          "sha256": "62e7cc849cf3c6500ac9a83d9e760aeb1fe5adaa567977998bd138541156bb96"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:11Z",
+          "sha256": "92318032b13d5fd1c5fba00e5b133dd4ebb578f29a56cb9793b294d5e967f327"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:14Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:16Z",
+          "sha256": "2ceeda8077e39868b51e4d69513420f2c891e66b3963a6589bd11eb1740f7385"
+        },
+        "ucp_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:19Z",
+          "sha256": "34cf98eada93e314a1bf560c0efae2e35d1a9a0123cdd1aef38e50c5f98d3856"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:14:23Z",
+          "sha256": "e8095511f3d4a3892f215f3785cca779c988241147c0b1e4c0bb00b661edfb23"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:14:26Z",
+          "sha256": "e47b1aba4230bc9787d48f36c32240fffc202cd644846b6ad9f8fd9ecb3c0232"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:29Z",
+          "sha256": "b71207133930ef628e493cf178a87411e9c87167e041f00bf3e267aeedf8e2bf"
+        }
+      },
+      "rank": 23,
+      "input_sha256": "1b7692371cacb9f6bc3b9eaf846b9980afc219c0760b0c49905bde9cf729e89f",
+      "ucp_http_code": 200,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Huel",
+      "domain": "uk.huel.com",
+      "started_utc": "2027-01-01T03:18:07Z",
+      "observed_utc": "2027-01-01T03:18:36Z",
+      "platform": "Schema.org",
+      "catalog_adapter": "json_ld",
+      "status": "measured",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": 59,
+      "confirmed_points": 59,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 9,
+        "policy": 10,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 5,
+          "offer": 4,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:18:07Z",
+          "sha256": "2b5a4b568457bded1a256d7a97223807173d8730a9a5f66f9870fab66c0ab951"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:18:10Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "graphql_2026-01": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:18:13Z",
+          "sha256": "dc67baa122c510ea23932778903e966d7ad8de6ef344f0392c03f7cbbaa4aaa6"
+        },
+        "graphql_2025-10": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:18:17Z",
+          "sha256": "2ff8c5c4f098c6a1bfec21fe1d46ac9be67370639329591d04f192547b34f6a9"
+        },
+        "policy_mcp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:18:20Z",
+          "sha256": "4a92603f84c596884ea0190d6e821a1ece31544259a996c3bc5d137c718de868"
+        },
+        "products_json": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:18:22Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "woo": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:18:25Z",
+          "sha256": "e9f7df4bdf78a8d9f3c2bf64e0aa610769b9bfecf383eb516e939320ce226664"
+        },
+        "product_page": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:18:28Z",
+          "sha256": "ae7089df1113de2bb0ddc27a8e9e0d84a4c70901320b35acbd1ecc1ee8b47ec9"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:18:30Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:18:32Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:18:36Z",
+          "sha256": "c899c7b09fa4b9e40abcbe884cd05836bfd4e59d8e573544ef33b6a9555d7c5e"
+        }
+      },
+      "input_sha256": "ed9ab93a4370b380c5f7a795fd858a84e4ebbdd2335793b59dea583ecc759f6e",
+      "prior": {
+        "domain": "uk.huel.com",
+        "started_utc": "2027-01-01T03:16:24Z",
+        "observed_utc": "2027-01-01T03:16:54Z",
+        "status": "partial",
+        "ucp_status": "HTTP 404 at /.well-known/ucp",
+        "receipts": {
+          "robots": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:16:26Z",
+            "sha256": "2b5a4b568457bded1a256d7a97223807173d8730a9a5f66f9870fab66c0ab951"
+          },
+          "ucp": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:16:28Z",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "graphql_2026-01": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:16:31Z",
+            "sha256": "dc67baa122c510ea23932778903e966d7ad8de6ef344f0392c03f7cbbaa4aaa6"
+          },
+          "graphql_2025-10": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:16:35Z",
+            "sha256": "1ad4d1b0aee235525ad08b5d431eec8dd8196116c5402d33e12fac6765800266"
+          },
+          "policy_mcp": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:16:39Z",
+            "sha256": "4a92603f84c596884ea0190d6e821a1ece31544259a996c3bc5d137c718de868"
+          },
+          "products_json": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:16:41Z",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "woo": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:16:44Z",
+            "sha256": "e9f7df4bdf78a8d9f3c2bf64e0aa610769b9bfecf383eb516e939320ce226664"
+          },
+          "home": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:16:47Z",
+            "sha256": "c899c7b09fa4b9e40abcbe884cd05836bfd4e59d8e573544ef33b6a9555d7c5e"
+          },
+          "acp": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:16:49Z",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "mcp_index": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:16:51Z",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "llms": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:16:54Z",
+            "sha256": "c899c7b09fa4b9e40abcbe884cd05836bfd4e59d8e573544ef33b6a9555d7c5e"
+          }
+        },
+        "prior": {
+          "domain": "huel.com",
+          "started_utc": "2027-01-01T03:12:17Z",
+          "observed_utc": "2027-01-01T03:12:43Z",
+          "status": "partial",
+          "ucp_status": "HTTP 404 at /.well-known/ucp",
+          "receipts": {
+            "robots": {
+              "http_status": 200,
+              "outcome": "ok",
+              "utc": "2027-01-01T03:12:18Z",
+              "sha256": "2b5a4b568457bded1a256d7a97223807173d8730a9a5f66f9870fab66c0ab951"
+            },
+            "ucp": {
+              "http_status": 404,
+              "outcome": "HTTP 404",
+              "utc": "2027-01-01T03:12:20Z",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "graphql_2026-01": {
+              "http_status": 307,
+              "outcome": "redirect",
+              "utc": "2027-01-01T03:12:23Z",
+              "sha256": "c93f6dde1a0cfab4bfe3d3089f19075566b418197d2b8f7a3adc79e062d155f1"
+            },
+            "graphql_2025-10": {
+              "http_status": 307,
+              "outcome": "redirect",
+              "utc": "2027-01-01T03:12:25Z",
+              "sha256": "2b7f3c203391830435dab967e5af9af3d30524a5daf6b3001abc0e67388a801e"
+            },
+            "policy_mcp": {
+              "http_status": 307,
+              "outcome": "redirect",
+              "utc": "2027-01-01T03:12:27Z",
+              "sha256": "44a7260c3f4297779f9809aa1c2d95df3ab7feea8d1588892b1f8f9255601af0"
+            },
+            "products_json": {
+              "http_status": 404,
+              "outcome": "HTTP 404",
+              "utc": "2027-01-01T03:12:30Z",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "woo": {
+              "http_status": 307,
+              "outcome": "redirect",
+              "utc": "2027-01-01T03:12:32Z",
+              "sha256": "3e007b9c179968f51e0d4e1027070798d5ecacf6123135f98cfd1528fa2f1003"
+            },
+            "home": {
+              "http_status": 307,
+              "outcome": "redirect",
+              "utc": "2027-01-01T03:12:34Z",
+              "sha256": "cf7dbe85e7b4edbc48229e74ee7cf96ae38c7b702e23d97c49fb71f5247f1a8e"
+            },
+            "acp": {
+              "http_status": 404,
+              "outcome": "HTTP 404",
+              "utc": "2027-01-01T03:12:37Z",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "mcp_index": {
+              "http_status": 404,
+              "outcome": "HTTP 404",
+              "utc": "2027-01-01T03:12:39Z",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "llms": {
+              "http_status": 307,
+              "outcome": "redirect",
+              "utc": "2027-01-01T03:12:43Z",
+              "sha256": "f68960442c6fc11716f1167b518a8ef35dd1a54f86ac423bfe788f220d2e0fea"
+            }
+          },
+          "ucp_http_code": 404,
+          "status_endpoint": null,
+          "status_http_code": null
+        },
+        "ucp_http_code": 404,
+        "status_endpoint": null,
+        "status_http_code": null
+      },
+      "rank": 25,
+      "ucp_http_code": 404,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Nutribullet",
+      "domain": "www.nutribullet.com",
+      "started_utc": "2027-01-01T03:07:55Z",
+      "observed_utc": "2027-01-01T03:08:42Z",
+      "platform": "WooCommerce",
+      "catalog_adapter": "woo_store_api",
+      "status": "measured",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": 50,
+      "confirmed_points": 50,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:07:57Z",
+          "sha256": "d537c9dbf7255ece0563537b652215b570862a171685e231107786fdd0a10880"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:01Z",
+          "sha256": "da408d2075db35fc578353ff9d0725b1a6412aeb753a17454be22cee11daf323"
+        },
+        "graphql_2026-01": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:04Z",
+          "sha256": "c2b53e73b9a65c37134018eb3b226932af735910c90e36394b7eefddebcc9264"
+        },
+        "graphql_2025-10": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:08Z",
+          "sha256": "1c45dfc7d3b4ae46a7b62034905d9aeb497286b3108ca9be2b62467614568ab5"
+        },
+        "policy_mcp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:12Z",
+          "sha256": "bc1e415b8cbac49349dc9b11a516b3b765dd6ace3d2203501f178003e0d3c44c"
+        },
+        "products_json": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:16Z",
+          "sha256": "302fe21cc1ff01ef13dfe672024b120133190276bdca2fafd4475ee474cc9d49"
+        },
+        "woo": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:20Z",
+          "sha256": "9fee265028af6b0512eaa7624120b22ced4c8c8e20159f9621cd15368e94f1fc"
+        },
+        "woo_variations": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:24Z",
+          "sha256": "f818ecd5d6b9047e554eac57db1bfa9b9690aed5bf6a54a8c246e19a41d5c56d"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:26Z",
+          "sha256": "dd1a4dd26ee39e548b40498d27acbd01ddb94d3a265b6edeeba1b3e8d95ceafd"
+        },
+        "product_page": {
+          "http_status": 301,
+          "outcome": "redirect",
+          "utc": "2027-01-01T03:08:29Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:33Z",
+          "sha256": "f5322c0e7a6e4bba626dd1a636971366b3969eea431a016b9f985c308cac5b58"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:38Z",
+          "sha256": "0606a3906b6eb83d79d8f5a32ebc7c63d4e22c4c882b51235f48471294c5b377"
+        },
+        "llms": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:42Z",
+          "sha256": "bbbe37a91bc627250a030208fec79783577c059611fa5ae7e577cb2f53fb4f94"
+        }
+      },
+      "rank": 26,
+      "input_sha256": "32c83cc25a86f01fbef1626aae8f5e256138bcb11c8a3cc2bda86e16dcb1ef22",
+      "ucp_http_code": 404,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Van Leeuwen",
+      "domain": "vanleeuwenicecream.com",
+      "started_utc": "2027-01-01T03:13:23Z",
+      "observed_utc": "2027-01-01T03:13:58Z",
+      "platform": "WooCommerce",
+      "catalog_adapter": "woo_store_api",
+      "status": "measured",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": 50,
+      "confirmed_points": 50,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:24Z",
+          "sha256": "0b5b7a9096d628310d534077d2c1c9cdca959d7c5a937e603a6195d76b3ba7ae"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:27Z",
+          "sha256": "527c209189515ac0f6975218d33addcf9cc864d2284768ebff259d83c8e3dbf2"
+        },
+        "graphql_2026-01": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:30Z",
+          "sha256": "ce6058cfa57999c133e92942d186dc77e3e63e343c4cc7a62bddde1148c34d5c"
+        },
+        "graphql_2025-10": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:34Z",
+          "sha256": "3d634ccc57bc13c328736b66e50aa951b0eced39288bca245e8f312646f692bd"
+        },
+        "policy_mcp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:38Z",
+          "sha256": "1c47d0e26bc96e8fd66d0872d8e15a7c9c87f32741f8a2d7b2ae34fd628a010f"
+        },
+        "products_json": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:41Z",
+          "sha256": "f309c5434ab2bd21bcedd0688253dfd4413d466cd9914d7dae7df0ffdc1bb737"
+        },
+        "woo": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:44Z",
+          "sha256": "c800b945e0b758b9faa8b0c54c51c48785246d0eab3f51d66f809da031527094"
+        },
+        "woo_variations": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:47Z",
+          "sha256": "9c6f8a20b0d3cdd56998e4368ca2c632eb7d6477406a9e44d41580c225a6c5d5"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:49Z",
+          "sha256": "44c7c8899b7af8887d434c1447b0323cf733136b61d8bfd52f5e692e3eaa2f4e"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:53Z",
+          "sha256": "527c209189515ac0f6975218d33addcf9cc864d2284768ebff259d83c8e3dbf2"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:55Z",
+          "sha256": "527c209189515ac0f6975218d33addcf9cc864d2284768ebff259d83c8e3dbf2"
+        },
+        "llms": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:58Z",
+          "sha256": "527c209189515ac0f6975218d33addcf9cc864d2284768ebff259d83c8e3dbf2"
+        }
+      },
+      "rank": 26,
+      "input_sha256": "15dae918929ff2d75ec9822b9f4dd75e082d6e9bd515bdb3347128827815daa9",
+      "ucp_http_code": 404,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Kinfolk",
+      "domain": "www.kinfolk.com",
+      "started_utc": "2027-01-01T03:13:15Z",
+      "observed_utc": "2027-01-01T03:13:53Z",
+      "platform": "WooCommerce",
+      "catalog_adapter": "woo_store_api",
+      "status": "measured",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": 46,
+      "confirmed_points": 46,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 21,
+        "robots": 15,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 3,
+          "currency": 3,
+          "in_stock": 3,
+          "sku": 3
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:16Z",
+          "sha256": "ac519e649c3147aedf8c7ca86b61f4686aacae998a1fc39363831b28abd1c64e"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:19Z",
+          "sha256": "8b400862b560d7566aabb58cbf07723d697ce5e0eec7b4134f2b1eae1fd1d054"
+        },
+        "graphql_2026-01": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:23Z",
+          "sha256": "852a70252f9a3c63272f022a02802233b4d9edbc4a12c3c9849283a0f326295c"
+        },
+        "graphql_2025-10": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:26Z",
+          "sha256": "852a70252f9a3c63272f022a02802233b4d9edbc4a12c3c9849283a0f326295c"
+        },
+        "policy_mcp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:30Z",
+          "sha256": "41ba2f84143dcbf44e67d74ff7093384e444311153666d41dfe37bae2660f2ca"
+        },
+        "products_json": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:33Z",
+          "sha256": "e2672e9dd77995e2b9b132e042901b5fe5088145879c1a01bf1f5c65cf13c57f"
+        },
+        "woo": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:37Z",
+          "sha256": "66e8538e3641dab117f3d16c76ad637ec8abf130331a54b14a80f206158f2ccc"
+        },
+        "woo_variations": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:41Z",
+          "sha256": "3cc99706fc4f79eb14beaafc413e0f90310415b4f3c54e8957c87053f24830eb"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:43Z",
+          "sha256": "6a9db3cf562c42fb43d744605829622034e2688171db84a9787dcd91b41759ef"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:46Z",
+          "sha256": "1e9ac696ebda3e9434d76e1e932f489442cb28faf2f4167c5fd1eeec8b495edc"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:50Z",
+          "sha256": "cd13ffa55eb8a35329402baddc0458785b021fd6e60f8a5d0cbd8e4e8e4e5c51"
+        },
+        "llms": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:53Z",
+          "sha256": "4bb240525280364bb0466b7d4cf5e2b94d735e825497309f128c9aad60d6bfd2"
+        }
+      },
+      "rank": 28,
+      "input_sha256": "1f1facd8dd1343b5b0369e03de3720c618789586e5a20fb52438b44de4eaacca",
+      "ucp_http_code": 404,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Vuori",
+      "domain": "vuoriclothing.com",
+      "started_utc": "2027-01-01T03:16:42Z",
+      "observed_utc": "2027-01-01T03:17:11Z",
+      "platform": "Schema.org",
+      "catalog_adapter": "json_ld",
+      "status": "measured",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": 44,
+      "confirmed_points": 44,
+      "dimensions": {
+        "protocol": 3,
+        "catalog": 17,
+        "robots": 15,
+        "schema": 9,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 3
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 0,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 5,
+          "offer": 4,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:42Z",
+          "sha256": "a70fd40e5609213bafcfdf713942b42fb03de78b27ca934d1ce4a8782fa20f67"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:16:45Z",
+          "sha256": "e0b5e313a05f969050058a10c55096e399dc35b953f200b3f2970ff8d3ccc293"
+        },
+        "graphql_2026-01": {
+          "http_status": 405,
+          "outcome": "http_error",
+          "utc": "2027-01-01T03:16:48Z",
+          "sha256": "e3933184560739b70b60e2d0e48a6c7d7e18f76d95362e11f4155267700ac3a7"
+        },
+        "graphql_2025-10": {
+          "http_status": 405,
+          "outcome": "http_error",
+          "utc": "2027-01-01T03:16:50Z",
+          "sha256": "e3933184560739b70b60e2d0e48a6c7d7e18f76d95362e11f4155267700ac3a7"
+        },
+        "policy_mcp": {
+          "http_status": 405,
+          "outcome": "http_error",
+          "utc": "2027-01-01T03:16:53Z",
+          "sha256": "e3933184560739b70b60e2d0e48a6c7d7e18f76d95362e11f4155267700ac3a7"
+        },
+        "products_json": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:16:55Z",
+          "sha256": "e0b5e313a05f969050058a10c55096e399dc35b953f200b3f2970ff8d3ccc293"
+        },
+        "woo": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:16:59Z",
+          "sha256": "e0b5e313a05f969050058a10c55096e399dc35b953f200b3f2970ff8d3ccc293"
+        },
+        "product_page": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:17:02Z",
+          "sha256": "6e8ea2f4015899c38709b8e3c3fd62219727b6a6c007c09afea493935ea6e9e1"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:17:05Z",
+          "sha256": "e0b5e313a05f969050058a10c55096e399dc35b953f200b3f2970ff8d3ccc293"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:17:08Z",
+          "sha256": "e0b5e313a05f969050058a10c55096e399dc35b953f200b3f2970ff8d3ccc293"
+        },
+        "llms": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:17:11Z",
+          "sha256": "4838811e2bd2f795c333a50e5aa1db23f7aa0e33b134c304853024653e54c12a"
+        }
+      },
+      "input_sha256": "dcc96383f72decf18a6ba5f4d05bad81cc8ced7a2b15df58d0b245ca84ef766e",
+      "prior": {
+        "domain": "vuoriclothing.com",
+        "started_utc": "2027-01-01T03:10:49Z",
+        "observed_utc": "2027-01-01T03:11:19Z",
+        "status": "partial",
+        "ucp_status": "HTTP 404 at /.well-known/ucp",
+        "receipts": {
+          "robots": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:10:50Z",
+            "sha256": "a70fd40e5609213bafcfdf713942b42fb03de78b27ca934d1ce4a8782fa20f67"
+          },
+          "ucp": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:10:53Z",
+            "sha256": "b5fc525ed61068ccfe11228fb585f5666a53192821bb1b4d321dafe1d02c1377"
+          },
+          "graphql_2026-01": {
+            "http_status": 405,
+            "outcome": "http_error",
+            "utc": "2027-01-01T03:10:56Z",
+            "sha256": "e3933184560739b70b60e2d0e48a6c7d7e18f76d95362e11f4155267700ac3a7"
+          },
+          "graphql_2025-10": {
+            "http_status": 405,
+            "outcome": "http_error",
+            "utc": "2027-01-01T03:10:59Z",
+            "sha256": "e3933184560739b70b60e2d0e48a6c7d7e18f76d95362e11f4155267700ac3a7"
+          },
+          "policy_mcp": {
+            "http_status": 405,
+            "outcome": "http_error",
+            "utc": "2027-01-01T03:11:01Z",
+            "sha256": "e3933184560739b70b60e2d0e48a6c7d7e18f76d95362e11f4155267700ac3a7"
+          },
+          "products_json": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:11:04Z",
+            "sha256": "e0b5e313a05f969050058a10c55096e399dc35b953f200b3f2970ff8d3ccc293"
+          },
+          "woo": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:11:07Z",
+            "sha256": "e0b5e313a05f969050058a10c55096e399dc35b953f200b3f2970ff8d3ccc293"
+          },
+          "home": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:11:10Z",
+            "sha256": "4788a3e36a44d7a6f638a261728a69a73fcea4d2e0bd4f8e135bc0c361b506e6"
+          },
+          "acp": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:11:13Z",
+            "sha256": "8263e981df7ca1f99b582a97ff08d9f8011d5e0bb4c2c8633ced1dc545980c26"
+          },
+          "mcp_index": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:11:16Z",
+            "sha256": "364a5690dcb8060fa3e4fe466e0d3e7da20991a34e6205116c052881035ceadd"
+          },
+          "llms": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:11:19Z",
+            "sha256": "4838811e2bd2f795c333a50e5aa1db23f7aa0e33b134c304853024653e54c12a"
+          }
+        },
+        "ucp_http_code": 404,
+        "status_endpoint": null,
+        "status_http_code": null
+      },
+      "rank": 29,
+      "ucp_http_code": 404,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Vegemite",
+      "domain": "vegemite.com.au",
+      "started_utc": "2027-01-01T03:12:55Z",
+      "observed_utc": "2027-01-01T03:13:45Z",
+      "platform": "WooCommerce",
+      "catalog_adapter": "woo_store_api",
+      "status": "measured",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": 42,
+      "confirmed_points": 42,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 17,
+        "robots": 15,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 10
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 2,
+          "currency": 2,
+          "in_stock": 2,
+          "sku": 2
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 10
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:58Z",
+          "sha256": "1eefc5cb59fe76d23e4a8ff8d1e1e43ef98eb00e85b71ccda6f87b976684d6d2"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:02Z",
+          "sha256": "b97784c47265d651cc9ab4c260c4e19eb6ab4b6356b96e7955773761bed6cbeb"
+        },
+        "graphql_2026-01": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:06Z",
+          "sha256": "a512f963500a316d7a21e93053420203c94c9bf1dc280dee68d7c49c679bce00"
+        },
+        "graphql_2025-10": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:10Z",
+          "sha256": "2f4d884a9393f297e3c1cdbf77fab24b2e6fd4445dd01749844e6776090f2a22"
+        },
+        "policy_mcp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:14Z",
+          "sha256": "45b69765af6ff7c13bb47b2f86f5c93aac8d717c176d12fd9d4a830187b00314"
+        },
+        "products_json": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:19Z",
+          "sha256": "04697fa9e755b721a5e65723dbe5bfe7a18fb02dafa3377f1fca1bce2ce07a9c"
+        },
+        "woo": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:23Z",
+          "sha256": "d85a905fe7a4a0d3d7ce2e854fffa045bb5920a9675bfd04bfe05728a5388929"
+        },
+        "woo_variations": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:27Z",
+          "sha256": "8887a7bae0eecc3c7dd2ec30e94e259bec1ae5156866ff5ae4a87a85d1ae0581"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:32Z",
+          "sha256": "a5bff90df9d38278981a5df9cdcd2d6ab8ce2d9b8823b4af8e723d709ea4334c"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:36Z",
+          "sha256": "c5c465422760151cda662e72f057de142bc0b94d63fd663d71ea8e25d6df9bdb"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:41Z",
+          "sha256": "caa47822be5168814aa3ef79bc243ae30b26007eae29747231e16625a444a56e"
+        },
+        "llms": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:45Z",
+          "sha256": "4305488e257c520a01ab8355fdd20897fffba3975571a6694002742127baeec3"
+        }
+      },
+      "rank": 30,
+      "input_sha256": "c221d5ae310c9ae26b638fbd59e4f8ca901fa5a7e295f65321c69cf6266a3513",
+      "ucp_http_code": 404,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Aesop",
+      "domain": "www.aesop.com",
+      "started_utc": "2027-01-01T03:13:46Z",
+      "observed_utc": "2027-01-01T03:13:58Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "restricted",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:47Z",
+          "sha256": "750e582bfcdef9c776fe2dc712bd1f52c889f10946091d23515d806848f45929"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:53Z",
+          "sha256": "4b8f65b77dcc143746bdaf5b6ec932cd671a5faf86e75557cc4d02ba775d50be"
+        },
+        "graphql_2026-01": {
+          "http_status": 403,
+          "outcome": "restricted",
+          "utc": "2027-01-01T03:13:58Z",
+          "sha256": "0273be703f4406c426dcea27e25b74da639ddbf957216913fb432d0eb3472b10"
+        }
+      },
+      "rank": null,
+      "input_sha256": "28962f15a57c4cf4261a50f0bb0bf384e47d5fc3ac603c9259ffb736b4587cdd",
+      "ucp_http_code": 404,
+      "status_endpoint": "graphql_2026-01",
+      "status_http_code": 403
+    },
+    {
+      "brand": "Allbirds",
+      "domain": "www.allbirds.com",
+      "started_utc": "2027-01-01T03:07:55Z",
+      "observed_utc": "2027-01-01T03:08:03Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "rate-limited",
+      "ucp_status": "detected",
+      "score": null,
+      "confirmed_points": 67,
+      "dimensions": {
+        "protocol": 17,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:07:55Z",
+          "sha256": "8cad5d1b947e20d43ae684342acda0b56d5cbfabd9c45f10687caae8213c590b"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:07:57Z",
+          "sha256": "5ea803e025185c55778a20e1f018d8221ff20cef581aab8be9bcc85c7f3604ac"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:07:58Z",
+          "sha256": "59473d571bc1ac6ca8862ccacb271e5305615fb650705f8b62fc9a9c0fe5355c"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:07:59Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:01Z",
+          "sha256": "27ac98989072a94c624e877932cfbed1850c8cd6003100e4ee32905d38dbe36c"
+        },
+        "product_page": {
+          "http_status": 429,
+          "outcome": "rate-limited",
+          "utc": "2027-01-01T03:08:03Z",
+          "sha256": "7b34482ac7231f4e1ecf503812bfcff69161077c6da8302bbb4ea0dcc6397fed"
+        }
+      },
+      "rank": null,
+      "input_sha256": "0889209828f67d266c002f141bdf72d48220e99558ccafd3b737512645f92f32",
+      "ucp_http_code": 200,
+      "status_endpoint": "product_page",
+      "status_http_code": 429
+    },
+    {
+      "brand": "Anker",
+      "domain": "www.anker.com",
+      "started_utc": "2027-01-01T03:13:58Z",
+      "observed_utc": "2027-01-01T03:14:05Z",
+      "platform": "Shopify",
+      "catalog_adapter": null,
+      "status": "unavailable",
+      "ucp_status": "detected",
+      "score": null,
+      "confirmed_points": 17,
+      "dimensions": {
+        "protocol": 17,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:13:59Z",
+          "sha256": "1f23af64919daf76380c2381e6005c24f9ae65e7022a0f0f8f8f8e86731d6246"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:14:02Z",
+          "sha256": "075705e4726d737bfb1dd8fba9b1b1a43c288512fe3bb5dd823c13cafc84be49"
+        },
+        "graphql_2026-01": {
+          "http_status": 500,
+          "outcome": "http_error",
+          "utc": "2027-01-01T03:14:05Z",
+          "sha256": "e41656eb2ba6c6293bf6dd928e5a88cdbc50535cab661c1969e0f598e497ed62"
+        }
+      },
+      "rank": null,
+      "input_sha256": "76fe9d1581c4160260cd5b579427a2467f8b19cc26a3b293ea5a1213df5c52a4",
+      "ucp_http_code": 200,
+      "status_endpoint": "graphql_2026-01",
+      "status_http_code": 500
+    },
+    {
+      "brand": "Bellroy",
+      "domain": "bellroy.com",
+      "started_utc": "2027-01-01T03:17:10Z",
+      "observed_utc": "2027-01-01T03:17:45Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "partial",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:17:11Z",
+          "sha256": "23bfa963174c5494656ee05768dcc7bb40560cc14db2348d8a8b411fd52cc4c1"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:17:14Z",
+          "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+        },
+        "graphql_2026-01": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:17:18Z",
+          "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+        },
+        "graphql_2025-10": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:17:22Z",
+          "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+        },
+        "policy_mcp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:17:25Z",
+          "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+        },
+        "products_json": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:17:28Z",
+          "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+        },
+        "woo": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:17:32Z",
+          "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+        },
+        "product_page": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:17:35Z",
+          "sha256": "6d6ff37510f975104818d341a6d2d8369ae65798711456520611cbed4b41dae5"
+        },
+        "acp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:17:38Z",
+          "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+        },
+        "mcp_index": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:17:41Z",
+          "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+        },
+        "llms": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:17:45Z",
+          "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+        }
+      },
+      "input_sha256": "a5e256630053d84f60cc80f66c8ffa9b69be1a612b85150e1bceab7a99cd98b0",
+      "prior": {
+        "domain": "bellroy.com",
+        "started_utc": "2027-01-01T03:12:43Z",
+        "observed_utc": "2027-01-01T03:13:22Z",
+        "status": "partial",
+        "ucp_status": "HTTP 404 at /.well-known/ucp",
+        "receipts": {
+          "robots": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:12:44Z",
+            "sha256": "23bfa963174c5494656ee05768dcc7bb40560cc14db2348d8a8b411fd52cc4c1"
+          },
+          "ucp": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:12:48Z",
+            "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+          },
+          "graphql_2026-01": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:12:51Z",
+            "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+          },
+          "graphql_2025-10": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:12:57Z",
+            "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+          },
+          "policy_mcp": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:13:00Z",
+            "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+          },
+          "products_json": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:13:03Z",
+            "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+          },
+          "woo": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:13:08Z",
+            "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+          },
+          "home": {
+            "http_status": 200,
+            "outcome": "ok",
+            "utc": "2027-01-01T03:13:12Z",
+            "sha256": "d58be9fb0c78dac43457bf23057f7bfa8daf63aee5bdf472b0c7c7b9531e0ec7"
+          },
+          "acp": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:13:16Z",
+            "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+          },
+          "mcp_index": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:13:19Z",
+            "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+          },
+          "llms": {
+            "http_status": 404,
+            "outcome": "HTTP 404",
+            "utc": "2027-01-01T03:13:22Z",
+            "sha256": "07c484a30b144f85124ce2a262dc65984a12f750ef896b9768308c830f0bcf17"
+          }
+        },
+        "ucp_http_code": 404,
+        "status_endpoint": null,
+        "status_http_code": null
+      },
+      "rank": null,
+      "ucp_http_code": 404,
+      "status_endpoint": null,
+      "status_http_code": null
+    },
+    {
+      "brand": "Bombas",
+      "domain": "bombas.com",
+      "started_utc": "2027-01-01T03:09:25Z",
+      "observed_utc": "2027-01-01T03:09:26Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "rate-limited",
+      "ucp_status": "unobserved",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 429,
+          "outcome": "rate-limited",
+          "utc": "2027-01-01T03:09:26Z",
+          "sha256": "c9a1c8592efcdfc0022df4f0c69106ed3a5729d5d9033460ac834b7c6ae1deff"
+        }
+      },
+      "rank": null,
+      "input_sha256": "3011f0559d582c9ea54ad640761fbd76c6fb5a0926f5bd92b800a05303bc104c",
+      "ucp_http_code": null,
+      "status_endpoint": "robots",
+      "status_http_code": 429
+    },
+    {
+      "brand": "Brooklinen",
+      "domain": "www.brooklinen.com",
+      "started_utc": "2027-01-01T03:08:45Z",
+      "observed_utc": "2027-01-01T03:09:02Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "rate-limited",
+      "ucp_status": "detected",
+      "score": null,
+      "confirmed_points": 67,
+      "dimensions": {
+        "protocol": 17,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:47Z",
+          "sha256": "2ffd5dcf7176e103664ad3b66f85704267d269d2a532dedd431f515259f919ea"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:51Z",
+          "sha256": "1ff009197f1602ef77e1ad4a6b294425cbe0dc9bac514958bcac8502a80d560d"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:54Z",
+          "sha256": "d8a69b4edd0c7aa4ad0e96c70be08aeaa0d19f75ce4d18da7cf84067da778423"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:56Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:00Z",
+          "sha256": "f3c85f13c1128fed3c0299c494b3c59144e9fd7ef79a4f4fc6094227d076ab6a"
+        },
+        "product_page": {
+          "http_status": 429,
+          "outcome": "rate-limited",
+          "utc": "2027-01-01T03:09:02Z",
+          "sha256": "7b34482ac7231f4e1ecf503812bfcff69161077c6da8302bbb4ea0dcc6397fed"
+        }
+      },
+      "rank": null,
+      "input_sha256": "ba0ec981d9a05befe096e5cdfb52010350413f165985beac55dd7db2e22b7b93",
+      "ucp_http_code": 200,
+      "status_endpoint": "product_page",
+      "status_http_code": 429
+    },
+    {
+      "brand": "Drawn & Quarterly",
+      "domain": "drawnandquarterly.com",
+      "started_utc": "2027-01-01T03:13:22Z",
+      "observed_utc": "2027-01-01T03:13:23Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "restricted",
+      "ucp_status": "unobserved",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 403,
+          "outcome": "restricted",
+          "utc": "2027-01-01T03:13:23Z",
+          "sha256": "4cb9981008039d009d743a1872c417eeef23e4d602652f166004e79fddbc6920"
+        }
+      },
+      "rank": null,
+      "input_sha256": "dc732f2fb2fc6fd3ba7fecf63645c5e3c21dbd0b5c7337bd1cdd7a61ed5f6892",
+      "ucp_http_code": null,
+      "status_endpoint": "robots",
+      "status_http_code": 403
+    },
+    {
+      "brand": "Form Nutrition",
+      "domain": "formnutrition.com",
+      "started_utc": "2027-01-01T03:07:55Z",
+      "observed_utc": "2027-01-01T03:07:56Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "restricted",
+      "ucp_status": "unobserved",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 403,
+          "outcome": "restricted",
+          "utc": "2027-01-01T03:07:56Z",
+          "sha256": "2cf33afa73d42b8c375e6c70fc964782d1be528b0741958f2dad0212e9c1bf48"
+        }
+      },
+      "rank": null,
+      "input_sha256": "04254d1b73edd4e1408db01d79f338299eff9eb7ae5876e14f527603d011f313",
+      "ucp_http_code": null,
+      "status_endpoint": "robots",
+      "status_http_code": 403
+    },
+    {
+      "brand": "Glossier",
+      "domain": "www.glossier.com",
+      "started_utc": "2027-01-01T03:08:45Z",
+      "observed_utc": "2027-01-01T03:09:02Z",
+      "platform": "Shopify",
+      "catalog_adapter": "shopify_graphql_2026-01",
+      "status": "rate-limited",
+      "ucp_status": "detected",
+      "score": null,
+      "confirmed_points": 67,
+      "dimensions": {
+        "protocol": 17,
+        "catalog": 25,
+        "robots": 15,
+        "schema": 0,
+        "policy": 10,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 5,
+          "variant_id": 4,
+          "price": 4,
+          "currency": 4,
+          "in_stock": 4,
+          "sku": 4
+        },
+        "robots": {
+          "OAI-SearchBot": 5,
+          "ClaudeBot": 5,
+          "PerplexityBot": 5
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 5,
+          "policy_detail": 5
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:47Z",
+          "sha256": "6cdd0ab87e344bfab2318e14061ef97f5b8833f7927c504307012abb079afc27"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:51Z",
+          "sha256": "d8152e4d3aee8b048068fe2110d677537d536e624d6cc90854e49f481b2e6224"
+        },
+        "graphql_2026-01": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:54Z",
+          "sha256": "0d455e6975be47ca50a7db2cb99ea959e64f4e144540b36dfd4405f12395fae3"
+        },
+        "policy_mcp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:57Z",
+          "sha256": "bac736f7ed22d726c4e1ed6d50ad998715d70631d2e28d82f3a2cb18370f8335"
+        },
+        "home": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:00Z",
+          "sha256": "bb95263064876db3ee244b0fa68612133fa34ba5032cdbfbea28b3203f7f7941"
+        },
+        "product_page": {
+          "http_status": 429,
+          "outcome": "rate-limited",
+          "utc": "2027-01-01T03:09:02Z",
+          "sha256": "7b34482ac7231f4e1ecf503812bfcff69161077c6da8302bbb4ea0dcc6397fed"
+        }
+      },
+      "rank": null,
+      "input_sha256": "6b1e02996933c2aa768f0a391531a76ead0e368035b701fa6bd4e199d86c7b77",
+      "ucp_http_code": 200,
+      "status_endpoint": "product_page",
+      "status_http_code": 429
+    },
+    {
+      "brand": "Grüum",
+      "domain": "www.gruum.com",
+      "started_utc": "2027-01-01T03:12:55Z",
+      "observed_utc": "2027-01-01T03:13:15Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "restricted",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:12:57Z",
+          "sha256": "738aed7d12fa8a3bd69695099f9d70e28408f68d45302c3c5b234a32c040db8a"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:02Z",
+          "sha256": "d12f324f3a656f78102d0f08fd66df5c335325c23651405d5939da97cc2e55d5"
+        },
+        "graphql_2026-01": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:06Z",
+          "sha256": "b63260f82e0785c9ac048c7792a46166f20722b6cec672cf9b069a9f0d37613e"
+        },
+        "graphql_2025-10": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:09Z",
+          "sha256": "7b6ecd95311f7369d76b6de7e4dffa054b573feaa8569736ff689c1795f2b45d"
+        },
+        "policy_mcp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:13:13Z",
+          "sha256": "ba2832b87aca76a355e494d9e72e5b55cb7928c1913c02fba8dcee7e30cdd800"
+        },
+        "products_json": {
+          "http_status": 403,
+          "outcome": "restricted",
+          "utc": "2027-01-01T03:13:15Z",
+          "sha256": "a28730ac79fe8fd21fec52322a2475148ab0bbd74610f5e767199c4119dbdb77"
+        }
+      },
+      "rank": null,
+      "input_sha256": "6881e8718d9098f30c7317d95dfb8f299e1e639f7f26b46023c8149bfb674abb",
+      "ucp_http_code": 404,
+      "status_endpoint": "products_json",
+      "status_http_code": 403
+    },
+    {
+      "brand": "Gymshark",
+      "domain": "www.gymshark.com",
+      "started_utc": "2027-01-01T03:08:45Z",
+      "observed_utc": "2027-01-01T03:09:10Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "restricted",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:48Z",
+          "sha256": "8b1027003bcdd5e1bb392d057f6cb818939c109df42b6270ca03a9384c29fe82"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:54Z",
+          "sha256": "cca4d8550a9de24da872f536043b5918ed1fee5440826be08670395808fa6991"
+        },
+        "graphql_2026-01": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:59Z",
+          "sha256": "cca4d8550a9de24da872f536043b5918ed1fee5440826be08670395808fa6991"
+        },
+        "graphql_2025-10": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:09:03Z",
+          "sha256": "cca4d8550a9de24da872f536043b5918ed1fee5440826be08670395808fa6991"
+        },
+        "policy_mcp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:09:08Z",
+          "sha256": "cca4d8550a9de24da872f536043b5918ed1fee5440826be08670395808fa6991"
+        },
+        "products_json": {
+          "http_status": 403,
+          "outcome": "restricted",
+          "utc": "2027-01-01T03:09:10Z",
+          "sha256": "8dcbdbdc1dcf9d9e93c9b95e69c7e86c29c4f0fd5c056b1437f48c730c3a077b"
+        }
+      },
+      "rank": null,
+      "input_sha256": "230e6652667b0ca6e4ed2e97f69ce5023dd047aeaaa535f5a7bf2e2759c304e4",
+      "ucp_http_code": 404,
+      "status_endpoint": "products_json",
+      "status_http_code": 403
+    },
+    {
+      "brand": "Hydro Flask",
+      "domain": "www.hydroflask.com",
+      "started_utc": "2027-01-01T03:11:21Z",
+      "observed_utc": "2027-01-01T03:11:42Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "restricted",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:23Z",
+          "sha256": "424ace37afdc22cfba198abaa023fffb5108adb9a9a0d990e96586a80a7c521f"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:27Z",
+          "sha256": "bf6610b4fd9a91578a949600012caee9c4e1007e502c302125311a6a4ab4b7df"
+        },
+        "graphql_2026-01": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:31Z",
+          "sha256": "e242ea301b6826df03f4b1be2a5f23c47ae95514d26c39d97df860e8fc708f26"
+        },
+        "graphql_2025-10": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:36Z",
+          "sha256": "07cdb89f65124385e378ad75b720d34a0f00d52350df036d08e0e64fbbec2ce0"
+        },
+        "policy_mcp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:40Z",
+          "sha256": "ee9390228bf4513dc57fda101db6f932205a172a4c869d4bac9b93ccd245d6b8"
+        },
+        "products_json": {
+          "http_status": 403,
+          "outcome": "restricted",
+          "utc": "2027-01-01T03:11:42Z",
+          "sha256": "425df43052bba0523eca56b33062467ee6e230f3a9ef0188478513c6a0470fcf"
+        }
+      },
+      "rank": null,
+      "input_sha256": "04fc1e0e6dcadcb77fbd33ab841186a7c777710f679698bef52f4cde58947a4f",
+      "ucp_http_code": 404,
+      "status_endpoint": "products_json",
+      "status_http_code": 403
+    },
+    {
+      "brand": "Landyachtz",
+      "domain": "landyachtz.com",
+      "started_utc": "2027-01-01T03:07:55Z",
+      "observed_utc": "2027-01-01T03:08:14Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "unavailable",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:07:56Z",
+          "sha256": "d03253e0b419824a752448e5c7ea9df103ab8938cb8d8686e62eae4128f8147c"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:07:57Z",
+          "sha256": "3ff6168aa4f0c43738f6f3d3d6162554d558131febdb3c49517f1f661bb6f25b"
+        },
+        "graphql_2026-01": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:01Z",
+          "sha256": "717e90d514111037ccd69ff72e2a902a162cd11f43db563dcfb25d84e00d3488"
+        },
+        "graphql_2025-10": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:05Z",
+          "sha256": "cf886c91f63dd6926e951c10194e0c1792973b51112e7f92742c54a2e120b2e4"
+        },
+        "policy_mcp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:08Z",
+          "sha256": "0a4cac2a0b1db4100859943ff08ea45e8ba92c52581fed05df33e749808726f9"
+        },
+        "products_json": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:08:11Z",
+          "sha256": "0cf723af7c2919bcdefe98adbcd3a1064fd7057a21f1558520293ddd1d4c290d"
+        },
+        "woo": {
+          "http_status": 500,
+          "outcome": "http_error",
+          "utc": "2027-01-01T03:08:14Z",
+          "sha256": "24c31b4d0721cd462cd883bf9967d5332337f3fa990213d1db30658064417726"
+        }
+      },
+      "rank": null,
+      "input_sha256": "5902634214968452000c47fa4296225c8ee2f87d3756440d25ba0a39048cfc33",
+      "ucp_http_code": 404,
+      "status_endpoint": "woo",
+      "status_http_code": 500
+    },
+    {
+      "brand": "OnePlus",
+      "domain": "www.oneplus.com",
+      "started_utc": "2027-01-01T03:14:05Z",
+      "observed_utc": "2027-01-01T03:14:07Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "restricted",
+      "ucp_status": "unobserved",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 403,
+          "outcome": "restricted",
+          "utc": "2027-01-01T03:14:07Z",
+          "sha256": "5eaa65bdced6c6424380b5a5b74bd822e44a0e66426d4d81afd13ced24e3a5ed"
+        }
+      },
+      "rank": null,
+      "input_sha256": "94a758b61d802b92384396f014c53580b4a2828ffca5fc50fb7e06e886d65c5a",
+      "ucp_http_code": null,
+      "status_endpoint": "robots",
+      "status_http_code": 403
+    },
+    {
+      "brand": "Patagonia",
+      "domain": "www.patagonia.com",
+      "started_utc": "2027-01-01T03:08:45Z",
+      "observed_utc": "2027-01-01T03:08:47Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "robots-unconfirmed",
+      "ucp_status": "unobserved",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:08:47Z",
+          "sha256": "29fa8dcff45d5cf0e303a8f9999d407abacde5047074fb0754f36c94c43b83dd"
+        }
+      },
+      "rank": null,
+      "input_sha256": "e0e251caf50ff601e25d042af6b1f4af381d40f60436f5867c8fe7ac3d08c9af",
+      "ucp_http_code": null,
+      "status_endpoint": "robots",
+      "status_http_code": 200
+    },
+    {
+      "brand": "Peak Design",
+      "domain": "www.peakdesign.com",
+      "started_utc": "2027-01-01T03:09:25Z",
+      "observed_utc": "2027-01-01T03:09:32Z",
+      "platform": "Shopify",
+      "catalog_adapter": null,
+      "status": "unavailable",
+      "ucp_status": "detected",
+      "score": null,
+      "confirmed_points": 17,
+      "dimensions": {
+        "protocol": 17,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 10,
+          "acp": 0,
+          "mcp": 7,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:26Z",
+          "sha256": "e08a460e3a572c5dfe294157186b645defe37a324d89ab1a539052ed93529f0f"
+        },
+        "ucp": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:09:30Z",
+          "sha256": "cf431761c763753e77526335994dcaa974971a2a1c77251c97b82f4721a73a72"
+        },
+        "graphql_2026-01": {
+          "http_status": 500,
+          "outcome": "http_error",
+          "utc": "2027-01-01T03:09:32Z",
+          "sha256": "f181a5d1cc4572985a459560ac50c6035859fcb3c6ed4f6057eddbc75b289f71"
+        }
+      },
+      "rank": null,
+      "input_sha256": "e72c972d5d81e69daa49ba0d6f1e291d40fcc4d814ae377e596355f8e7f7f6a2",
+      "ucp_http_code": 200,
+      "status_endpoint": "graphql_2026-01",
+      "status_http_code": 500
+    },
+    {
+      "brand": "Reformation",
+      "domain": "www.thereformation.com",
+      "started_utc": "2027-01-01T03:10:42Z",
+      "observed_utc": "2027-01-01T03:10:49Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "restricted",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:10:44Z",
+          "sha256": "83cbe3d6e3ea259472bd91b692977c078acd96872a8664bf42c93c84d0206a68"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:10:47Z",
+          "sha256": "7da32c1b29ba27bd36d89e0dd23b959ecf75d7768a88855f4ec57a278520da06"
+        },
+        "graphql_2026-01": {
+          "http_status": null,
+          "outcome": "disallowed",
+          "utc": "2027-01-01T03:10:47Z",
+          "sha256": null
+        },
+        "policy_mcp": {
+          "http_status": null,
+          "outcome": "disallowed",
+          "utc": "2027-01-01T03:10:47Z",
+          "sha256": null
+        },
+        "products_json": {
+          "http_status": 403,
+          "outcome": "restricted",
+          "utc": "2027-01-01T03:10:49Z",
+          "sha256": "03bb6db2a83d25d8e9087903cb9ce1b2fe98f881f3ebd125cd0d220be3d3ff59"
+        }
+      },
+      "rank": null,
+      "input_sha256": "022f6bcce19e936e1022c3eb66ef0caa67477dc04a69e2971906dc866164648a",
+      "ucp_http_code": 404,
+      "status_endpoint": "products_json",
+      "status_http_code": 403
+    },
+    {
+      "brand": "Uniqlo",
+      "domain": "www.uniqlo.com",
+      "started_utc": "2027-01-01T03:13:53Z",
+      "observed_utc": "2027-01-01T03:14:05Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "unavailable",
+      "ucp_status": "unobserved",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": null,
+          "outcome": "timeout",
+          "utc": "2027-01-01T03:14:05Z",
+          "sha256": null
+        }
+      },
+      "rank": null,
+      "input_sha256": "b1cc740177d4196292d15231a91696f149bd6130bca401126b28e8e7275990e5",
+      "ucp_http_code": null,
+      "status_endpoint": "robots",
+      "status_http_code": null
+    },
+    {
+      "brand": "Wild Souls",
+      "domain": "www.wildsouls.gr",
+      "started_utc": "2027-01-01T03:16:18Z",
+      "observed_utc": "2027-01-01T03:16:24Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "restricted",
+      "ucp_status": "restricted",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:16:21Z",
+          "sha256": "8cf9b1a63e2cc8b4f8c5c70256fe47a8a06f35e22dbbd18d1961447150a5866e"
+        },
+        "ucp": {
+          "http_status": 403,
+          "outcome": "restricted",
+          "utc": "2027-01-01T03:16:24Z",
+          "sha256": "459b448a2d556507d2d2b8a8b933d67f0beb622097bea9f5bd9eb0398c7cf783"
+        }
+      },
+      "input_sha256": "a934732efbed02543c8dce1216405f0391523abc5f87e3b76ea77db73335762f",
+      "prior": {
+        "domain": "wildsouls.gr",
+        "started_utc": "2027-01-01T03:13:45Z",
+        "observed_utc": "2027-01-01T03:13:46Z",
+        "status": "redirect",
+        "ucp_status": "unobserved",
+        "receipts": {
+          "robots": {
+            "http_status": 302,
+            "outcome": "redirect",
+            "utc": "2027-01-01T03:13:46Z",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "ucp_http_code": null,
+        "status_endpoint": "robots",
+        "status_http_code": 302
+      },
+      "rank": null,
+      "ucp_http_code": 403,
+      "status_endpoint": "ucp",
+      "status_http_code": 403
+    },
+    {
+      "brand": "YETI",
+      "domain": "www.yeti.com",
+      "started_utc": "2027-01-01T03:11:42Z",
+      "observed_utc": "2027-01-01T03:11:49Z",
+      "platform": "Unknown",
+      "catalog_adapter": null,
+      "status": "restricted",
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "score": null,
+      "confirmed_points": 0,
+      "dimensions": {
+        "protocol": 0,
+        "catalog": 0,
+        "robots": 0,
+        "schema": 0,
+        "policy": 0,
+        "handoff": 0
+      },
+      "checks": {
+        "protocol": {
+          "ucp": 0,
+          "acp": 0,
+          "mcp": 0,
+          "llms": 0
+        },
+        "catalog": {
+          "product": 0,
+          "variant_id": 0,
+          "price": 0,
+          "currency": 0,
+          "in_stock": 0,
+          "sku": 0
+        },
+        "robots": {
+          "OAI-SearchBot": 0,
+          "ClaudeBot": 0,
+          "PerplexityBot": 0
+        },
+        "schema": {
+          "product": 0,
+          "offer": 0,
+          "returns": 0,
+          "shipping": 0
+        },
+        "policy": {
+          "policy_query_or_faq": 0,
+          "policy_detail": 0
+        },
+        "handoff": {
+          "permalink": 0
+        }
+      },
+      "receipts": {
+        "robots": {
+          "http_status": 200,
+          "outcome": "ok",
+          "utc": "2027-01-01T03:11:44Z",
+          "sha256": "0abd5f304c878ed5ec0f14411aa33854f99fa3374acd5a11fada0c6571776f1f"
+        },
+        "ucp": {
+          "http_status": 404,
+          "outcome": "HTTP 404",
+          "utc": "2027-01-01T03:11:47Z",
+          "sha256": "2434f3a49f56b9c4752810c28965c5441318a486b3152d1f6f72ccb2299201c4"
+        },
+        "graphql_2026-01": {
+          "http_status": 403,
+          "outcome": "restricted",
+          "utc": "2027-01-01T03:11:49Z",
+          "sha256": "8293f115e5171bbe537eaa9865f5b25daf346a0a81505d66d1dd9a96afa4bc7c"
+        }
+      },
+      "rank": null,
+      "input_sha256": "0aebcc9d893922905d4dfe5df11876799ebe829ec6f95211b7ad13b40ef8e950",
+      "ucp_http_code": 404,
+      "status_endpoint": "graphql_2026-01",
+      "status_http_code": 403
+    }
+  ]
+}

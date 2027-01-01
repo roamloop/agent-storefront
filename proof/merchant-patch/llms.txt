@@ -1,0 +1,12 @@
+# your-store.example.com
+
+> Browse the merchant's public storefront and review purchases on its site.
+
+## Shopping
+
+- [Store](https://your-store.example.com/)
+- [UCP discovery](https://your-store.example.com/.well-known/ucp)
+- [ACP service list](https://your-store.example.com/.well-known/acp.json)
+- [Returns and refunds](https://your-store.example.com/returns/)
+
+Search the catalog with a JSON POST to https://your-store.example.com/ucp/catalog/search. Browse a sample with `{"query":""}`.

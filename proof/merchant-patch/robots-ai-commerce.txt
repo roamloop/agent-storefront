@@ -1,0 +1,6 @@
+# Merge only the desired lines into each approved existing group in robots.txt.
+# Keep all other restrictions. Do not replace the file or start a broader group.
+Allow: /.well-known/ucp$
+Allow: /.well-known/acp.json$
+Allow: /llms.txt$
+Allow: /ucp/catalog/search$

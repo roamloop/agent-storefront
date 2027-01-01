@@ -1,0 +1,30 @@
+{
+  "mcp": "2.4.1",
+  "store": "1.0.0",
+  "tests": [
+    {
+      "transport": "stdio",
+      "protocol": "2025-11-25",
+      "tools": 8,
+      "query": "EU/UK",
+      "sku": "so101-12v-eu",
+      "total_minor_units": 51892,
+      "charge": false,
+      "wrong_total_rejected": true,
+      "retry_rejected": true,
+      "cancel": "canceled"
+    },
+    {
+      "transport": "streamable-http",
+      "protocol": "2025-11-25",
+      "tools": 8,
+      "query": "EU/UK",
+      "sku": "so101-12v-eu",
+      "total_minor_units": 51892,
+      "charge": false,
+      "wrong_total_rejected": true,
+      "retry_rejected": true,
+      "cancel": "canceled"
+    }
+  ]
+}

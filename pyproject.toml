@@ -4,19 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-storefront"
-version = "0.2.0"
-description = "A local product catalog, UCP search profile, MCP tools and scoped checkout simulator."
-readme = "README.md"
+version = "1.0.0"
+description = "Mount live storefronts as read-only MCP tools for product search, policy answers and checkout links."
+readme = "PACKAGE.md"
 license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 requires-python = ">=3.11"
 authors = [{ name = "RoamLoop Maintainers" }]
-keywords = ["ucp", "acp", "mcp", "agentic-commerce", "shopify", "stripe", "ai-agents"]
+keywords = ["ucp", "acp", "mcp", "agentic-commerce", "storefront", "catalog", "ai-agents"]
 classifiers = [
-  "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
 ]
 
 [project.scripts]
@@ -26,7 +27,7 @@ agent-storefront = "agent_storefront.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-agent_storefront = ["studio.html", "field.json"]
+agent_storefront = ["studio.html", "field.json", "snapshot.json", "explorer.html", "sandbox.css"]
 
 [tool.ruff]
 line-length = 100

@@ -1,0 +1,334 @@
+{
+  "environment": "CPython 3.14.6, macOS, development and verification only",
+  "packages": [
+    {
+      "name": "annotated-types",
+      "version": "0.9.0",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "616ee65982f57fd71b1b38656646a51c2e0e6b955d5696d5b5bf806999b50960"
+    },
+    {
+      "name": "anyio",
+      "version": "4.17.0",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "23e29f3a48ca37430121cc1fbd41e4445c8f48b988f49434cfed95a5656f67c8"
+    },
+    {
+      "name": "attrs",
+      "version": "26.2.0",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "1c211357e83fe5bbc7688e8e60d40a0a5484dabf4168f03be4fe53bc2461414e"
+    },
+    {
+      "name": "build",
+      "version": "1.6.1",
+      "license": "MIT",
+      "role": "Build frontend",
+      "metadata_sha256": "f3623590844a25dcf308a71a988c73e293b7ef779a1f43acb83ad1be218d61a0"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "license": "MIT-0",
+      "role": "Transitive",
+      "metadata_sha256": "558bafb9093a8e790175d9ecff9688382981d744877dad86fd6770db0f4dc918"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "license": "BSD-3-Clause",
+      "role": "Transitive",
+      "metadata_sha256": "63d23e734a4c63191d956c85a399291729141377c9af847dcd2b4b450e0b81cc"
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "role": "Transitive",
+      "metadata_sha256": "ded529ae70bd0d96088af3745376f28a814adf41f465b5ec89d482dc112eed00"
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.6",
+      "license": "MIT AND PSF-2.0",
+      "role": "Transitive",
+      "metadata_sha256": "b9b4cbbc1f3165e50fbc4696c433fe82b8a151fde65eede28fb6ec5efb3e1fab"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64"
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.18.4",
+      "license": "BSD-3-Clause",
+      "role": "Transitive",
+      "metadata_sha256": "fecc62c1f6ddddc172f5458be8030b620666ed832dfdd3b270defedc97b0200e"
+    },
+    {
+      "name": "httpx2",
+      "version": "2.18.4",
+      "license": "BSD-3-Clause AND MIT",
+      "role": "Transitive",
+      "metadata_sha256": "b8ed2b836a9bd1ca8e873d1bd625d16406dd53794a610f58b728eb0a89b41f48"
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "license": "BSD-3-Clause",
+      "role": "Transitive",
+      "metadata_sha256": "cd6f4b1f0b35d68da5da0e00fafbc5880c3624709bc4cf77759b34e3608e0416"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "license": "MIT",
+      "role": "Schema checks",
+      "metadata_sha256": "05b189866ca98a96da3934bf6b83687ced3ff85325273b77e16b705f6d8b26d2"
+    },
+    {
+      "name": "jsonschema-path",
+      "version": "0.5.0",
+      "license": "Apache-2.0",
+      "role": "Transitive",
+      "metadata_sha256": "cd7e9a4426436980f099d826dbce8f61afa6603b496385fba9a9eb0ad59cdd48"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "35abd41757f32b4ea24756920ded47b70173d77cbc052a5a6d3ab583b2e8d89d"
+    },
+    {
+      "name": "lazy-object-proxy",
+      "version": "1.13.1",
+      "license": "BSD-2-Clause",
+      "role": "Transitive",
+      "metadata_sha256": "6cbebc940f1614314508dc2b3228d1babcee703cd35cb43777b8a6f93ab531d3"
+    },
+    {
+      "name": "mcp",
+      "version": "2.4.1",
+      "license": "MIT",
+      "role": "MCP client tests",
+      "metadata_sha256": "cb7a6a21efc7c57180e3e984159a57dd7da7047883462af625bb1a71fce01601"
+    },
+    {
+      "name": "mcp-types",
+      "version": "2.4.1",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "b744e6a1e51f30b7e7b17edca61222c40fe6e36447a7a0045bf98323d3efad44"
+    },
+    {
+      "name": "openapi-schema-validator",
+      "version": "0.9.0",
+      "license": "BSD-3-Clause",
+      "role": "Transitive",
+      "metadata_sha256": "a2686e8af37c337b47a05223f6708f33ab44b43e24915f5c2d63ac0ec02979f0"
+    },
+    {
+      "name": "openapi-spec-validator",
+      "version": "0.9.0",
+      "license": "Apache-2.0",
+      "role": "OpenAPI checks",
+      "metadata_sha256": "52e6672f9f16d61ade2291b93faeffa3372719cb342ab57f26bc49a2ee656f9e"
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.2",
+      "license": "Apache-2.0",
+      "role": "Transitive",
+      "metadata_sha256": "3f0b13edb5653151761efab706b1d49bb0886d7c9e227283265b8c71a76702a2"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "role": "Transitive",
+      "metadata_sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62"
+    },
+    {
+      "name": "pathable",
+      "version": "0.6.0",
+      "license": "Apache-2.0",
+      "role": "Transitive",
+      "metadata_sha256": "c418727931012c2306cb8fa2726d044616c3178c1fc078ce182385dcf2b59922"
+    },
+    {
+      "name": "pip",
+      "version": "26.1.2",
+      "license": "MIT",
+      "role": "Environment installer",
+      "metadata_sha256": "17832de47b5dc23e46253ba16462520036f28d9a27d5c30157784952ca4e69b2"
+    },
+    {
+      "name": "playwright",
+      "version": "1.66.1",
+      "license": "Apache-2.0",
+      "role": "Browser tests",
+      "metadata_sha256": "98f856db0e64068e65b926197cc2c57e80add61cf74e2dd1b1f0950b19ed854a"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.13",
+      "license": "BSD-3-Clause",
+      "role": "Transitive",
+      "metadata_sha256": "62b07b37a67e169cc5910452c9b64060d0818fedb6cae20a9f2143e8ed8d679e"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "8f5e54d1880bfcdd9a002ae23f584484f73347b8e67b9c0697fd2a450dc2baae"
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.16.4",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "bf08a191733956e328364d9906dfa2c8a1f5f9e146b994bac0a41fbaeec04653"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "e2974df53f117ed0aa9af6b0ca3de6ee75ec50e774cf8a7499c8f80eaca07b75"
+    },
+    {
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "1ea0c9f139b8c928276b3628af165955f6f764491448a6ad8f103cdcbb382da3"
+    },
+    {
+      "name": "pyproject_hooks",
+      "version": "1.3.3",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "844e375bb28dcbe42a0502fbd9428d9ba4669db25028ee7a7afaa8dd7ada2e00"
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.5",
+      "license": "BSD-3-Clause",
+      "role": "Transitive",
+      "metadata_sha256": "d9c04248fa896dc59af9efe6d2f549e28c332ae16853283178cfe11bd0dd8b82"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.37",
+      "license": "Apache-2.0",
+      "role": "Transitive",
+      "metadata_sha256": "2f0953169a69aa8a93f51d4dc7abcdb5aa3955b88b5740409e19c6cced42dd6a"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "license": "MIT",
+      "role": "OpenAPI fixture",
+      "metadata_sha256": "a1784fe204710a47f24ede2e0416a0a809f65d254aa8ed3b21cd125cbab5164a"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "license": "MIT",
+      "role": "Schema references",
+      "metadata_sha256": "c93b00e6ab1524fd60848376604c189a114374776475c25a31d57be47b29de6a"
+    },
+    {
+      "name": "rfc3339-validator",
+      "version": "0.1.4",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "ac4dc2cdea6a8b61c16babbf35c0e9fa6e22e45f1c0338e66e089108dde872d2"
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.12.2",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "29ef46dfadedf8778ac2ac9fb52f8034d37d42496be438d737e29dd6d82d18d0"
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.8",
+      "license": "MIT",
+      "role": "Lint and format",
+      "metadata_sha256": "59311f8665d2121e807d36d0fe38f6e81fd9006941d2a6caf519ddb266b53f44"
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "license": "MIT",
+      "role": "Build backend",
+      "metadata_sha256": "24939b84ead30ff4581918c8d5a95aafd377f6a8afc61f30ea18358a8786bfa4"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "562042078c2752549f6d8a7c86dbc5dd708088a7be6d80672ec7b07100b72468"
+    },
+    {
+      "name": "sse-starlette",
+      "version": "5.0.1",
+      "license": "BSD-3-Clause",
+      "role": "Transitive",
+      "metadata_sha256": "9e79a83f7605724f9aeae4f6359f9c3f9ce1017f029a09fe7bf38e9ee68341d8"
+    },
+    {
+      "name": "starlette",
+      "version": "1.11.2",
+      "license": "BSD-3-Clause",
+      "role": "Transitive",
+      "metadata_sha256": "fc72427d1adcb59fb3842d972c461cde6bc48cf37d7d9463b7dc36496a6fefda"
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "1fd496f290853214e630d96f7163d2dd916f84ebe634b58aa827d6853e8f8610"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "license": "MIT",
+      "role": "Transitive",
+      "metadata_sha256": "7306933907768b0098784e56dfd678242f52383ff3e35c10a4c150539393d6ec"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license": "PSF-2.0",
+      "role": "Transitive",
+      "metadata_sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46"
+    },
+    {
+      "name": "uv",
+      "version": "0.14.0",
+      "license": "MIT OR Apache-2.0",
+      "role": "Local uvx tests",
+      "metadata_sha256": "3f1bf2465244ff64c068d686788604d83d735668a8a60708a9dba5ed502503b1"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.58.0",
+      "license": "BSD-3-Clause",
+      "role": "Transitive",
+      "metadata_sha256": "df447d346914b0797271b2a379470e3840de6b2dc0d2a0336e4c92872162a63a"
+    }
+  ]
+}

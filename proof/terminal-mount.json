@@ -1,0 +1,17 @@
+{
+  "utc": "2027-01-01T03:51:42Z",
+  "command_sha256": "52b425475ac29384bbb7972f0371d87d18c417f8876b71946d35d83845139f83",
+  "tty": true,
+  "stdout_bytes": 0,
+  "through_sample_ms": 3681,
+  "exit_code": 0,
+  "stderr_sha256": "299038c54641b4e0363864799f25f37daba71c105add9da300ab609e2c0e36df",
+  "store": "www.awaytravel.com",
+  "path_type": "buy",
+  "variant_id_sha256": "5add77f52aa858a7d4e0f1142bc2567393f8e93584b7e29f1ef4d862f54f1e59",
+  "checkout_url_sha256": "af009a31dcc1d1b23dead76fc6a4e0a4338175708e38558362cc7110b816bc55",
+  "sku_lines": 3,
+  "stock_shown": true,
+  "ready": true,
+  "checkout_binding_sha256": "47bf7bafc3fdaf3c5ed98772c3a32c89fb0d3fd25e1ab89f8c6e2f71b6b04127"
+}

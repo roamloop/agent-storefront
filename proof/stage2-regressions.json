@@ -1,0 +1,412 @@
+{
+  "method": "The same Stage 2 unittest cases and shared CSV fixtures ran first against a scratch copy of the Stage 1 handoff and then against the local revision. Both browser runs used tests/chrome_stage2.py on offline files. Results for the baseline are observations, not a bundled copy of the old software.",
+  "baseline": {
+    "proof/SHA256SUMS": "85016a741ecc222773147032e24472833237074d57a63312790117cb5a78385c",
+    "studio-v1.html": "2bfbd919fdf94359daf9b5cb85b88bdc1a788eb4625df8f1d35f6136907b12ac",
+    "proof/agent_storefront-1.0.0-py3-none-any.whl": "8d507a134910228ac4a49a0209d6020f0854ac78e22c795b96499bdccfe939e5"
+  },
+  "inputs": {
+    "tests/test_stage2.py": "8ea81fef22284592b8e09086a4f8ab7b40dd2f391994bbe5a0129d6b29bdbbad",
+    "tests/csv_cases.json": "099b58289fccdc367830560e6e1b3827f17fe0a429220a7d664d065d087a8c21",
+    "tests/chrome_stage2.py": "3e227b187d8346cd07dbc34204057e560152f2e71b4845a3f35ffa6bb1306ebd"
+  },
+  "regressions": [
+    {
+      "id": "P0-01",
+      "test": "test_01_exact_across_parents_and_ambiguous_ids",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P0-01",
+      "test": "test_01_filters_precede_preview_cap_and_follow_match",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P0-01",
+      "test": "test_01_fourth_option_across_stores",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P0-01",
+      "test": "test_01_fresh_exact_option_beats_unrelated_remote_hits",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P0-01",
+      "test": "test_01_fresh_full_detail_beats_cached_partial_search",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P0-01",
+      "test": "test_01_missing_identifier_is_not_a_longer_sku",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P0-01",
+      "test": "test_01_parent_mention_is_not_a_confirmed_variant",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P0-01",
+      "test": "test_01_parent_title_cannot_override_a_specific_option",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P0-01",
+      "test": "test_01_partial_codes_do_not_select_a_different_option",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P0-01",
+      "test": "test_01_sold_out_is_never_short",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P0-01",
+      "test": "test_01_woo_parent_evidence_is_not_the_selected_offer",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P1-02",
+      "test": "test_02_eu_stdio",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P1-02",
+      "test": "test_02_local_ucp_stock_filter",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P1-02",
+      "test": "test_02_loopback_mcp_and_ucp",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P1-02",
+      "test": "test_02_option_priority_before_stock",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P1-03",
+      "test": "test_03_compile_rejects_currency_loss",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P1-03",
+      "test": "test_03_json_and_compiled_files",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P1-03",
+      "test": "test_03_jsonld_price_rejection_survives_cli_import",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P1-04",
+      "test": "test_04_keyboard_does_not_activate_close",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P1-05",
+      "test": "test_05_receipt_first_and_correct_tool_sets",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P2-06",
+      "test": "test_06_ranked_denominator",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P2-07",
+      "test": "test_07_link_scope",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P2-08",
+      "test": "test_08_compact_mobile_labels",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P2-09",
+      "test": "test_09_csv_width_aliases_and_collision_safe_ids",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P2-10",
+      "test": "test_10_collect_only_operator_targets",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P2-10",
+      "test": "test_10_no_targets_no_network",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P2-11",
+      "test": "test_11_smoke_digests_consistent",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P2-12",
+      "test": "test_12_protocol_boundary",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P2-13",
+      "test": "test_13_shopify_versions_and_served_header",
+      "before": "fail",
+      "after": "pass"
+    },
+    {
+      "id": "P2-14",
+      "test": "test_14_export_disclosure_and_install_scope",
+      "before": "fail",
+      "after": "pass"
+    }
+  ],
+  "chrome_before": {
+    "chrome": "159.0.8154.113",
+    "sha256": "2bfbd919fdf94359daf9b5cb85b88bdc1a788eb4625df8f1d35f6136907b12ac",
+    "runs": [
+      {
+        "width": 1440,
+        "height": 940,
+        "first_action_bottom": null,
+        "checks": {
+          "05_visible_sample": false,
+          "05_repository": false,
+          "08_initial_layout": true,
+          "08_rank": false,
+          "04_gruum_keyup": false,
+          "04_gruum_escape": false,
+          "04_away_keyup": false,
+          "04_away_escape": false,
+          "04_nutri_keyup": false,
+          "04_nutri_escape": false,
+          "04_composition": false,
+          "06_history": false,
+          "07_zero_handoff": false,
+          "07_evidence": false,
+          "06_median": false,
+          "06_empty": false,
+          "09_url_0": false,
+          "09_url_1": false,
+          "09_invalid_0": true,
+          "09_invalid_1": true,
+          "09_invalid_2": true,
+          "09_invalid_3": true,
+          "09_invalid_4": true,
+          "09_invalid_5": true,
+          "09_invalid_6": true,
+          "09_invalid_7": true,
+          "05_quote": false,
+          "05_receipt": false,
+          "05_import_action": false,
+          "02_exact_visible": false,
+          "02_in_view": true,
+          "02_pending_selection": false,
+          "02_sold_out": false,
+          "01_partial_code": false,
+          "01_shared_title": false,
+          "01_no_sibling_mix": false,
+          "03_yen": false,
+          "03_mixed": false,
+          "03_mixed_by_id": false,
+          "03_multiline": false,
+          "09_short": true,
+          "09_long": true,
+          "09_physical": false,
+          "03_unsupported_minor": false,
+          "03_currency_code": false,
+          "09_two_prices": false,
+          "09_wrong_unit": false,
+          "09_alias": false,
+          "14_disclosure": false,
+          "09_both_ids": false,
+          "09_distinct": false,
+          "09_collision": false,
+          "09_unicode": false,
+          "09_unpriced": false,
+          "09_no_unit": false,
+          "09_variant_limit": true,
+          "09_file_limit": true
+        },
+        "console_errors": 0,
+        "external_requests": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "first_action_bottom": null,
+        "checks": {
+          "05_visible_sample": false,
+          "05_repository": false,
+          "08_initial_layout": true,
+          "08_collapsed": false,
+          "08_ucp": false,
+          "08_rank": false,
+          "08_result_in_view": true,
+          "04_gruum_keyup": false,
+          "04_gruum_escape": false,
+          "04_away_keyup": false,
+          "04_away_escape": false,
+          "04_nutri_keyup": false,
+          "04_nutri_escape": false,
+          "04_composition": false,
+          "06_history": false,
+          "07_zero_handoff": false,
+          "07_evidence": false,
+          "06_median": false,
+          "06_empty": false,
+          "09_url_0": false,
+          "09_url_1": false,
+          "09_invalid_0": true,
+          "09_invalid_1": true,
+          "09_invalid_2": true,
+          "09_invalid_3": true,
+          "09_invalid_4": true,
+          "09_invalid_5": true,
+          "09_invalid_6": true,
+          "09_invalid_7": true,
+          "05_quote": false,
+          "05_receipt": false,
+          "05_import_action": false,
+          "02_exact_visible": false,
+          "02_in_view": true,
+          "02_pending_selection": false,
+          "02_sold_out": false,
+          "01_partial_code": false,
+          "01_shared_title": false,
+          "01_no_sibling_mix": false,
+          "03_yen": false,
+          "03_mixed": false,
+          "03_mixed_by_id": false,
+          "03_multiline": false,
+          "09_short": true,
+          "09_long": true,
+          "09_physical": false,
+          "03_unsupported_minor": false,
+          "03_currency_code": false,
+          "09_two_prices": false,
+          "09_wrong_unit": false,
+          "09_alias": false,
+          "14_disclosure": false,
+          "09_both_ids": false,
+          "09_distinct": false,
+          "09_collision": false,
+          "09_unicode": false,
+          "09_unpriced": false,
+          "09_no_unit": false,
+          "09_variant_limit": true,
+          "09_file_limit": true
+        },
+        "console_errors": 0,
+        "external_requests": 0
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "first_action_bottom": null,
+        "checks": {
+          "05_visible_sample": false,
+          "05_repository": false,
+          "08_initial_layout": true,
+          "08_collapsed": false,
+          "08_ucp": false,
+          "08_rank": false,
+          "08_result_in_view": false,
+          "04_gruum_keyup": false,
+          "04_gruum_escape": false,
+          "04_away_keyup": false,
+          "04_away_escape": false,
+          "04_nutri_keyup": false,
+          "04_nutri_escape": false,
+          "04_composition": false,
+          "06_history": false,
+          "07_zero_handoff": false,
+          "07_evidence": false,
+          "06_median": false,
+          "06_empty": false,
+          "09_url_0": false,
+          "09_url_1": false,
+          "09_invalid_0": true,
+          "09_invalid_1": true,
+          "09_invalid_2": true,
+          "09_invalid_3": true,
+          "09_invalid_4": true,
+          "09_invalid_5": true,
+          "09_invalid_6": true,
+          "09_invalid_7": true,
+          "05_quote": false,
+          "05_receipt": false,
+          "05_import_action": false,
+          "02_exact_visible": false,
+          "02_in_view": false,
+          "02_pending_selection": false,
+          "02_sold_out": false,
+          "01_partial_code": false,
+          "01_shared_title": false,
+          "01_no_sibling_mix": false,
+          "03_yen": false,
+          "03_mixed": false,
+          "03_mixed_by_id": false,
+          "03_multiline": false,
+          "09_short": true,
+          "09_long": true,
+          "09_physical": false,
+          "03_unsupported_minor": false,
+          "03_currency_code": false,
+          "09_two_prices": false,
+          "09_wrong_unit": false,
+          "09_alias": false,
+          "14_disclosure": false,
+          "09_both_ids": false,
+          "09_distinct": false,
+          "09_collision": false,
+          "09_unicode": false,
+          "09_unpriced": false,
+          "09_no_unit": false,
+          "09_variant_limit": true,
+          "09_file_limit": true
+        },
+        "console_errors": 0,
+        "external_requests": 0
+      }
+    ]
+  },
+  "chrome_after": "proof/stage2-chrome.json",
+  "historical_inputs": {
+    "tests/test_stage2.py": "27842b26250c1de9c80504ce9636ea0e9e57bb0f88a3be2918c6ea5523b83d77",
+    "tests/csv_cases.json": "099b58289fccdc367830560e6e1b3827f17fe0a429220a7d664d065d087a8c21",
+    "tests/chrome_stage2.py": "3e227b187d8346cd07dbc34204057e560152f2e71b4845a3f35ffa6bb1306ebd"
+  },
+  "round_2_note": "The only change to the Stage 2 test inputs is the requested Chinese observation heading. The original hashes and pre-fix observations are retained. The current Chrome pass uses the rebuilt HTML."
+}

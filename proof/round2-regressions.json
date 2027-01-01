@@ -1,0 +1,739 @@
+{
+  "method": "Identical Round 2 tests and fixtures ran first on the local pre-fix copy, then against the revision. The same Chrome harness exercised both standalone files offline. Failures include individual subtests. Controls that already passed are retained in both browser runs. No merchant endpoints were queried.",
+  "baseline": {
+    "proof/SHA256SUMS": "c553f570404dd9b8b06d6c06ff670ce2ef5db1f5f90b31f0e24fb6bd2376aa15",
+    "studio-v1.html": "e64ec6f1cc8d958a975295cb9230d5a90a15ded251d711157adc9ed362265d09",
+    "proof/agent_storefront-1.0.0-py3-none-any.whl": "4de503de1c5db3ea9c1e10e7751825e2ac035d6189c3acfddb223432960751d4"
+  },
+  "inputs": {
+    "tests/test_round2.py": "795f2c0c01e67ab5fd2589a67c23f0b05750b12792c53de71e634d7e75753cd1",
+    "tests/round2_cases.py": "bfdd283030703245e2b064bf15d85fc93d834a974ddb16fc3d471f600decf2c6",
+    "tests/chrome_round2.py": "3819940c3e0ddf14d9b8fe67e07e3d4e397e0925600b549e9d1b23e02b290817"
+  },
+  "regressions": [
+    {
+      "id": "A",
+      "test": "test_a_code_boundaries_both_sides_and_compatibility",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 7
+    },
+    {
+      "id": "A",
+      "test": "test_a_local_mcp_and_ucp_exclude_suggestions",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 7
+    },
+    {
+      "id": "A",
+      "test": "test_a_no_automatic_handoff_for_partial_or_compatible_text",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 7
+    },
+    {
+      "id": "A",
+      "test": "test_a_no_lowest_offer_or_qualified_hit",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 7
+    },
+    {
+      "id": "B",
+      "test": "test_b_parent_phrases_and_qualifiers",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 20
+    },
+    {
+      "id": "B",
+      "test": "test_b_stdio_and_loopback_mcp_ucp",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 18
+    },
+    {
+      "id": "B",
+      "test": "test_b_title_in_live_search_preserves_choices",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 7
+    },
+    {
+      "id": "C",
+      "test": "test_c_cross_field_tie_and_duplicate_ids",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 4
+    },
+    {
+      "id": "C",
+      "test": "test_c_literal_across_parent_products_and_refreshed_detail",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 1
+    },
+    {
+      "id": "C",
+      "test": "test_c_literal_and_normalized_collision_across_protocols",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 12
+    },
+    {
+      "id": "C",
+      "test": "test_c_live_ties_never_resolved_by_stock_or_price",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 24
+    },
+    {
+      "id": "D",
+      "test": "test_d_null_detail_revokes_both_aliases_until_newer_positive",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 3
+    },
+    {
+      "id": "D",
+      "test": "test_d_null_overrides_previously_eligible_historical_reads",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 1
+    },
+    {
+      "id": "D",
+      "test": "test_d_only_definitive_null_revokes_and_other_products_survive",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 1
+    },
+    {
+      "id": "D",
+      "test": "test_d_plan_change_drops_cached_tail_and_completeness",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 1
+    },
+    {
+      "id": "D",
+      "test": "test_d_plan_change_with_an_empty_variant_page",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 1
+    },
+    {
+      "id": "D",
+      "test": "test_d_plan_toggle_cannot_restore_unseen_tail",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 1
+    },
+    {
+      "id": "E",
+      "test": "test_e_absent_blank_and_zero_prices_are_distinct",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 1
+    },
+    {
+      "id": "E",
+      "test": "test_e_currency_inherits_first_nonempty_code",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 2
+    },
+    {
+      "id": "E",
+      "test": "test_e_invalid_second_variant_cannot_create_a_partial_bundle",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 1
+    },
+    {
+      "id": "E",
+      "test": "test_e_supplied_unrepresentable_price_rejected_before_write",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 11
+    },
+    {
+      "id": "P2-1",
+      "test": "test_p2_1_receipt_preset_and_language_refresh",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 1
+    },
+    {
+      "id": "P2-2",
+      "test": "test_p2_2_observation_heading",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 1
+    },
+    {
+      "id": "P2-2",
+      "test": "test_p2_2_quoting_is_strict_even_after_a_multiline_field",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 2
+    },
+    {
+      "id": "P2-2",
+      "test": "test_p2_2_stock_aliases_vendor_and_conflicts",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 6
+    },
+    {
+      "id": "P2-3",
+      "test": "test_p2_3_archived_notes_count_the_ranked_adapters",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 1
+    },
+    {
+      "id": "P2-3",
+      "test": "test_p2_3_measured_woo_report_refers_only_to_its_own_files",
+      "before": "fail",
+      "after": "pass",
+      "failed_assertions": 1
+    }
+  ],
+  "chrome_before": {
+    "sha256": "e64ec6f1cc8d958a975295cb9230d5a90a15ded251d711157adc9ed362265d09",
+    "chrome": "159.0.8154.113",
+    "runs": [
+      {
+        "viewport": [
+          1440,
+          940
+        ],
+        "checks": {
+          "p2_heading": false,
+          "p2_default": true,
+          "p2_preset": false,
+          "p2_reason": false,
+          "p2_quote": true,
+          "p2_reason_changes": false,
+          "p2_receipt_initial": false,
+          "p2_language_initial": true,
+          "p2_sku_line_initial": false,
+          "p2_download_visible_initial": true,
+          "p2_receipt_chinese": false,
+          "p2_language_chinese": false,
+          "p2_sku_line_chinese": false,
+          "p2_download_visible_chinese": true,
+          "p2_receipt_english": false,
+          "p2_language_english": true,
+          "p2_sku_line_english": false,
+          "p2_download_visible_english": true,
+          "p2_download": true,
+          "a_red_first": false,
+          "a_exact_red_first": true,
+          "a_red_last": false,
+          "a_exact_red_last": true,
+          "a_green": true,
+          "a_exact_green": true,
+          "a_case": false,
+          "a_compatibility_suggestion": false,
+          "a_repeated_enter": false,
+          "a_manual_choice": true,
+          "a_exact_case": true,
+          "a_accessory": false,
+          "a_exact_accessory": true,
+          "a_plus": false,
+          "a_exact_plus": true,
+          "a_bundle": false,
+          "a_exact_bundle": true,
+          "a_wide_plus": true,
+          "a_exact_wide_plus": true,
+          "a_overlap": false,
+          "a_exact_overlap": true,
+          "b_title_0": false,
+          "b_title_1": false,
+          "b_title_2": false,
+          "b_eu_0": false,
+          "b_eu_1": false,
+          "b_eu_2": false,
+          "b_eu_3": false,
+          "b_eu_order": false,
+          "c_sold_0": false,
+          "c_available_0": false,
+          "c_embedded_0": false,
+          "c_folded_tie_0": true,
+          "c_sold_1": true,
+          "c_available_1": true,
+          "c_embedded_1": true,
+          "c_folded_tie_1": false,
+          "c_sold_2": false,
+          "c_available_2": false,
+          "c_embedded_2": false,
+          "c_folded_tie_2": true,
+          "c_cross_field": true,
+          "c_explicit_id": true,
+          "c_unique_folded": true,
+          "e_invalid_0": true,
+          "e_invalid_1": true,
+          "e_invalid_2": true,
+          "e_invalid_3": true,
+          "e_invalid_4": true,
+          "e_invalid_5": true,
+          "e_invalid_6": true,
+          "e_precision": false,
+          "e_jpy_0": false,
+          "e_inherit_0": false,
+          "e_jpy_1": false,
+          "e_inherit_1": false,
+          "e_jpy_2": false,
+          "e_inherit_2": false,
+          "e_blank_0": true,
+          "e_blank_1": true,
+          "e_blank_2": true,
+          "e_blank_3": false,
+          "e_blank_4": true,
+          "p2_conflict_0": false,
+          "p2_conflict_1": false,
+          "p2_conflict_2": false,
+          "p2_conflict_3": false,
+          "p2_bad_quote": true,
+          "p2_valid_quote": true,
+          "p2_vendor_lookup_0": false,
+          "p2_vendor_zip_0": false,
+          "p2_vendor_lookup_1": false,
+          "p2_vendor_zip_1": false,
+          "width": true
+        },
+        "receipt_button": {
+          "initial": {
+            "top": 593.28125,
+            "bottom": 645.28125,
+            "limit": 669.71875,
+            "left": 475,
+            "right": 965,
+            "width": 1440,
+            "scroll": 0,
+            "clipped": false,
+            "height": 52
+          },
+          "chinese": {
+            "top": 593.28125,
+            "bottom": 645.28125,
+            "limit": 669.71875,
+            "left": 475,
+            "right": 965,
+            "width": 1440,
+            "scroll": 0,
+            "clipped": false,
+            "height": 52
+          },
+          "english": {
+            "top": 593.28125,
+            "bottom": 645.28125,
+            "limit": 669.71875,
+            "left": 475,
+            "right": 965,
+            "width": 1440,
+            "scroll": 0,
+            "clipped": false,
+            "height": 52
+          }
+        },
+        "console_errors": 0,
+        "external_requests": 0
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "checks": {
+          "p2_heading": false,
+          "p2_default": true,
+          "p2_preset": false,
+          "p2_reason": false,
+          "p2_quote": true,
+          "p2_reason_changes": false,
+          "p2_receipt_initial": false,
+          "p2_language_initial": true,
+          "p2_sku_line_initial": false,
+          "p2_download_visible_initial": true,
+          "p2_receipt_chinese": false,
+          "p2_language_chinese": false,
+          "p2_sku_line_chinese": false,
+          "p2_download_visible_chinese": true,
+          "p2_receipt_english": false,
+          "p2_language_english": true,
+          "p2_sku_line_english": false,
+          "p2_download_visible_english": true,
+          "p2_download": true,
+          "a_red_first": false,
+          "a_exact_red_first": true,
+          "a_red_last": false,
+          "a_exact_red_last": true,
+          "a_green": true,
+          "a_exact_green": true,
+          "a_case": false,
+          "a_compatibility_suggestion": false,
+          "a_repeated_enter": false,
+          "a_manual_choice": true,
+          "a_exact_case": true,
+          "a_accessory": false,
+          "a_exact_accessory": true,
+          "a_plus": false,
+          "a_exact_plus": true,
+          "a_bundle": false,
+          "a_exact_bundle": true,
+          "a_wide_plus": true,
+          "a_exact_wide_plus": true,
+          "a_overlap": false,
+          "a_exact_overlap": true,
+          "b_title_0": false,
+          "b_title_1": false,
+          "b_title_2": false,
+          "b_eu_0": false,
+          "b_eu_1": false,
+          "b_eu_2": false,
+          "b_eu_3": false,
+          "b_eu_order": false,
+          "c_sold_0": false,
+          "c_available_0": false,
+          "c_embedded_0": false,
+          "c_folded_tie_0": true,
+          "c_sold_1": true,
+          "c_available_1": true,
+          "c_embedded_1": true,
+          "c_folded_tie_1": false,
+          "c_sold_2": false,
+          "c_available_2": false,
+          "c_embedded_2": false,
+          "c_folded_tie_2": true,
+          "c_cross_field": true,
+          "c_explicit_id": true,
+          "c_unique_folded": true,
+          "e_invalid_0": true,
+          "e_invalid_1": true,
+          "e_invalid_2": true,
+          "e_invalid_3": true,
+          "e_invalid_4": true,
+          "e_invalid_5": true,
+          "e_invalid_6": true,
+          "e_precision": false,
+          "e_jpy_0": false,
+          "e_inherit_0": false,
+          "e_jpy_1": false,
+          "e_inherit_1": false,
+          "e_jpy_2": false,
+          "e_inherit_2": false,
+          "e_blank_0": true,
+          "e_blank_1": true,
+          "e_blank_2": true,
+          "e_blank_3": false,
+          "e_blank_4": true,
+          "p2_conflict_0": false,
+          "p2_conflict_1": false,
+          "p2_conflict_2": false,
+          "p2_conflict_3": false,
+          "p2_bad_quote": true,
+          "p2_valid_quote": true,
+          "p2_vendor_lookup_0": false,
+          "p2_vendor_zip_0": false,
+          "p2_vendor_lookup_1": false,
+          "p2_vendor_zip_1": false,
+          "width": true
+        },
+        "receipt_button": {
+          "initial": {
+            "top": 516.765625,
+            "bottom": 568.765625,
+            "limit": 584.21875,
+            "left": 27.703125,
+            "right": 362.296875,
+            "width": 390,
+            "scroll": 0,
+            "clipped": false,
+            "height": 52
+          },
+          "chinese": {
+            "top": 516.765625,
+            "bottom": 568.765625,
+            "limit": 584.21875,
+            "left": 27.703125,
+            "right": 362.296875,
+            "width": 390,
+            "scroll": 0,
+            "clipped": false,
+            "height": 52
+          },
+          "english": {
+            "top": 516.765625,
+            "bottom": 568.765625,
+            "limit": 584.21875,
+            "left": 27.703125,
+            "right": 362.296875,
+            "width": 390,
+            "scroll": 0,
+            "clipped": false,
+            "height": 52
+          }
+        },
+        "console_errors": 0,
+        "external_requests": 0
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "checks": {
+          "p2_heading": false,
+          "p2_default": true,
+          "p2_preset": false,
+          "p2_reason": false,
+          "p2_quote": true,
+          "p2_reason_changes": false,
+          "p2_receipt_initial": false,
+          "p2_language_initial": true,
+          "p2_sku_line_initial": false,
+          "p2_download_visible_initial": false,
+          "p2_receipt_chinese": false,
+          "p2_language_chinese": false,
+          "p2_sku_line_chinese": false,
+          "p2_download_visible_chinese": false,
+          "p2_receipt_english": false,
+          "p2_language_english": true,
+          "p2_sku_line_english": false,
+          "p2_download_visible_english": false,
+          "p2_download": true,
+          "a_red_first": false,
+          "a_exact_red_first": true,
+          "a_red_last": false,
+          "a_exact_red_last": true,
+          "a_green": true,
+          "a_exact_green": true,
+          "a_case": false,
+          "a_compatibility_suggestion": false,
+          "a_repeated_enter": false,
+          "a_manual_choice": true,
+          "a_exact_case": true,
+          "a_accessory": false,
+          "a_exact_accessory": true,
+          "a_plus": false,
+          "a_exact_plus": true,
+          "a_bundle": false,
+          "a_exact_bundle": true,
+          "a_wide_plus": true,
+          "a_exact_wide_plus": true,
+          "a_overlap": false,
+          "a_exact_overlap": true,
+          "b_title_0": false,
+          "b_title_1": false,
+          "b_title_2": false,
+          "b_eu_0": false,
+          "b_eu_1": false,
+          "b_eu_2": false,
+          "b_eu_3": false,
+          "b_eu_order": false,
+          "c_sold_0": false,
+          "c_available_0": false,
+          "c_embedded_0": false,
+          "c_folded_tie_0": true,
+          "c_sold_1": true,
+          "c_available_1": true,
+          "c_embedded_1": true,
+          "c_folded_tie_1": false,
+          "c_sold_2": false,
+          "c_available_2": false,
+          "c_embedded_2": false,
+          "c_folded_tie_2": true,
+          "c_cross_field": true,
+          "c_explicit_id": true,
+          "c_unique_folded": true,
+          "e_invalid_0": true,
+          "e_invalid_1": true,
+          "e_invalid_2": true,
+          "e_invalid_3": true,
+          "e_invalid_4": true,
+          "e_invalid_5": true,
+          "e_invalid_6": true,
+          "e_precision": false,
+          "e_jpy_0": false,
+          "e_inherit_0": false,
+          "e_jpy_1": false,
+          "e_inherit_1": false,
+          "e_jpy_2": false,
+          "e_inherit_2": false,
+          "e_blank_0": true,
+          "e_blank_1": true,
+          "e_blank_2": true,
+          "e_blank_3": false,
+          "e_blank_4": true,
+          "p2_conflict_0": false,
+          "p2_conflict_1": false,
+          "p2_conflict_2": false,
+          "p2_conflict_3": false,
+          "p2_bad_quote": true,
+          "p2_valid_quote": true,
+          "p2_vendor_lookup_0": false,
+          "p2_vendor_zip_0": false,
+          "p2_vendor_lookup_1": false,
+          "p2_vendor_zip_1": false,
+          "width": true
+        },
+        "receipt_button": {
+          "initial": {
+            "top": 417.015625,
+            "bottom": 469.015625,
+            "limit": 446,
+            "left": 25.59375,
+            "right": 294.390625,
+            "width": 320,
+            "scroll": 0,
+            "clipped": false,
+            "height": 52
+          },
+          "chinese": {
+            "top": 417.015625,
+            "bottom": 469.015625,
+            "limit": 446,
+            "left": 25.59375,
+            "right": 294.390625,
+            "width": 320,
+            "scroll": 0,
+            "clipped": false,
+            "height": 52
+          },
+          "english": {
+            "top": 417.015625,
+            "bottom": 469.015625,
+            "limit": 446,
+            "left": 25.59375,
+            "right": 294.390625,
+            "width": 320,
+            "scroll": 0,
+            "clipped": false,
+            "height": 52
+          }
+        },
+        "console_errors": 0,
+        "external_requests": 0
+      }
+    ]
+  },
+  "chrome_after": "proof/round2-chrome.json",
+  "supplemental": {
+    "method": "The secondary browser exercised the same two Chrome test functions against the same standalone HTML. Both installed wheels also ran the five-cup and two-rail permutations with synthetic HTTP and network connections disabled. Phases were complete catalog, reversed order detail and partial search followed by full detail. CLI preview ran each negative query and an exact positive control. Invalid CLI compiled inputs were checked against a pre-existing catalog file.",
+    "second_browser": {
+      "sha256": "05e14226fab86fed446a74d0505afb2db3b88dc590414d6ff22c78b76c0dcf8a",
+      "runs": [
+        {
+          "group": "round_2",
+          "viewport": [
+            1440,
+            940
+          ],
+          "checks_passed": 93,
+          "failed": [],
+          "console_errors": 0,
+          "external_requests": 0
+        },
+        {
+          "group": "round_2",
+          "viewport": [
+            390,
+            844
+          ],
+          "checks_passed": 93,
+          "failed": [],
+          "console_errors": 0,
+          "external_requests": 0
+        },
+        {
+          "group": "round_2",
+          "viewport": [
+            320,
+            568
+          ],
+          "checks_passed": 93,
+          "failed": [],
+          "console_errors": 0,
+          "external_requests": 0
+        },
+        {
+          "group": "stage_2",
+          "viewport": [
+            1440,
+            940
+          ],
+          "checks_passed": 60,
+          "failed": [],
+          "console_errors": 0,
+          "external_requests": 0
+        },
+        {
+          "group": "stage_2",
+          "viewport": [
+            390,
+            844
+          ],
+          "checks_passed": 63,
+          "failed": [],
+          "console_errors": 0,
+          "external_requests": 0
+        },
+        {
+          "group": "stage_2",
+          "viewport": [
+            320,
+            568
+          ],
+          "checks_passed": 63,
+          "failed": [],
+          "console_errors": 0,
+          "external_requests": 0
+        }
+      ],
+      "chrome": "148.0.7778.96"
+    },
+    "wheel_sha256": "7087ff6d6dd85a700574fa0f1891a8ec4696fe09268deccd80d8e0ff710b5de2",
+    "installed_checks": [
+      {
+        "python": "3.11.15",
+        "permutations": {
+          "cup": {
+            "permutations": 120,
+            "phases_per_order": 3,
+            "sessions": 360
+          },
+          "rail": {
+            "permutations": 2,
+            "phases_per_order": 3,
+            "sessions": 6
+          }
+        },
+        "cli_preview_negative_and_positive_pairs": 9,
+        "invalid_cli_inputs_preserved_existing_output": 5,
+        "merchant_requests": 0
+      },
+      {
+        "python": "3.14.6",
+        "permutations": {
+          "cup": {
+            "permutations": 120,
+            "phases_per_order": 3,
+            "sessions": 360
+          },
+          "rail": {
+            "permutations": 2,
+            "phases_per_order": 3,
+            "sessions": 6
+          }
+        },
+        "cli_preview_negative_and_positive_pairs": 9,
+        "invalid_cli_inputs_preserved_existing_output": 5,
+        "merchant_requests": 0
+      }
+    ]
+  }
+}

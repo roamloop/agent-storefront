@@ -1,0 +1,29 @@
+{
+  "input": "test CSV, Chinese, 3 variants",
+  "chrome": "159.0.8154.113",
+  "viewport": [
+    320,
+    568
+  ],
+  "offline_page": true,
+  "external_http_requests": 0,
+  "private_column_in_zip": false,
+  "transferred": [
+    "catalog.json"
+  ],
+  "mcp": "2.4.1",
+  "transport": "stdio",
+  "refused_out_of_stock": true,
+  "variant": "XL",
+  "currency": "CNY",
+  "quoted_units": 2,
+  "matched_all_components": true,
+  "totals": {
+    "subtotal_cents": 3980,
+    "discount_cents": 398,
+    "shipping_cents": 900,
+    "tax_cents": 296,
+    "total_cents": 4778
+  },
+  "charged": false
+}

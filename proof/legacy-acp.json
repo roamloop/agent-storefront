@@ -1,0 +1,45 @@
+{
+  "reference": "https://raw.githubusercontent.com/agentic-commerce-protocol/agentic-commerce-protocol/main/spec/2026-04-17/openapi/openapi.agentic_checkout.yaml",
+  "sha256": "2a0aa239b4aed50732461d9b7e443ad98d5c2d3431277899433ead07cbd4fc55",
+  "strictly_local": true,
+  "calls": [
+    {
+      "method": "POST",
+      "path": "/checkout_sessions",
+      "code": 201,
+      "request": "CheckoutSessionCreateRequest",
+      "response": "CheckoutSession",
+      "status": "not_ready_for_payment",
+      "total_minor": 27854
+    },
+    {
+      "method": "GET",
+      "path": "/checkout_sessions/{checkout_session_id}",
+      "code": 200,
+      "request": null,
+      "response": "CheckoutSession",
+      "status": "not_ready_for_payment",
+      "total_minor": 27854
+    },
+    {
+      "method": "POST",
+      "path": "/checkout_sessions/{checkout_session_id}",
+      "code": 200,
+      "request": "CheckoutSessionUpdateRequest",
+      "response": "CheckoutSession",
+      "status": "not_ready_for_payment",
+      "total_minor": 10534
+    },
+    {
+      "method": "POST",
+      "path": "/checkout_sessions/{checkout_session_id}/cancel",
+      "code": 200,
+      "request": "CancelSessionRequest",
+      "response": "CheckoutSession",
+      "status": "canceled",
+      "total_minor": 10534
+    }
+  ],
+  "local_openapi_version": "3.1.0",
+  "local_operations": 10
+}

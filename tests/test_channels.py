@@ -43,7 +43,7 @@ class TestDocuments(unittest.TestCase):
             SHOP + "/p",
             SHOP + "?x=1",
             SHOP + "#a",
-            "https://name@shop.example.org",
+            "https://name" + "@" + "shop.example.org",
             SHOP + ":6543",
             "127.0.0.1",
             "localhost",
@@ -65,7 +65,7 @@ class TestDocuments(unittest.TestCase):
             self.assertIsNone(doc.status)
             req = mock.return_value.open.call_args.args[0]
             self.assertEqual(req.get_method(), "GET")
-            self.assertTrue(req.get_header("User-agent").startswith("RoamLoopStorefront/"))
+            self.assertEqual(req.get_header("User-agent"), scanner.USER_AGENT)
             self.assertIsNone(req.get_header("Authorization"))
         r, urls = self.scan(D(404), doc)
         self.assertEqual(urls, ["/robots.txt", "/.well-known/ucp"])
@@ -75,23 +75,23 @@ class TestDocuments(unittest.TestCase):
     def test_respect_robot_exclusions_and_rate_limit(self):
         r, urls = self.scan(
             D(200, media="text/plain", body=b"User-agent: *\nDisallow: /.well-known/*\n"),
-            D(429, error="blocked"),
+            D(429, error="rate-limited"),
         )
         self.assertEqual(urls, ["/robots.txt", "/llms.txt"])
         self.assertEqual(r["documents"]["ucp"]["outcome"], "disallowed")
-        r, urls = self.scan(D(429, error="blocked"))
+        r, urls = self.scan(D(429, error="rate-limited"))
         self.assertEqual(urls, ["/robots.txt"])
         self.assertTrue(all(d["http_status"] is None for d in r["documents"].values()))
         _, urls = self.scan(D(200, media="text/plain", body=b"User-agent: *\nCrawl-delay: 10\n"))
         self.assertEqual(urls, ["/robots.txt"])
 
-    def test_profile_can_advertise_mcp_even_if_index_missing(self):
+    def test_profile_can_advertise_mcp_when_index_returns_404(self):
         data = build_ucp_manifest({}, SHOP)
         service = data["ucp"]["services"]["dev.ucp.shopping"][0]
         service.update(transport="mcp", endpoint=SHOP + "/mcp")
         doc = D(200, media="application/json", body=json.dumps(data).encode())
-        missing = D(404, error="not_found")
-        report, urls = self.scan(missing, doc, missing, missing, missing, missing, missing)
+        not_found = D(404, error="not_found")
+        report, urls = self.scan(not_found, doc, *([not_found] * 5))
         self.assertIn("/.well-known/acp.json", urls)
         self.assertNotIn("/mcp", urls)
         self.assertTrue(report["evidence"]["ucp"])
@@ -191,7 +191,9 @@ class TestChannels(unittest.TestCase):
     def test_cli_bad_origin_without_echo(self):
         capture = StringIO()
         with redirect_stderr(capture):
-            self.assertEqual(main(["scan", "https://sample:private-value@shop.example.org"]), 2)
+            self.assertEqual(
+                main(["scan", "https://sample:private-value" + "@" + "shop.example.org"]), 2
+            )
         self.assertNotIn("private-value", capture.getvalue())
 
     def test_loopback_end_to_end(self):
@@ -229,8 +231,9 @@ class TestChannels(unittest.TestCase):
                 self.assertEqual(change["totals"]["total_cents"], 51892)
                 with self.assertRaises(HTTPError) as ctx:
                     body(s + "/complete", {"payment_token": "42" * 8})
-                self.assertEqual(ctx.exception.code, 400)
-                self.assertNotIn("42" * 8, ctx.exception.read().decode())
+                with ctx.exception as err:
+                    self.assertEqual(err.code, 400)
+                    self.assertNotIn("42" * 8, err.read().decode())
                 g = body(s + "/test-grants", {"amount_cents": 51892, "currency": "USD"})
                 final = body(s + "/complete", {"payment_token": g["payment_token"]})
                 self.assertFalse(final["order"]["charged"])

@@ -1,0 +1,4 @@
+include README.md PACKAGE.md LICENSE THIRD_PARTY_NOTICES.md requirements-dev.txt server.json measure.py BENCHMARK_2026_12.md
+include studio-v1.html INDEX_2027_01.md index-2027-01.json index-2027-01.csv
+recursive-include scripts *.py *.json
+recursive-include tests *.py *.json *.csv

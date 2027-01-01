@@ -1,0 +1,36 @@
+{
+  "scope": "Synthetic responses at the HTTP boundary, real SDK and stdio transport",
+  "sdk": "2.4.1",
+  "version": "1.0.0",
+  "protocol": "2025-11-25",
+  "merchant_requests": 0,
+  "runs": [
+    {
+      "platform": "shopify",
+      "methods": [
+        "store_search",
+        "store_get_variants",
+        "store_ask_policy",
+        "store_build_checkout_link",
+        "store_protocol_info",
+        "store_compare"
+      ],
+      "ucp_status": "detected",
+      "opened": false,
+      "order_created": false
+    },
+    {
+      "platform": "woo",
+      "methods": [
+        "store_search",
+        "store_get_variants",
+        "store_ask_policy",
+        "store_build_checkout_link",
+        "store_protocol_info"
+      ],
+      "ucp_status": "HTTP 404 at /.well-known/ucp",
+      "opened": false,
+      "order_created": false
+    }
+  ]
+}

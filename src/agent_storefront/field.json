@@ -1,7 +1,6 @@
 [
   {
     "store_name": "www.allbirds.com",
-    "base_url": "https://www.allbirds.com",
     "scanned_at_utc": "2026-12-29T05:34:00+00:00",
     "user_agent": "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)",
     "robots": {
@@ -28,14 +27,14 @@
         "http_status": 404,
         "ms": 1384,
         "media": "application/json",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "mcp_index": {
         "path": "/.well-known/mcp.json",
         "http_status": 404,
         "ms": 1470,
         "media": "application/json",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "llms": {
         "path": "/llms.txt",
@@ -88,7 +87,6 @@
   },
   {
     "store_name": "www.gymshark.com",
-    "base_url": "https://www.gymshark.com",
     "scanned_at_utc": "2026-12-29T05:34:00+00:00",
     "user_agent": "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)",
     "robots": {
@@ -106,35 +104,35 @@
         "http_status": 404,
         "ms": 2326,
         "media": "text/html",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "acp": {
         "path": "/.well-known/acp.json",
         "http_status": 404,
         "ms": 2241,
         "media": "text/html",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "mcp_index": {
         "path": "/.well-known/mcp.json",
         "http_status": 404,
         "ms": 1636,
         "media": "text/html",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "llms": {
         "path": "/llms.txt",
         "http_status": 404,
         "ms": 3009,
         "media": "text/html",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "products": {
         "path": "/products.json?limit=5",
         "http_status": 403,
         "ms": 1624,
         "media": "text/html",
-        "outcome": "blocked"
+        "outcome": "restricted"
       },
       "home": {
         "path": "/",
@@ -173,7 +171,6 @@
   },
   {
     "store_name": "www.brooklinen.com",
-    "base_url": "https://www.brooklinen.com",
     "scanned_at_utc": "2026-12-29T05:34:00+00:00",
     "user_agent": "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)",
     "robots": {
@@ -200,14 +197,14 @@
         "http_status": 404,
         "ms": 1281,
         "media": "application/json",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "mcp_index": {
         "path": "/.well-known/mcp.json",
         "http_status": 404,
         "ms": 1660,
         "media": "application/json",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "llms": {
         "path": "/llms.txt",
@@ -260,7 +257,6 @@
   },
   {
     "store_name": "www.glossier.com",
-    "base_url": "https://www.glossier.com",
     "scanned_at_utc": "2026-12-29T05:34:17+00:00",
     "user_agent": "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)",
     "robots": {
@@ -287,14 +283,14 @@
         "http_status": 404,
         "ms": 1471,
         "media": "application/json",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "mcp_index": {
         "path": "/.well-known/mcp.json",
         "http_status": 404,
         "ms": 1296,
         "media": "application/json",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "llms": {
         "path": "/llms.txt",
@@ -347,7 +343,6 @@
   },
   {
     "store_name": "ruggable.com",
-    "base_url": "https://ruggable.com",
     "scanned_at_utc": "2026-12-29T05:34:18+00:00",
     "user_agent": "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)",
     "robots": {
@@ -365,35 +360,35 @@
         "http_status": 404,
         "ms": 1433,
         "media": "text/html",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "acp": {
         "path": "/.well-known/acp.json",
         "http_status": 404,
         "ms": 2041,
         "media": "text/html",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "mcp_index": {
         "path": "/.well-known/mcp.json",
         "http_status": 404,
         "ms": 1897,
         "media": "text/html",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "llms": {
         "path": "/llms.txt",
         "http_status": 404,
         "ms": 1438,
         "media": "text/html",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "products": {
         "path": "/products.json?limit=5",
         "http_status": 404,
         "ms": 2280,
         "media": "text/html",
-        "outcome": "not_found"
+        "outcome": "HTTP 404"
       },
       "home": {
         "path": "/",
@@ -434,7 +429,6 @@
   },
   {
     "store_name": "bombas.com",
-    "base_url": "https://bombas.com",
     "scanned_at_utc": "2026-12-29T05:34:18+00:00",
     "user_agent": "RoamLoopStorefront/0.2 (+https://roamloop.github.io/)",
     "robots": {
@@ -442,7 +436,7 @@
       "http_status": 429,
       "ms": 1326,
       "media": "text/html",
-      "outcome": "blocked"
+      "outcome": "rate-limited"
     },
     "documents": {
       "ucp": {

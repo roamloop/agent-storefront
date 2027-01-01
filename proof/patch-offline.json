@@ -1,0 +1,87 @@
+{
+  "utc": "2027-01-01T14:33:03Z",
+  "schemas": {
+    "https://ucp.dev/2026-08-25/schemas/capability.json": "f5b24affb8f8e2c184e97d70d07d685018f8275ef562517a2f94bdfb45af59bc",
+    "https://ucp.dev/2026-08-25/schemas/common/types/amount.json": "cc39a25f0668f8a03575d39719930870a09be2b1e567c57792172cb9feaaaa8a",
+    "https://ucp.dev/2026-08-25/schemas/common/types/description.json": "f4cadff07bf74bbe0eda74126c6c43a49af6120b15785c0cf28368bc264c69b5",
+    "https://ucp.dev/2026-08-25/schemas/common/types/price.json": "727fcf560bf0bb597a9dbb347538cabaa92c8eb724ea7fd5179e1444be3fafb1",
+    "https://ucp.dev/2026-08-25/schemas/common/types/price_range.json": "ddf0be753e982f3efe7189e9afea0ede32b63f33c163670a6bf40577c230c444",
+    "https://ucp.dev/2026-08-25/schemas/common/types/reverse_domain_name.json": "b520a5ed76d1c34f9aeaa662b1797f5dc25c5a2f1331a01215337b86869a3834",
+    "https://ucp.dev/2026-08-25/schemas/service.json": "35ee281591d245719890e7574800366d8dcdcfa0a94e86c6fe224f70e8904aec",
+    "https://ucp.dev/2026-08-25/schemas/shopping/catalog_search.json": "4109c9debbbe8b62d1da60a725761104ba1026d9d90e9acab9c558caf55fa9ab",
+    "https://ucp.dev/2026-08-25/schemas/shopping/types/availability.json": "949c71de44bf2c66d241cbd17d3a94f6b60e7e54e89b01b8491b19b05d9a1efe",
+    "https://ucp.dev/2026-08-25/schemas/shopping/types/product.json": "9c9ebf6664e8d1105a37f69a951e1af3b666404cac3f4599b176f5efa31d4924",
+    "https://ucp.dev/2026-08-25/schemas/shopping/types/variant.json": "d2cb14c107f30094c32fe989986aab63f8b9313b1362f77312569ecb739a2e54",
+    "https://ucp.dev/2026-08-25/schemas/ucp.json": "6d9ff98e0e7677525b4467a0f164fd3dbedcabe9c50d75bcdcd5ea6dc82c38d8",
+    "https://raw.githubusercontent.com/agentic-commerce-protocol/agentic-commerce-protocol/main/spec/2026-04-17/json-schema/schema.agentic_checkout.json": "d0e4290617d66bf05d002b8ace388732be2b3eb9a92a1003db7a2daa1e0436f2",
+    "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json": "3fba09590c99f61735d234822279f4223fab9e300c0a81e81c91ab62a4114de0"
+  },
+  "validated": [
+    "UCP business profile",
+    "ACP DiscoveryResponse",
+    "MCP registry metadata",
+    "UCP search request",
+    "UCP fixture catalog response"
+  ],
+  "files_sha256": {
+    ".well-known/acp.json": "0b92efe28e7bdab325d4d2488952eeaf69d31ea5c8152785ab498c70457484ea",
+    ".well-known/ucp": "e27d5d5c1cfdef647938acaaa20358d3166d6a7cfdf8bfb70b12b9d15954c1a3",
+    "DEPLOY.md": "f779d44b7147b6941d91f8f41fd95bbb7e4b19ae8d3fc9d2cb0fabe9d5e4b72c",
+    "catalog_service.py": "20152ade2b2e4c06295637b244770cc998448fcdd7125ae1c1f19733033a2d58",
+    "jsonld-snippet.html": "6ad91257af9e02bd932e36a8136cf751799c443ab63a99c85d5f32ba15d172ce",
+    "llms.txt": "442d6d00614741c35ccfc78d323c9304580b9c733200234bba2dffb981baa2c1",
+    "robots-ai-commerce.txt": "661d90f5c465fb3c16b68d41bb63b4367ff01cd2e20af919995b0da0042f7f08"
+  },
+  "bridge": {
+    "mode": "loopback HTTP to WSGI, synthetic catalog, zero merchant requests",
+    "origin": "https://your-store.example.com/",
+    "status": "200 OK",
+    "products": 1,
+    "response_sha256": "3758803f1a4b2eda2f14af305ed66c903252e5578a56764045cb945c3f088008",
+    "receipts": {
+      "robots": {
+        "http_status": 200,
+        "outcome": "ok",
+        "utc": "2027-01-01T14:33:03Z",
+        "sha256": "6c648eb87cb29f87fb8b6401f6b1dc171355237e06cec948dfa2c521e8029c43"
+      },
+      "ucp": {
+        "http_status": 404,
+        "outcome": "HTTP 404",
+        "utc": "2027-01-01T14:33:03Z",
+        "sha256": "907ba78b4545338d3539683e63ecb51cf51c10adc9dabd86e92bd52339f298b9"
+      },
+      "graphql_2026-10": {
+        "http_status": 404,
+        "outcome": "HTTP 404",
+        "utc": "2027-01-01T14:33:03Z",
+        "sha256": "907ba78b4545338d3539683e63ecb51cf51c10adc9dabd86e92bd52339f298b9"
+      },
+      "graphql_2026-07": {
+        "http_status": 404,
+        "outcome": "HTTP 404",
+        "utc": "2027-01-01T14:33:03Z",
+        "sha256": "907ba78b4545338d3539683e63ecb51cf51c10adc9dabd86e92bd52339f298b9"
+      },
+      "policy_mcp": {
+        "http_status": 404,
+        "outcome": "HTTP 404",
+        "utc": "2027-01-01T14:33:03Z",
+        "sha256": "907ba78b4545338d3539683e63ecb51cf51c10adc9dabd86e92bd52339f298b9"
+      },
+      "products_json": {
+        "http_status": 404,
+        "outcome": "HTTP 404",
+        "utc": "2027-01-01T14:33:03Z",
+        "sha256": "907ba78b4545338d3539683e63ecb51cf51c10adc9dabd86e92bd52339f298b9"
+      },
+      "woo": {
+        "http_status": 200,
+        "outcome": "ok",
+        "utc": "2027-01-01T14:33:03Z",
+        "sha256": "59df0b17eef49600e4b67c8f5e6e077aa234dc3df25d85993d7ab17e84f9e56d"
+      }
+    },
+    "end_utc": "2027-01-01T14:33:10Z"
+  }
+}

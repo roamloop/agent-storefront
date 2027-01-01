@@ -1,0 +1,61 @@
+{
+  "version": "agent-storefront 1.0.0",
+  "standalone_sha256": {
+    "demo.html": "9d8b2929bd6f95522efb1728ea8b75ef22a6ffea02c93e1f8d79bff62b541a7e",
+    "tea.html": "5d0f2a513e58aab9e95635d04391484be7bc1059d61895d1fc25dd9669c532bd"
+  },
+  "chrome": "159.0.8154.113",
+  "runs": [
+    {
+      "viewport": [
+        1440,
+        940
+      ],
+      "demo_usd_cents": 51892,
+      "digital_eur_cents": 1028,
+      "tea_cny_fen": 27721,
+      "edited_cny_fen": 27828,
+      "pending_language_switch": true,
+      "partial_color_requires_choice": true,
+      "invalid_currency_edit_refused": true,
+      "sold_out_and_unknown_refused": true,
+      "zip_products": 4,
+      "zip_variants": 6,
+      "issues": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "demo_usd_cents": 51892,
+      "digital_eur_cents": 1028,
+      "tea_cny_fen": 27721,
+      "edited_cny_fen": 27828,
+      "pending_language_switch": true,
+      "partial_color_requires_choice": true,
+      "invalid_currency_edit_refused": true,
+      "sold_out_and_unknown_refused": true,
+      "zip_products": 4,
+      "zip_variants": 6,
+      "issues": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "demo_usd_cents": 51892,
+      "digital_eur_cents": 1028,
+      "tea_cny_fen": 27721,
+      "edited_cny_fen": 27828,
+      "pending_language_switch": true,
+      "partial_color_requires_choice": true,
+      "invalid_currency_edit_refused": true,
+      "sold_out_and_unknown_refused": true,
+      "zip_products": 4,
+      "zip_variants": 6,
+      "issues": []
+    }
+  ]
+}

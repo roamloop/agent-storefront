@@ -1,0 +1,16 @@
+{
+  "protocol": {
+    "name": "acp",
+    "version": "2026-04-17",
+    "supported_versions": [
+      "2026-04-17"
+    ]
+  },
+  "api_base_url": "https://your-store.example.com",
+  "transports": [
+    "rest"
+  ],
+  "capabilities": {
+    "services": []
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "start_utc": "2027-01-01T19:21:43Z",
+  "build": {
+    "version": "1.6.1",
+    "setuptools": "84.2.1",
+    "source_date_epoch": 1798761600,
+    "source_sha256": "a13c987c53421f201632b98e7c744126abbe3db870224430af9a481bac2b5e35",
+    "wheel_sha256": "bb788e5a39b9bfddb389ce6f20d664a2d49c9a5e04be4d5f26ae1b40350c75ba",
+    "second_wheel_sha256": "bb788e5a39b9bfddb389ce6f20d664a2d49c9a5e04be4d5f26ae1b40350c75ba",
+    "wheel_bytes": 165222,
+    "wheel_record_entries_checked": 34
+  },
+  "pip_check": "ok",
+  "studio_sha256": "b3e43e7dceceb8163dea0d26a54b1bc02693552ade812aa891ef29b844e712be",
+  "all_package_assets_match": true,
+  "unittests": {
+    "source_311": {
+      "python": "Python 3.11.15",
+      "tests": 222,
+      "result": "OK",
+      "installed": false
+    },
+    "wheel_311": {
+      "python": "Python 3.11.15",
+      "tests": 222,
+      "result": "OK",
+      "installed": true
+    },
+    "sdist_311": {
+      "python": "Python 3.11.15",
+      "tests": 222,
+      "result": "OK",
+      "installed": false
+    },
+    "source_314": {
+      "python": "Python 3.14.6",
+      "tests": 222,
+      "result": "OK",
+      "installed": false
+    },
+    "wheel_314": {
+      "python": "Python 3.14.6",
+      "tests": 222,
+      "result": "OK",
+      "installed": true
+    },
+    "sdist_314": {
+      "python": "Python 3.14.6",
+      "tests": 222,
+      "result": "OK",
+      "installed": false
+    }
+  },
+  "index_offline_rebuild": "identical",
+  "sandbox": [
+    {
+      "source": "demo",
+      "tool_count": 8,
+      "found_sku": "KRS-SO101-12V-EU",
+      "variant": "so101-12v-eu",
+      "unit_cents": 25400,
+      "total_cents": 51892,
+      "standalone_export": true
+    },
+    {
+      "source": "catalog.csv",
+      "tool_count": 8,
+      "found_sku": "TF-750",
+      "variant": "TF-750",
+      "unit_cents": 2450,
+      "total_cents": 7174,
+      "standalone_export": true
+    }
+  ],
+  "offline_uvx_demo": {
+    "entry": "local wheel",
+    "tools": 8,
+    "uv": "uv 0.14.0 (5fa93ac02 2026-12-17 aarch64-apple-darwin)",
+    "total_cents": 51892
+  },
+  "offline_cold_installs": [
+    "3.11",
+    "3.14"
+  ],
+  "subcommand_help_checks": 14,
+  "packaged_readme": "PACKAGE.md",
+  "round6_stdio": {
+    "311": {
+      "valid_inputs": 71,
+      "rejected_before_output": 15,
+      "rpc_requests": 710,
+      "unexpected_receipts": 0
+    },
+    "314": {
+      "valid_inputs": 71,
+      "rejected_before_output": 15,
+      "rpc_requests": 710,
+      "unexpected_receipts": 0
+    }
+  },
+  "cli": "agent-storefront 1.0.0",
+  "lint": {
+    "version": "ruff 0.17.8",
+    "summary": "All checks passed!",
+    "format": "65 files already formatted",
+    "scope": [
+      "src",
+      "tests",
+      "scripts",
+      "measure.py"
+    ]
+  },
+  "end_utc": "2027-01-01T19:25:50Z"
+}

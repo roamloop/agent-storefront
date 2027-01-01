@@ -89,6 +89,7 @@ nav button.act:after{content:"";height:3px;background:var(--accent);position:abs
 .total{flex-wrap:wrap;font-weight:600;row-gap:2px;line-height:1.28}
 .total .amount{font-size:clamp(24px,2.3vw,32px);font-weight:550;letter-spacing:-.07em}
 #pay{width:100%;justify-content:space-between;padding:12px 18px;margin-top:17px}
+#invoice #pay:disabled{background:#edf0f5;color:#56627a;opacity:1;border-color:var(--line)}
 .invoice .small{margin-top:11px;text-align:center}
 #revise{margin:12px 0 0;width:100%;font-size:16px}
 #quote-source{margin:12px 0 0;color:var(--accent);font-size:15px}
@@ -116,6 +117,17 @@ dialog::backdrop{background:#0c302960}
 dialog p{margin-top:12px}
 dialog h2{font-size:26px}dialog form{margin:0}dialog form button{font-size:28px;padding:4px 8px}
 dialog .primary{margin-top:16px;width:100%}
+#done[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);overflow:hidden}
+#done form,#done #save{flex:none}
+#done #result{min-height:0;overflow:auto;overflow-wrap:anywhere}
+#result .code span{display:inline-block;max-width:100%;vertical-align:top}
+@media(max-height:510px){
+ #done{padding:12px 14px}
+ #done h2{font-size:22px}
+ #done .line,#done p{margin-top:6px}
+ #done .sep{margin:10px 0 8px}
+ #done #save{margin-top:11px;min-height:44px;padding-block:10px}
+}
 .btns{gap:9px;flex-wrap:wrap}
 .btns>*{font-size:15px}
 .widebtn{display:none}
@@ -144,6 +156,19 @@ pre{padding:22px;border-radius:9px;background:#163631;color:#f1f7e6;white-space:
 @media(max-width:870px){header>div{flex-wrap:wrap;gap:0;min-height:0}.brand{height:63px;font-size:21px}nav{order:3;flex-basis:100%;gap:18px}nav button{min-height:46px}.shop,#proofs{grid-template-columns:1fr}.shop{max-width:660px;margin:auto}.head{padding:24px 0 20px}.invoice{margin-top:0}.head p{font-size:16px}.fieldnote{align-items:flex-start;gap:7px;flex-direction:column}.head{align-items:start}h1{font-size:37px}#artist{height:240px}#artist svg{max-height:240px}}
 @media(max-width:640px){body{font-size:16px}main,header>div{width:calc(100% - 32px)}.brand{font-size:18px;height:56px;gap:7px}.brand svg{width:31px;height:31px}.langs{gap:0}.langs button{min-height:42px;padding:6px 9px;font-size:14px}nav{justify-content:space-between;gap:4px}nav button{padding:0 4px;font-size:15px;min-height:42px}.head{padding:19px 0 16px;gap:8px;align-items:center;flex-wrap:wrap}h1,:lang(zh) h1{font-size:31px}.head p{margin-top:8px;font-size:15px}.head .outline{font-size:14px;min-height:39px;padding:6px 10px}.head .outline svg{display:none}.openfile{gap:6px}#orderhead p{display:none}#orderhead{display:grid;grid-template-columns:minmax(0,1fr) auto}.poster{padding:12px 12px 9px}.poster .kicker{letter-spacing:0;text-transform:none;font-size:14px}.poster .row{flex-wrap:wrap;gap:3px}.bar{gap:1px}#artist{height:190px;margin:0}#artist svg{max-height:190px}.figtitle .bar button{padding:7px 8px}.figtitle{gap:5px;margin:0}.figtitle>.code{display:none}.stock{font-size:14px}.choices{margin-top:12px;gap:8px}.labels{gap:8px}.choice select,.labels select{font-size:15px}#variant option{font-size:15px}.quantity button{width:34px}.quantity output{width:23px;font-size:16px}.labels label{padding-bottom:4px}.labels select{height:46px}.shop{gap:14px}.invoice{padding:17px} .invoice h2{font-size:25px}.invoice .title{padding-bottom:11px}.order{margin:13px 0}.line{font-size:16px;margin-top:9px}.line .amount{font-size:16px}.total .amount{font-size:25px}#detail{padding:16px}.readout{grid-template-columns:1.7fr repeat(4,1fr);padding:14px 7px;gap:1px;font-size:14px}.readout.legend{font-size:14px}.readout>span:first-child{font-weight:550;letter-spacing:-.03em}.readout>span:not(:first-child){letter-spacing:-.08em}.fieldnote>div{display:block}.fieldnote{margin-top:18px}.fieldnote strong{font-size:16px}.fieldnote .small{margin-top:4px}.widebtn{display:flex;justify-content:space-between;width:100%;font-size:16px;padding:9px 13px;min-height:45px;margin-top:3px}dialog{padding:15px}pre{font-size:14px;padding:14px}#docList{gap:5px}#docList button{font-size:14px;padding-inline:9px}.btns button{font-size:14px}#orderhead h1{font-size:27px}.desc{margin-top:10px}#sample{font-size:14px}}
 @media(max-width:365px){main,header>div{width:calc(100% - 24px)}.brand{font-size:17px}.langs button{padding-inline:7px}nav button{font-size:14px;padding:0 2px}.head .outline{padding-inline:8px}#orderhead h1{font-size:23px}.figtitle .bar button{min-height:39px}#artist{height:132px}#artist svg{max-height:132px}.head{padding:13px 0}.poster{padding:10px}.bar{gap:2px}.figtitle .bar button{min-height:36px;font-size:14px;padding-inline:6px}.quantity button{width:32px}.quantity{height:44px}.labels select{height:44px}.row{gap:7px}.line{font-size:15px}.line .amount{font-size:15px}.readout{padding-inline:6px}.choices{gap:7px}.stock{font-size:14px}#delivery{font-size:15px}.quantity output{width:20px}.invoice{padding:14px}.kicker{font-size:14px}#sample{max-width:100%}}
+.lookup{margin-bottom:12px;font-size:15px}
+.lookup input{border:1px solid var(--line);width:100%;border-radius:7px;padding:11px 12px;font-size:16px}
+#findResults{margin-top:6px;max-height:min(300px,43dvh);overflow:auto;
+  border:1px solid var(--line);background:var(--white);box-shadow:0 9px 24px #17243d18;border-radius:8px}
+#findResults:empty,.choosing .choices,.choosing #inventory,.choosing #poster,
+.choosing #invoice>:not(.title,#pickHint,#pay,.small){display:none}
+#pickHint{margin:18px 0 4px;color:var(--muted);font-size:16px;line-height:1.5}
+#findResults button{display:block;width:100%;text-align:left;padding:10px 12px;min-height:48px;font-size:15px;
+  font-weight:520;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+#findResults button:focus-visible{outline-offset:-3px}
+#findResults small{color:var(--muted);display:block;font-size:13px;margin-top:4px;overflow-wrap:anywhere}
+#findResults p{padding:10px 12px;color:var(--muted)}
+#findResults small.unavailable{color:#a4450c}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 <body>
@@ -160,12 +185,29 @@ pre{padding:22px;border-radius:9px;background:#163631;color:#f1f7e6;white-space:
 <p id="notice" role="alert" class="notice" hidden></p>
 <div class="shop">
 <div>
-<figure class="poster">
+<div class="lookup" id="lookup" hidden>
+<input type="search" id="findSku" autocomplete="off" aria-describedby="findResults" aria-controls="findResults">
+<div role="group" id="findResults"></div>
+</div>
+<figure class="poster" id="poster">
 <div class="row"><span id="sample" class="kicker"></span><span class="stock" id="stock"></span></div>
 <div id="artist" aria-hidden="true"></div>
 <figcaption class="figtitle"><div id="categories" class="bar"></div><span class="code" id="sku"></span></figcaption>
 </figure>
+<section id="inventory" hidden aria-labelledby="inventoryTitle">
+  <div class="inventoryHead">
+    <h2 id="inventoryTitle"></h2>
+    <div id="inventoryNav">
+      <span id="inventoryPosition"></span>
+      <button id="earlier" type="button">‹</button>
+      <button id="later" type="button">›</button>
+    </div>
+  </div>
+  <div id="inventoryRows"></div>
+</section>
 <div class="choices">
+<div id="quickChoices" hidden role="group"></div>
+<button id="resumeCsv" hidden></button>
 <div class="choice"><select id="product"></select></div>
 <div id="longproduct" hidden></div>
 <div class="labels">
@@ -178,6 +220,7 @@ pre{padding:22px;border-radius:9px;background:#163631;color:#f1f7e6;white-space:
 </div>
 <aside class="invoice" id="invoice" tabindex="-1">
 <div class="row title"><h2 id="receipt"></h2><span class="flag" id="mode"></span></div>
+<p id="pickHint" role="status" hidden></p>
 <div class="order"><strong id="item"></strong><div class="code" id="info"></div></div>
 <div class="line"><span id="subtot"></span><span id="base" class="amount"></span></div>
 <div class="line"><label for="delivery" id="dlabel"></label><select id="delivery"><option value="standard"></option><option value="express"></option></select></div>
@@ -302,7 +345,7 @@ const options=[
 ];
 const words={
 tn1:['Try a quote','试算订单'],tn2:['Six shops','六站实测'],tn3:['Export','接入文件'],
-heading:['Price an order','试算一笔订单'],sub:['Choose a variant. See the total a shopping agent would return.','选一个规格，看看购物助手报出的含税运总价。'],
+heading:['Price an order','试算一笔订单'],sub:['Open a CSV or JSON catalog to quote your own products.','打开 CSV 或 JSON 商品表，用自己的商品试算。'],
 openlabel:['Open catalog','打开商品表'],vlabel:['Variant','规格'],qlabel:['Quantity','数量'],
 receipt:['Order summary','订单明细'],mode:['Sandbox','本地模拟'],dlabel:['Delivery','配送'],coupon:['10% off','九折优惠'],taxlabel:['Tax · 8.25%','模拟税 · 8.25%'],
 totalLabel:['Total','应付总额'],terms:['Test rates only. No payment or shipment.','仅供试算，不扣款、不发货。'],
@@ -311,24 +354,24 @@ fieldtag:['29 DEC 2026','2026 年 12 月 29 日'],finding:['Three shops list MCP
 fielddesc:['Six shops, three UCP profiles, one rate limit.','实测六个公开站点，五个返回 UCP 路径状态，一个限流。'],
 jumpfield:['See the six shops →','查看六站记录 →'],fieldtitle:['Where the catalog lives','购物助手能从哪里找到商品'],fieldsub:['29 Dec 2026 · Select a shop to inspect the public documents we received.','2026 年 12 月 29 日 · 选一家店，查看当时实际收到的公开文档。'],
 fieldmore:['Try your own shop','换成自己的店'],
-ownscan:['Replace the domain in agent-storefront scan https://shop.example.com > shop.json. Open shop.json under Try a quote if it includes products.','替换为自家域名，运行 agent-storefront scan https://shop.example.com > shop.json。若有商品，回到「试算订单」打开这份文件。'],
+ownscan:['Replace the domain in agent-storefront scan https://your-store.example.com > shop.json. Open shop.json under Try a quote if it includes products.','替换为自家域名，运行 agent-storefront scan https://your-store.example.com > shop.json。若有商品，回到「试算订单」打开这份文件。'],
 savefield:['Save field data ↓','下载实测记录 ↓'],filetitle:['Take the files','带走接入文件'],
 build:['Download all · ZIP','全部下载 · ZIP'],saveone:['Save file','下载文件'],copy:['Copy','复制'],
-foot:['RoamLoop  /  Agent Storefront  0.2','漫游回路  /  Agent Storefront  0.2'],reset:['Reset workspace','重置工作区'],
+foot:['RoamLoop  /  Agent Storefront  1.0','漫游回路  /  Agent Storefront  1.0'],reset:['Reset workspace','重置工作区'],
 donetitle:['Test receipt','模拟收据'],save:['Download receipt · JSON','下载收据 · JSON'],
 editTitle:['Confirm this variant','确认这个规格'],editState:['Stock','库存'],editUnit:['Unit price','单价'],editISO:['Currency','币种'],
 editHelp:['Use your price list. Changes stay in this tab until you export. They apply to this variant only.','请对照自己的价目表。只更新这个规格，导出前仅在本页保留。'],
 applySKU:['Use these details','按此试算'],
 impTitle:['Open a catalog','打开商品表'],impnote:['Open a CSV with one row per SKU, catalog.json or the full JSON from a shop scan.','可以使用 CSV 模板、catalog.json 或门店扫描的完整 JSON。每个规格单独一行。'],
-impprivacy:['Read on this device only. Use product data only, with no customer or payment details.','文件仅读到本机。请只放商品资料，别带客户或支付信息。'],
+impprivacy:['Files stay on this device. Exports include catalog data. Leave out customer and payment details.','文件仅在本机读取。导出文件包含商品数据，请勿填写客户或支付信息。'],
 choose:['Choose a file','选择文件'],template:['CSV template ↓','下载 CSV 模板 ↓'],demo:['Use sample shop','使用示例店铺'],
 score:['UCP, ACP and MCP columns show responses at three distinct file paths. ACP discovery is a proposal. The separate MCP file is optional. The last column shows an MCP binding inside UCP. A dash means no read or no observed binding.','前三列是不同文件的 HTTP 状态。ACP 发现文件仍属提案，单独的 MCP 文件是可选项。末列显示 UCP 是否写明 MCP。横线表示未读或未看到声明。']
 };
 const amount=(v,cur)=>v==null?'—':(cur==='USD'?'$':cur+' ')+(v/100).toFixed(2);
 const count=()=>catalog.products.reduce((n,p)=>n+p.variants.length,0);
 const nameFor=k=>isSample()?txt(...names[k]):catalog.products[k].title;
-const variantFor=k=>isSample()?txt(...options[i][k]):(catalog.products[i].variants[k].title||catalog.products[i].variants[k].variant_id);
-function render(){
+const variantFor=k=>isSample()?txt(...options[i][k]):(catalog.products[i].variants[k].title||txt('Standard','标准'));
+function render(keepLookup=false){
  document.documentElement.lang=lang;
  document.title=txt('Agent Storefront · Quote studio','Agent Storefront · 订单试算');
  for(const [id,pair] of Object.entries(words))text(id,txt(...pair));
@@ -342,7 +385,8 @@ function render(){
   button.classList.toggle('act',isActive);button.setAttribute('aria-pressed',isActive);
   $(button.dataset.tab).hidden=!isActive
  }
- renderCatalog();renderField();renderFiles();
+ renderCatalog(keepLookup);renderField();renderFiles();
+ if($('done').open&&receipt)renderReceipt();
 }
 function fitChoice(id,full){
  const el=$(id),long=$('long'+id),option=el.selectedOptions[0];
@@ -361,11 +405,357 @@ function fitCurrent(){
  fitChoice('product',nameFor(i));fitChoice('variant',variantFor(j))
 }
 window.addEventListener('resize',fitCurrent);
-function renderCatalog(){
+function pendingChoice(active){
+ document.body.classList.toggle('choosing',active);
+ $('pickHint').hidden=!active;
+ $('pay').disabled=active||!quote;
+}
+let rejectedLine=false;
+function clearLookup(){
+ if(rejectedLine||$('findSku').value)pendingChoice(false);
+ rejectedLine=false;
+ $('findSku').value='';$('findSku').removeAttribute('aria-invalid');$('findResults').replaceChildren();
+}
+// Match the Python contract on the unmodified input, before any display limit.
+const whitespace=/[\p{White_Space}\u001c-\u001f]/u;
+const trimQuery=s=>String(s??'').replace(/^[\p{White_Space}\u001c-\u001f]+|[\p{White_Space}\u001c-\u001f]+$/gu,'');
+const tooLong=q=>[...q].length>data.queryLimit;
+const invalidQuery=()=>rejectedLine||tooLong($('findSku').value);
+const pendingQuery=()=>invalidQuery()||!!trimQuery($('findSku').value);
+function normalized(value){
+ // Broader Unicode matches are for manual discovery only.
+ const raw=trimQuery(value).normalize('NFKC');
+ if(/^[\x00-\x7f]*$/.test(raw))return raw.toLowerCase();
+ // Fold each scalar independently (no context-dependent final sigma).
+ return Array.from(raw,c=>c==='ı'?c:c==='ẞ'?'ss':
+  /\p{Script=Cherokee}/u.test(c)?c.toUpperCase():c.toUpperCase().toLowerCase()).join('');
+}
+// Every automatic match uses this length-preserving map.
+const foldIdentifier=value=>value.replace(/[A-Z]/g,c=>String.fromCharCode(c.charCodeAt(0)+32));
+const confirmationKey=value=>foldIdentifier(trimQuery(value));
+function identifiers(){
+ const literal=new Map(),folded=new Map();
+ function add(map,key,choice){
+  if(!map.has(key))map.set(key,new Set());
+  map.get(key).add(choice);
+ }
+ catalog.products.forEach((p,i)=>p.variants.forEach((v,j)=>{
+  const choice=[i,j];
+  for(const field of [v.sku,v.variant_id]){
+   const value=trimQuery(field);
+   if(value){
+    add(literal,value,choice);
+    add(folded,foldIdentifier(value),choice);
+   }
+  }
+ }));
+ return key=>literal.get(key)||folded.get(foldIdentifier(key));
+}
+function parentSpans(query){
+ const spans=[];
+ catalog.products.forEach((p,i)=>{
+  const name=confirmationKey(p.title);
+  if(!name||name.length>query.length)return;
+  for(let start=query.indexOf(name);start>=0;start=query.indexOf(name,start+1)){
+   const end=start+name.length;
+   if((start&&!whitespace.test(query[start-1]))||(end!==query.length&&!whitespace.test(query[end])))continue;
+   spans.push([i,start,end]);
+  }
+ });
+ return spans;
+}
+function optionFields(v,raw='',parent='',key=confirmationKey){
+ const label=trimQuery(v.title);
+ const parts=label.split(/ \/ | · | \| /u).map(key).filter(Boolean);
+ const declared=optionValues(v).map(key);
+ // Display copies of identifiers keep opaque spelling in either word order.
+ if(raw&&!declared.length&&parts.length===1&&(label===v.sku||label===v.variant_id)){
+  const tail=raw.slice(label.length);
+  if(!tail||!whitespace.test(tail[0])||key(tail)!==key(parent)||
+     foldIdentifier(raw.slice(0,label.length))!==foldIdentifier(label))return {fields:new Map(),whole:''};
+ }
+ const fields=new Map((declared.length?declared:parts).map(name=>[name,name]));
+ const whole=parts.every(part=>fields.has(part))?key(label):'';
+ for(const [name,aliases] of Object.entries(data.optionAliases)){
+  if(fields.has(name))for(const alias of aliases)if(!fields.has(alias))fields.set(alias,name);
+ }
+ return {fields,whole};
+}
+function covers(parts,fields){
+ if(parts.length===1&&fields.has(parts[0]))return true;
+ // A step consumes a whole option, including any spaces within it.
+ const pending=[[parts,[]]],seen=new Set();
+ while(pending.length){
+  const [rest,used]=pending.pop(),key=JSON.stringify([rest,used]);
+  if(seen.has(key))continue;
+  seen.add(key);
+  if(seen.size>data.optionStateLimit)return null;
+  for(const [value,field] of fields){
+   if(used.includes(field)||!rest[0].startsWith(value))continue;
+   const tail=rest[0].slice(value.length);
+   if(tail&&!whitespace.test(tail[0]))continue;
+   const next=rest.slice(1);
+   if(tail)next.unshift(trimQuery(tail));
+   if(!next.length)return true;
+   pending.push([next,[...used,field].sort()]);
+  }
+ }
+ return false;
+}
+function resolveChoice(raw){
+ const lookup=identifiers(),ids=lookup(raw);
+ if(ids)return {rows:[...ids],kind:ids.size===1?'id':null};
+ const query=foldIdentifier(raw),readings=new Map(),parents=new Map(),choices=new Map();
+ let ambiguous=false;
+ function add(i,j,kind){
+  const p=catalog.products[i],key=JSON.stringify([p.product_id,p.variants[j].variant_id]);
+  if(!choices.has(key))choices.set(key,{row:[i,j],kind});
+ }
+ for(const [i,start,end] of parentSpans(query)){
+  const span=start+':'+end;
+  if(parents.has(span)&&parents.get(span)!==i)ambiguous=true;
+  parents.set(span,i);
+  const parts=[query.slice(0,start),query.slice(end)].map(trimQuery).filter(Boolean);
+  if(!parts.length){
+   ambiguous=true;
+   catalog.products[i].variants.forEach((v,j)=>add(i,j,null));
+   continue;
+  }
+  if(!readings.has(i))readings.set(i,[]);
+  readings.get(i).push(parts);
+  if(start===0){
+   const suffix=trimQuery(raw.slice(end)),matches=suffix&&lookup(suffix);
+   if(matches?.size>1)ambiguous=true;
+   if(matches)for(const [a,b] of matches)if(a===i||matches.size>1)add(a,b,'id');
+  }
+ }
+ for(const [i,product] of catalog.products.entries()){
+  const scopes=[[query],...(readings.get(i)||[])];
+  for(const [j,v] of product.variants.entries()){
+   const {fields,whole}=optionFields(v,raw,product.title);
+   for(const parts of scopes){
+    const covered=(parts.length===1&&parts[0]===whole)||covers(parts,fields);
+    if(covered===null)return null;
+    if(covered){add(i,j,'option');break}
+   }
+  }
+ }
+ const list=[...choices.values()];
+ return list.length?{rows:list.map(c=>c.row),kind:!ambiguous&&list.length===1?list[0].kind:null}:null;
+}
+function matchingOptions(input){
+ if(tooLong(input))return {rows:[],reason:'length'};
+ const raw=trimQuery(input);
+ if(!raw)return {rows:[],reason:'suggestion'};
+ const exact=resolveChoice(raw);
+ if(exact?.kind)return {rows:[[...exact.rows[0],exact.kind]]};
+ if(exact)return {rows:exact.rows,reason:'ambiguous'};
+ // Discovery is deliberately separate. No suggestion may be confirmed by Enter.
+ const query=normalized(raw),words=query.split(/[\p{White_Space}\u001c-\u001f]+/u),rows=[];
+ catalog.products.forEach((p,i)=>{
+  const title=normalized(p.title);
+  const parent=[title,p.handle,p.vendor,p.category,p.description].map(normalized).join(' ');
+  const axes=p.variants.map(v=>new Set(optionFields(v,'','',normalized).fields.keys()));
+  const all=new Set(axes.flatMap(fields=>[...fields]));
+  p.variants.forEach((v,j)=>{
+   const text=[parent,normalized(v.title),normalized(v.sku),normalized(v.variant_id),...axes[j]].join(' ');
+   if(query===title||words.every(w=>text.includes(w)&&(!all.has(w)||axes[j].has(w))))rows.push([i,j]);
+  });
+ });
+ return {rows,reason:'suggestion'};
+}
+
+
+function showMatches(){
+ const field=$('findSku'),query=field.value,results=$('findResults');
+ results.replaceChildren();
+ field.removeAttribute('aria-invalid');
+ // Keep the previous selection out of the till until the new input is resolved.
+ pendingChoice(pendingQuery()&&!isSample());
+ if(isSample())return;
+ if(invalidQuery()){
+  field.setAttribute('aria-invalid','true');
+  const warning=node('p',rejectedLine?txt('Use one line. Edit the search or press Esc to clear it.','请只输入一行。请修改搜索内容或按 Esc 清空。'):
+   txt('Use '+data.queryLimit+' characters or fewer.','请输入不超过 '+data.queryLimit+' 个字符。'));
+  warning.setAttribute('role','alert');results.append(warning);
+  text('pickHint',rejectedLine?txt('Remove line breaks to continue.','请去除换行后再继续。'):
+   txt('Shorten the search or clear it to continue.','请缩短或清空搜索内容后再继续。'));
+  return;
+ }
+ if(!trimQuery(query))return;
+ const {rows,reason}=matchingOptions(query);
+ const prompt=reason==='ambiguous'?txt('Choose a specific variant to continue.','请明确选择规格后再继续。'):
+   reason?txt('Possible matches only. Choose a variant to continue.','以下为相近结果，请手动选择规格。'):
+   txt('Select a result to update the quote.','请先选择搜索结果，再查看该规格的价格与库存。');
+ text('pickHint',prompt);
+ for(const [p,n,kind] of rows.slice(0,8)){
+  const item=catalog.products[p],v=item.variants[n];
+  const prefix=reason==='suggestion'?txt('Suggestion · ','相近结果 · '):'';
+  const b=node('button',prefix+item.title+' · '+(v.title||v.variant_id));
+  if(kind&&rows.length===1){
+   b.dataset.matchKind=kind;
+   if(kind==='id'||v.in_stock!==false)b.dataset.confirmed='true';
+  }
+  const stock=v.in_stock===true?txt('In stock','有货'):v.in_stock===false?txt('Sold out','缺货'):txt('Check stock','库存待确认');
+  const label=v.sku&&v.sku!==v.variant_id?v.sku+' / '+v.variant_id:(v.sku||v.variant_id);
+  const price=v.currency&&v.price_cents!=null?amount(v.price_cents,v.currency):'';
+  b.append(node('small',[label,stock,price].filter(Boolean).join(' · '),v.in_stock===false?'unavailable':''));
+  b.onclick=()=>{i=p;j=n;qty=1;renderCatalog();$('variant').focus({preventScroll:true})};
+  results.append(b);
+ }
+ if(!results.childElementCount){
+  results.append(node('p',txt('No matching SKUs','没有匹配的 SKU')));
+  text('pickHint',txt('Change your search or clear it to return to the previous selection.','更改搜索词，或清除搜索以返回之前的选择。'));
+ }
+ results.scrollTop=0;
+ if(results.firstElementChild.getBoundingClientRect().bottom>innerHeight-8){
+  $('lookup').scrollIntoView({block:'center'});
+ }
+}
+// A single-line control can remove or replace CR/LF before the input event.
+function validateEdit(e){
+ const field=e.currentTarget;
+ const text=(e.clipboardData||e.dataTransfer)?.getData('text/plain')||e.data||
+  (e.inputType==='insertLineBreak'||e.inputType==='insertParagraph'?'\n':'');
+ if(typeof text!=='string'||!text)return;
+ const start=field.selectionStart,end=field.selectionEnd;
+ const proposed=field.value.slice(0,start)+text+field.value.slice(end);
+ const multiline=/[\r\n]/.test(text);
+ if(!multiline&&!tooLong(proposed))return;
+ e.preventDefault();
+ rejectedLine=multiline;
+ // Leave a rejected, overlong single line intact for editing, never truncate it.
+ if(!multiline)field.setRangeText(text,start,end,'end');
+ showMatches();
+}
+for(const type of ['beforeinput','paste','drop'])$('findSku').addEventListener(type,validateEdit);
+$('findSku').addEventListener('input',()=>{rejectedLine=false;showMatches()});
+$('lookup').addEventListener('keydown',e=>{
+ const list=[...$('findResults').querySelectorAll('button')],idx=list.indexOf(e.target);
+ if(e.key==='Escape'){clearLookup();$('findSku').focus()}
+ if(e.key==='Enter'&&idx>=0&&e.target.dataset.matchKind==='option'&&!e.target.dataset.confirmed){
+  e.preventDefault();return;
+ }
+ if(e.key==='Enter'&&idx===-1&&!e.isComposing){
+  e.preventDefault();
+  if(invalidQuery()){showMatches();return}
+  if(list.length===1&&list[0].dataset.confirmed==='true')list[0].click();
+  // Keep suggestions pending even on key repeat. Arrow keys move to an explicit choice.
+ }
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  e.preventDefault();
+  const next=idx+(e.key==='ArrowDown'?1:-1);
+  (list[next]||$('findSku')).focus();
+ }
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#lookup,.langs')&&!invalidQuery())clearLookup();
+});
+function inventory(page){
+ const rows=[],batch=4;
+ let selected=0;
+ catalog.products.forEach((p,a)=>p.variants.forEach((v,b)=>{
+  if(a===i&&b===j)selected=rows.length;
+  rows.push({p,v,a,b})
+ }));
+ const first=page===undefined?Math.floor(selected/batch)*batch:page;
+ const through=Math.min(rows.length,first+batch);
+ text('inventoryTitle',txt('Your catalog','我的商品表'));
+ text('inventoryPosition',(first+1)+'–'+through+' / '+rows.length);
+ const go=(id,delta,label)=>{
+  const button=$(id);
+  button.disabled=first+delta<0||first+delta>=rows.length;
+  button.setAttribute('aria-label',label);
+  button.onclick=()=>{
+   inventory(first+delta);
+   ($(id).disabled?$(delta>0?'earlier':'later'):$(id)).focus({preventScroll:true});
+  }
+ };
+ go('earlier',-batch,txt('Previous variants','上一组规格'));
+ go('later',batch,txt('Next variants','下一组规格'));
+ const list=$('inventoryRows');
+ list.replaceChildren();
+ const short=(s,n)=>Array.from(s).length>n?Array.from(s).slice(0,n-1).join('')+'…':s;
+ for(let k=first;k<through;k++){
+  const {p,v,a,b}=rows[k],chosen=k===selected;
+  const button=node('button','','skuRow');
+  button.type='button';button.setAttribute('aria-pressed',chosen);
+  const title=v.title||v.variant_id,sku=v.sku||v.variant_id;
+  const variant=title===sku?sku:title+' · '+sku;
+  const stock=v.in_stock===true?txt('In stock','有货'):v.in_stock===false?txt('Sold out','缺货'):txt('Check stock','库存待确认');
+  const money=Number.isSafeInteger(v.price_cents)&&v.currency?v.currency+' '+(v.price_cents/100).toFixed(2):'—';
+  const left=node('span','','identity'),right=node('span','','terms');
+  left.append(node('strong',short(p.title,39)),node('span',short(variant,44)));
+  right.append(node('strong',money),node('span',stock,v.in_stock===true?'yes':'limited'));
+  button.title=[p.title,variant,money,stock].join(' · ');
+  button.setAttribute('aria-label',button.title);
+  button.append(node('span','','marker'),left,right);
+  button.onclick=()=>{
+   if(a!==i||b!==j){i=a;j=b;qty=1;renderCatalog()}
+   $('inventoryRows').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  };
+  list.append(button);
+ }
+}
+// A sample is temporary. Keep imported data, edits and order terms intact on return.
+let savedOrder=null, guided=false;
+function closeOrderDialogs(){
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+}
+function openSample(){
+ closeOrderDialogs();
+ if(!isSample())savedOrder={catalog,i,j,qty,fileIndex,delivery:$('delivery').value,code:$('code').checked};
+ guided=true;
+ catalog=data.catalog;i=0;j=1;qty=2;fileIndex=0;receipt=null;
+ $('delivery').value='express';$('code').checked=true;
+ showNotice('');displayTab('order');
+}
+function resumeCsv(){
+ closeOrderDialogs();
+ if(!savedOrder){
+  if(guided){guided=false;displayTab('order')}
+  return;
+ }
+ ({catalog,i,j,qty,fileIndex}=savedOrder);
+ $('delivery').value=savedOrder.delivery;$('code').checked=savedOrder.code;
+ savedOrder=null;guided=false;receipt=null;
+ showNotice('');displayTab('order');
+}
+on('resumeCsv',resumeCsv);
+function showCases(){
+ const grid=$('quickChoices');
+ grid.hidden=!guided;
+ document.body.classList.toggle('guided',guided);
+ $('resumeCsv').hidden=!savedOrder;
+ text('resumeCsv',txt('Return to my catalog','返回我的商品表'));
+ if(!guided)return;
+ text('heading',txt('Sample order','示例订单'));
+ text('sub',txt('Compare the two plugs or try the sold-out servo pack.','对比两种插头，或试试缺货的舵机套装。'));
+ grid.setAttribute('aria-label',txt('Sample variants','示例规格'));
+ grid.replaceChildren();
+ for(const [a,b,label] of [[0,1,txt('EU/UK plug','欧英规插头')],[0,0,txt('US plug','美规插头')],[1,1,txt('7.4V servos','7.4V 舵机')]]){
+   const item=catalog.products[a].variants[b];
+   const choice=node('button',label);
+   choice.dataset.id=item.variant_id;choice.setAttribute('aria-pressed',i===a&&j===b);
+   choice.append(node('span',item.in_stock?amount(item.price_cents,item.currency):txt('Sold out','缺货'),item.in_stock?'':'unavailable'));
+   choice.onclick=()=>{i=a;j=b;renderCatalog();grid.querySelector('[aria-pressed="true"]').focus({preventScroll:true})};
+   grid.append(choice);
+ }
+}
+function renderCatalog(keepLookup=false){
+ showCases();
  $('categories').replaceChildren();$('product').replaceChildren();
  const sample=isSample();
- text('sample',sample?txt('Kestrel · Sample shop','Kestrel · 示例商店'):catalog.store_name);
- $('artist').innerHTML=drawing(sample?i:3);
+ $('lookup').hidden=sample;
+ const hint=txt('Find a product, variant or SKU','搜索商品名、规格或 SKU');
+ $('findSku').placeholder=hint;$('findSku').setAttribute('aria-label',hint);
+ $('findResults').setAttribute('aria-label',txt('Matching variants','匹配的规格'));
+ if(!keepLookup||sample)clearLookup();
+ text('sample',guided?txt('Featured preset','精选示例'):sample?txt('Kestrel · Sample shop','Kestrel · 示例商店'):catalog.store_name);
+ const shelf=!sample&&document.body.classList.contains('embedded');
+ $('poster').hidden=shelf;$('inventory').hidden=!shelf;
+ if(shelf)inventory();
+ else $('artist').innerHTML=drawing(sample?i:3);
  catalog.products.forEach((p,k)=>{
   if(sample){
    const label=[['Arm','机械臂'],['Servos','舵机'],['Camera','相机']][k];
@@ -383,6 +773,7 @@ function renderCatalog(){
  $('stock').classList.toggle('bad',v.in_stock!==true);
  text('stock',v.in_stock===true?txt('In stock','有货'):v.in_stock===false?txt('Sold out','缺货'):txt('Check stock','库存待确认'));
  renderQuote();
+ if(keepLookup&&!sample)showMatches();
 }
 function renderQuote(){
  const v=current(),cur=v.currency;
@@ -394,7 +785,10 @@ function renderQuote(){
  const fee=key=>v.requires_shipping===false?0:data.terms.shipping[key];
  const shipping=fee(tier),total=goods-discount+shipping+tax;
  const price=x=>ok?amount(x,cur):'—';
- text('item',nameFor(i));text('info',variantFor(j)+'  /  '+(v.sku||v.variant_id));
+ text('item',nameFor(i));
+ const sku=v.sku||v.variant_id;
+ const label=(i===0&&j<2&&isSample())?variantFor(j).replace('12V · ','')+txt('','插头'):variantFor(j);
+ text('info',guided?txt('Matched: ','匹配规格：')+label+' → '+sku:variantFor(j)+'  /  '+sku);
  text('subtot',ok?qty+' × '+price(v.price_cents):txt('Subtotal','商品小计'));
  text('base',price(goods));
  $('delivery').options[0].textContent=txt('Standard','标准')+'  '+price(fee('standard'));
@@ -404,7 +798,7 @@ function renderQuote(){
  text('jumpamt',ok?price(total)+'  ↓':txt('See why ↓','查看原因 ↓'));
  text('qty',qty);$('plus').disabled=qty===99;$('minus').disabled=qty===1;
  $('delivery').disabled=!ok||v.requires_shipping===false;$('code').disabled=!ok;
- $('pay').disabled=!ok;
+ $('pay').disabled=!ok||pendingQuery();
  $('blocked').hidden=ok;
  text('blocked',ok?'':v.in_stock===false?txt('Sold out. Pick an available variant.','这款已售罄，可选择其他规格。'):v.in_stock!==true?txt('No stock figure. Check your inventory first.','商品表里缺库存信息，请先核对。'):txt('Confirm a price and a supported two-decimal currency.','请确认价格和支持两位小数的币种。'));
  quote=ok?{sandbox:true,charged:false,variant_id:v.variant_id,sku:v.sku,product:catalog.products[i].title,
@@ -422,13 +816,16 @@ function renderQuote(){
 }
 
 function unitCents(){
- const raw=$('unitPrice').value.trim();
+ const raw=trimQuery($('unitPrice').value);
  if(!/^\d{1,9}(?:\.\d{1,2})?$/.test(raw))return null;
  const [whole,fraction='']=raw.split('.'),c=Number(whole)*100+Number(fraction.padEnd(2,'0'));
  return c<=1e10?c:null
 }
 function checkInput(){
- const bad=unitCents()===null||!data.currency.includes($('iso').value)||!$('supply').value;
+ const cur=$('iso').value;
+ const conflict=catalog.products[i].variants.find((v,n)=>n!==j&&v.currency&&cur&&v.currency!==cur);
+ const bad=unitCents()===null||!data.currency.includes(cur)||!$('supply').value||!!conflict;
+ text('editHelp',conflict?txt('Use '+conflict.currency+' for all variants of this product.','该商品的规格请统一使用 '+conflict.currency+'。'):txt(...words.editHelp));
  $('applySKU').disabled=bad;
  return !bad
 }
@@ -458,7 +855,11 @@ function displayTab(key){
  tab=key;render();window.scrollTo({top:0,behavior:'instant'})
 }
 document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>displayTab(el.dataset.tab));
-for(const id of ['en','zh'])on('lang-'+id,()=>{lang=id;render()});
+// Localization changes the labels of a pending choice, never its identity.
+function setLanguage(id){
+ lang=id;render(true);
+}
+for(const id of ['en','zh'])on('lang-'+id,()=>setLanguage(id));
 $('product').onchange=e=>{i=Number(e.target.value);j=0;qty=1;renderCatalog()};
 $('variant').onchange=e=>{j=Number(e.target.value);renderCatalog()};
 for(const id of ['delivery','code'])$(id).onchange=renderQuote;
@@ -471,21 +872,25 @@ async function post(path,input){
  const res=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input),credentials:'omit'});
  if(!res.ok)throw Error('checkout');return res.json()
 }
-function showReceipt(){
+function renderReceipt(){
  const r=receipt;
- $('result').replaceChildren(node('p',r.product),node('div',r.quantity+' × '+r.variant+' / '+r.variant_id,'code'));
+ const product=isSample()?nameFor(i):r.product,variant=isSample()?variantFor(j):(r.variant||txt('Standard','标准'));
+ const details=node('div',r.quantity+' × '+variant+' / ','code');
+ details.append(node('span',r.sku||r.variant_id));
+ $('result').replaceChildren(node('p',product),details);
  const rows=[['Items','商品','subtotal'],['Delivery','配送','shipping'],['Discount','优惠','discount'],['Tax','税','tax'],['Total','总价','total']];
  for(const [en,zh,k] of rows){
    const line=node('div','',k==='total'?'row total':'line');
    if(k==='total')$('result').append(node('div','','sep'));
-   line.append(node('span',txt(en,zh)),node('span',(k==='discount'&&r.totals.discount_cents?'−':'')+amount(r.totals[k+'_cents'],r.currency),'amount'));
+   const value=r.totals[k+'_cents'];
+   const display=k==='total'?r.currency+' '+(value/100).toFixed(2):amount(value,r.currency);
+   line.append(node('span',txt(en,zh)),node('span',(k==='discount'&&value?'−':'')+display,'amount'));
    $('result').append(line)
  }
  $('result').append(node('p',r.order_id?txt('Local service · simulated. No charge.','本机服务模拟，无扣款。'):txt('Offline calculation · no order or charge.','离线试算，没有下单或扣款。'),'small'));
- $('done').showModal()
 }
 on('pay',async()=>{
- if(!quote)return;
+ if(!quote||pendingQuery())return;
  const q=structuredClone(quote);
  $('pay').disabled=true;
  try{
@@ -498,11 +903,11 @@ on('pay',async()=>{
    if(f.status!=='completed'||f.order.charged!==false)throw Error('incomplete');
    q.order_id=f.order.order_id;
   }
-  receipt=q;showNotice('');showReceipt()
+  receipt=q;showNotice('');renderReceipt();$('done').showModal()
  }catch{
   showNotice(txt('The local quote could not be confirmed. Reopen the catalog.','本机未能确认这笔试算，请重新打开商品表。'));
   $('notice').scrollIntoView({block:'center'})
- }finally{$('pay').disabled=!quote}
+ }finally{$('pay').disabled=!quote||pendingQuery()}
 });
 const serialize=x=>typeof x==='string'?x:JSON.stringify(x,null,2)+'\n';
 function download(file,content,type='application/json'){
@@ -545,7 +950,7 @@ function renderField(){
 
 function outputs(){
  const base=data.ucp.ucp.services['dev.ucp.shopping'][0].endpoint.slice(0,-4);
- const guide=`# ${catalog.store_name.replace(/\s+/g,' ').trim()}
+ const guide=`# ${trimQuery(catalog.store_name).replace(/[\p{White_Space}\u001c-\u001f]+/gu,' ')}
 
 > Local catalog search and simulated checkout only. No real payment or shipment.
 
@@ -559,8 +964,8 @@ function outputs(){
 }
 function renderFiles(){
  const files=outputs();
- text('filesub',txt(`${catalog.store_name} · ${count()} variants. Local templates for the Python service. No live payment handler.`,
- `${catalog.store_name} · ${count()} 个规格。供本机服务使用，未连接真实支付。`));
+ text('filesub',txt(`${catalog.store_name} · ${count()} variants. HTML and ZIP exports contain your catalog data. Share them only with trusted recipients.`,
+ `${catalog.store_name} · ${count()} 个规格。导出的 HTML 和 ZIP 包含商品数据，请仅分享给可信任的人。`));
  $('docList').replaceChildren();
  files.forEach(([label],idx)=>{
   const b=node('button',label,fileIndex===idx?'act':'');
@@ -600,71 +1005,188 @@ on('copy',async()=>{
 const sampleCSV='title,sku,variant,price,currency,in_stock\nPocket stand,ST-01,Slate,24.90,USD,true\nPocket stand,ST-02,Lime,21.00,USD,false\nDesk bracket,DB-01,Black,9.00,USD,\n';
 on('template',()=>download('sample-catalog.csv',sampleCSV,'text/csv'));
 function csvRows(input){
- // Double-quote escaping, commas and embedded line breaks in quoted fields.
- let rows=[],row=[],field='',quoted=false,closed=false;
+ // Physical starting lines survive UTF-8 BOMs, quoted newlines, CRLF and empty rows.
+ const rows=[];
+ let row=[],field='',quoted=false,closed=false,line=1,start=1;
+ function endRow(){
+  row.push(trimQuery(field));
+  if(row.length>1||row[0])rows.push({values:row,number:start});
+  field='';row=[];closed=false;start=line+1;
+ }
  for(let n=0;n<input.length;n++){
-  const c=input[n];
+  const c=input[n],newline=c==='\r'||c==='\n';
   if(quoted){
    if(c==='"'){
-     if(input[n+1]==='"'){field+='"';n++}else{quoted=false;closed=true}
+    if(input[n+1]==='"'){field+='"';n++}else{quoted=false;closed=true}
    }else field+=c;
-  }else if(c===','||c==='\r'||c==='\n'){
-   row.push(field.trim());field='';closed=false;
-   if(c!==','){if(row.some(Boolean))rows.push(row);row=[];if(c==='\r'&&input[n+1]==='\n')n++}
-  }else if(c==='"'&&!field&&!closed){quoted=true}
-  else if(closed||c==='"'){throw Error('csv')}
+  }else if(newline)endRow();
+  else if(c===','){row.push(trimQuery(field));field='';closed=false}
+  else if(c==='"'&&!field&&!closed)quoted=true;
+  else if(closed||c==='"')throw Object.assign(Error('csv'),{row:start});
   else field+=c;
+  if(newline){
+   if(c==='\r'&&input[n+1]==='\n'){if(quoted)field+='\n';n++}
+   line++;
+  }
  }
- if(quoted)throw Error('csv');
- if(field||closed||row.length)rows.push([...row,field.trim()]);
- const keys=rows.shift();
- if(!keys||!keys.includes('title')||!keys.includes('sku')||new Set(keys).size!==keys.length)throw Error('csv');
- return rows.map(row=>{if(row.length!==keys.length)throw Error('csv');return Object.fromEntries(keys.map((key,k)=>[key,row[k]]))})
+ if(quoted)throw Object.assign(Error('csv'),{row:start});
+ if(field||closed||row.length)endRow();
+ const keys=rows.shift()?.values;
+ if(!keys||!keys.some(k=>k==='title'||k==='name')||!keys.some(k=>k==='sku'||k==='variant_id')||
+    new Set(keys).size!==keys.length)throw Error('header');
+ return rows.map(({values,number})=>{
+  if(values.length!==keys.length)throw Object.assign(Error('columns'),{row:number,expected:keys.length,actual:values.length});
+  return {record:Object.fromEntries(keys.map((key,k)=>[key,values[k]])),number}
+ })
 }
 function stockFlag(x){
  if(typeof x==='boolean')return x;
- const v=String(x??'').trim().toLowerCase();
+ const v=trimQuery(x).toLowerCase().replace(/\/+$/,'').split('/').pop();
  return ['true','yes','1','instock','in_stock'].includes(v)?true:
   ['false','no','0','out','outofstock','soldout','discontinued','out_of_stock'].includes(v)?false:null
 }
-function parseCatalog(src,csv){
- const input=csv?csvRows(src):JSON.parse(src),raw=Array.isArray(input)?input:null;
- if(!raw&&!Array.isArray(input?.products))throw Error('catalog');
- const products=new Map(),seen=new Set();
- const clean=s=>String(s??'').trim();
- const add=(p,v)=>{
-  if([p.id,p.product_id,v.id,v.variant_id,v.sku].some(v=>typeof v==='number'&&!Number.isSafeInteger(v)))throw Error('variant');
-  const title=clean(p.title),pid=clean(p.product_id||p.id||title),sku=clean(v.sku),vid=clean(v.variant_id||v.id||sku);
-  if(!title||!pid||!vid||vid.length>160||seen.has(vid))throw Error('variant');
-  seen.add(vid);
-  const cur=clean(Object.hasOwn(v,'currency')?v.currency:(p.currency||input.currency)).toUpperCase()||null;
-  if(cur&&!/^[A-Z]{3}$/.test(cur))throw Error('currency');
-  let price=null;
-  if(v.price_cents!=null&&v.price_cents!==''){
-   if(!/^[0-9]{1,11}$/.test(String(v.price_cents))|| (v.price!=null&&v.price!==''))throw Error('price');
-   price=Number(v.price_cents)
-  }else if(v.price!=null&&v.price!==''){
-   const s=clean(v.price);
-   if(!/^[0-9]{1,10}(\.\d{1,2}0{0,4})?$/.test(s))throw Error('price');
-   let [whole,fraction='']=s.split('.');
-   price=Number(whole)*100+Number(fraction.slice(0,2).padEnd(2,'0'))
+const clean=trimQuery;
+const idFields=['id','variant_id','product_id','sku'];
+function integerId(value,source){
+ // Number alone can round a fractional token to an integer or underflow to zero.
+ // Keep invalid values numeric so the record check can report their row and field.
+ if(!Number.isSafeInteger(value)||!source)return value;
+ const [mantissa,exponent='0']=source.split(/[eE]/);
+ const [whole,fraction='']=mantissa.split('.');
+ const places=fraction.length-Number(exponent);
+ if(places>0&&/[1-9]/.test((whole+fraction).slice(-places)))return value;
+ return String(value);
+}
+function catalogRecord(record,row){
+ for(const field of idFields){
+  if(record[field]==null)continue;
+  if(typeof record[field]!=='string')throw Object.assign(Error('identifier'),{row,field});
+  record[field]=trimQuery(record[field]);
+ }
+ return record;
+}
+function identify(rows){
+ // Keep the same slug as the CLI. For a collision, append the exact UTF-8 title bytes.
+ const reserved=new Set(),titles=new Map();
+ for(const r of rows){
+  const p=catalogRecord(r.record,r.number);
+  r.title=clean(p.title||p.name);
+  r.explicit=clean(p.product_id)||clean(p.handle);
+  r.slug=r.title.toLowerCase().replace(/[^\p{L}\p{N}_.-]+/gu,'-').replace(/^-+|-+$/g,'')||'product';
+  if(r.explicit)reserved.add(r.explicit);
+  else{
+   if(!titles.has(r.slug))titles.set(r.slug,new Set());
+   titles.get(r.slug).add(r.title);
   }
-  if(price>1e10)throw Error('price');
-  if(!products.has(pid))products.set(pid,{title,product_id:pid,variants:[]});
-  if(products.get(pid).title!==title)throw Error('product');
-  products.get(pid).variants.push({variant_id:vid,sku,title:clean(raw?(v.variant||v.variant_title):v.title)||'Standard',
-   currency:cur,price_cents:cur&&!data.currency.includes(cur)?null:price,in_stock:stockFlag(Object.hasOwn(v,'in_stock')?v.in_stock:v.available),
-   requires_shipping:stockFlag(v.requires_shipping)!==false})
+ }
+ for(const r of rows){
+  r.pid=r.explicit||r.slug;
+  if(!r.explicit&&(titles.get(r.slug).size>1||reserved.has(r.slug))){
+   r.pid+='~'+Array.from(new TextEncoder().encode(r.title),b=>b.toString(16).padStart(2,'0')).join('');
+   while(reserved.has(r.pid))r.pid+='~';
+  }
+ }
+ return rows;
+}
+function optionValues(v){
+ const list=x=>Array.isArray(x)?x:[];
+ const fields=[...list(v.option_values),v.option1,v.option2,v.option3,
+   ...list(v.selectedOptions).map(o=>o?.value),...list(v.attributes).map(o=>o?.option||o?.value)];
+ return [...new Set(fields.filter(x=>typeof x==='string'||Number.isSafeInteger(x)).map(clean).filter(Boolean))];
+}
+function parseCatalog(src,csv){
+ const prices=['price','price_cents','price_usd'];
+ // Preserve the source decimals instead of a rounded Number when parsing JSON.
+ const input=csv?csvRows(src):JSON.parse(src,(k,v,context)=>{
+  if(typeof v!=='number')return v;
+  if(idFields.includes(k))return integerId(v,context?.source);
+  return prices.includes(k)?context?.source??v:v;
+ });
+ const raw=Array.isArray(input);
+ const supplied=v=>v!=null&&(typeof v!=='string'||trimQuery(v)!=='');
+ if(!raw&&!Array.isArray(input?.products))throw Error('catalog');
+ const products=new Map(),seen=new Set(),currencies=new Map();
+ const add=(p,v,row,title,pid)=>{
+  const fail=(message,extra)=>{throw Object.assign(Error(message),{row,...extra})};
+  const sku=v.sku||'',explicit=v.variant_id,other=csv?'':v.id;
+  if(explicit&&other&&explicit!==other)fail('conflictingIds');
+  const vid=explicit||other||sku;
+  if(tooLong(vid))fail('identifierLength');
+  if(!title||!pid||!vid||seen.has(vid))fail('variant');
+  seen.add(vid);
+  const fields=prices.filter(k=>supplied(v[k]));
+  if(fields.length>1)fail('price');
+  const field=fields[0];
+  if(field&&!['number','string'].includes(typeof v[field]))fail('price');
+  const unit=[v.currency,p.currency,input.currency].find(supplied);
+  if(unit!==undefined&&typeof unit!=='string')fail('currency',{cur:clean(unit)});
+  const cur=clean(unit).toUpperCase()||(field==='price_usd'?'USD':null);
+  if(cur&&(!/^[A-Z]{3}$/.test(cur)||(field&&!data.currency.includes(cur))))fail('currency',{cur});
+  if(field==='price_usd'&&cur!=='USD')fail('denomination',{cur});
+  const prior=currencies.get(pid);
+  if(prior&&cur&&prior!==cur)fail('mixed',{prior,cur});
+  if(cur)currencies.set(pid,cur);
+  let price=null;
+  if(field==='price_cents'){
+   if(!/^[0-9]{1,11}$/.test(clean(v[field])))fail('price');
+   price=Number(clean(v[field]));
+  }else if(field){
+   const s=clean(v[field]);
+   if(!/^[0-9]{1,10}(\.\d{1,2}0{0,4})?$/.test(s))fail('price');
+   const [whole,fraction='']=s.split('.');
+   price=Number(whole)*100+Number(fraction.slice(0,2).padEnd(2,'0'));
+  }
+  if(price>1e10)fail('price');
+  const flags=new Set([v.in_stock,v.available].filter(supplied).map(stockFlag));
+  if(flags.size>1)fail('stock');
+  if(!products.has(pid))products.set(pid,{title,product_id:pid,vendor:clean(p.vendor),variants:[]});
+  if(products.get(pid).title!==title)fail('product');
+  const values=optionValues(v);
+  products.get(pid).variants.push({variant_id:vid,sku,...(values.length?{option_values:values}:{}),title:clean(raw?(v.variant||v.variant_title):v.title),
+   currency:cur,price_cents:price,in_stock:flags.values().next().value??null,
+   requires_shipping:stockFlag(v.requires_shipping)!==false});
  };
- if(raw){for(const line of raw)add(line,line)}else for(const p of input.products){
+ if(raw){
+  if(input.length>5000)throw Error('size');
+  const rows=csv?input:input.map((record,k)=>({record,number:k+1}));
+  for(const r of identify(rows))add(r.record,r.record,r.number,r.title,r.pid);
+ }else for(const [n,p] of input.products.entries()){
   if(!Array.isArray(p.variants)||!p.variants.length)throw Error('variant');
-  for(const v of p.variants)add(p,v)
+  catalogRecord(p,n+1);
+  const pid=p.product_id||p.id||clean(p.handle);
+  // Flat rows can extend a product. Separate nested products must stay distinct.
+  if(products.has(pid))throw Object.assign(Error('duplicateProduct'),{row:n+1});
+  for(const v of p.variants)add(p,catalogRecord(v,n+1),n+1,clean(p.title),pid);
  }
  if(!products.size||seen.size>5000)throw Error('catalog');
  const units=new Set(Array.from(products.values()).flatMap(p=>p.variants.map(v=>v.currency)));
  return {store_name:clean(input.store_name)||txt('Local catalog','本机商品表'),source_type:'import',currency:units.size===1?[...units][0]:null,products:[...products.values()]}
 }
+function importProblem(err,csv){
+ const prefix=err.row?txt((csv?'CSV row ':'Product ')+err.row+' · ',(csv?'CSV 第 '+err.row+' 行':'商品 '+err.row)+' · '):'';
+ const units=data.currency.join(', ');
+ const messages={
+  header:txt('Include title or name, and sku or variant_id. Use unique headers.','请填写 title 或 name，以及 sku 或 variant_id。表头不能重复。'),
+  columns:txt(`Found ${err.actual} columns. The header has ${err.expected}. Quote values containing commas.`,
+              `有 ${err.actual} 列，表头有 ${err.expected} 列。含逗号的内容请用双引号包裹。`),
+  currency:txt(`Unsupported currency ${err.cur}. Supported units: ${units}`,`不支持币种 ${err.cur}。支持的币种为 ${units}。`),
+  mixed:txt(`One product cannot mix ${err.prior} and ${err.cur}. Use one currency per product.`,
+            `同一商品的规格不能同时使用 ${err.prior} 和 ${err.cur}，请统一币种。`),
+  denomination:txt(`price_usd requires USD. Found ${err.cur}.`,`price_usd 仅适用于 USD，当前币种为 ${err.cur}。`),
+  product:txt('Different titles share a product ID.','不同商品不能共用同一个商品编号。'),
+  duplicateProduct:txt('Each product needs a distinct ID.','每件商品都需要唯一的商品编号。'),
+  stock:txt('Conflicting in_stock and available values.','in_stock 与 available 的库存状态不一致。'),
+  csv:txt('Quote the entire field and double any literal quote.','请用双引号包裹整个字段，字段内的双引号需写两次。'),
+  price:txt('Use one valid price, price_usd or integer price_cents.','每行只填 price、price_usd 或整数 price_cents 中的一项。'),
+  conflictingIds:txt('Conflicting variant_id and id values.','规格的 variant_id 与 id 不一致。'),
+  identifier:txt('Use text or a safe integer for '+err.field+'.','请将 '+err.field+' 填写为文本或安全整数。'),
+  identifierLength:txt('Use up to '+data.queryLimit+' characters for the ID or SKU.','规格 ID 或 SKU 不能超过 '+data.queryLimit+' 个字符。'),
+  variant:txt('Each variant needs a unique SKU or ID.','请为每个规格填写唯一的 SKU 或 ID。')
+ };
+ return prefix+(messages[err.message]||txt('Use UTF-8 CSV or catalog JSON, up to 4 MB and 5,000 variants.','请选择 UTF-8 CSV 或商品 JSON，最多 4 MB、5,000 个规格。'));
+}
 function useCatalog(c){
+ savedOrder=null;guided=false;
  catalog=c;i=j=fileIndex=0;qty=1;receipt=null;$('delivery').value='standard';$('code').checked=false;
  $('load').value='';$('loaderror').hidden=true;$('result').replaceChildren();showNotice('');
  if($('importer').open)$('importer').close();displayTab('order')
@@ -681,9 +1203,8 @@ $('load').onchange=async e=>{
   useCatalog(parseCatalog(src,/\.csv$/i.test(f.name)))
  }catch(err){
   $('load').value='';$('loaderror').hidden=false;
-  text('loaderror',err.message==='price'?txt('Use either a decimal price or integer price_cents per row.','每行只填小数价格或整数分。'):
-   err.message==='variant'?txt('Each variant needs a unique SKU or ID.','请为每个规格填写唯一的 SKU 或 ID。'):
-   txt('Use UTF-8 CSV or catalog JSON, up to 4 MB and 5,000 variants.','请选择 UTF-8 CSV 或商品 JSON，最多 4 MB、5,000 个规格。'))
+  text('loaderror',importProblem(err,/\.csv$/i.test(f.name)));
+
  }
 };
 render();

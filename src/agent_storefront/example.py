@@ -1,3 +1,5 @@
+"""Local sample data for testing quotes. Store, offers and descriptions are illustrative."""
+
 BUILTIN_DEMO_CATALOG = {
     "store_name": "Kestrel Robotics Supply",
     "base_url": "https://kestrel-supply.example.com",
@@ -10,14 +12,15 @@ BUILTIN_DEMO_CATALOG = {
             "title": "SO-101 6-DOF Follower Arm Kit (STS3215)",
             "vendor": "Kestrel Robotics",
             "category": "Actuators & Arms",
-            "description": "Pre-flashed 6-servo Feetech STS3215 desktop manipulator with USB-TTL controller and calibrated zero stops.",
+            "description": "A six-axis tabletop arm kit for recording and replaying movements.",
             "url": "https://kestrel-supply.example.com/products/so101-6dof-arm-kit",
             "image": "",
             "variants": [
                 {
                     "variant_id": "so101-12v-us",
                     "sku": "KRS-SO101-12V",
-                    "title": "12V Bus · US PSU",
+                    "title": "12V Bus · US plug (PSU)",
+                    "option_values": ["SO-101", "SO101", "STS3215", "12V", "US", "US plug"],
                     "price_cents": 24900,
                     "currency": "USD",
                     "in_stock": True,
@@ -27,7 +30,8 @@ BUILTIN_DEMO_CATALOG = {
                 {
                     "variant_id": "so101-12v-eu",
                     "sku": "KRS-SO101-12V-EU",
-                    "title": "12V Bus · EU/UK PSU",
+                    "title": "12V Bus · EU/UK plug (PSU)",
+                    "option_values": ["SO-101", "SO101", "STS3215", "12V", "EU/UK plug"],
                     "price_cents": 25400,
                     "currency": "USD",
                     "in_stock": True,
@@ -38,6 +42,7 @@ BUILTIN_DEMO_CATALOG = {
                     "variant_id": "so101-dual",
                     "sku": "KRS-SO101-DUAL",
                     "title": "Leader + Follower Pair",
+                    "option_values": ["SO-101", "SO101", "STS3215"],
                     "price_cents": 46900,
                     "currency": "USD",
                     "in_stock": True,
@@ -49,10 +54,10 @@ BUILTIN_DEMO_CATALOG = {
         {
             "product_id": "prod-sts3215-6pk",
             "handle": "feetech-sts3215-servo-6pack",
-            "title": "Feetech STS3215 12V 30kg·cm Serial Bus Servo (6-Pack)",
+            "title": "Feetech STS3215 Serial Bus Servo (6-Pack)",
             "vendor": "Kestrel Robotics",
             "category": "Servos",
-            "description": "Matched 6-piece batch with 12-bit magnetic encoder feedback and pre-assigned bus IDs 1–6.",
+            "description": "Compare the two voltage options for a set of six servos. Each set uses bus IDs 1 through 6.",
             "url": "https://kestrel-supply.example.com/products/feetech-sts3215-servo-6pack",
             "image": "",
             "variants": [
@@ -60,6 +65,7 @@ BUILTIN_DEMO_CATALOG = {
                     "variant_id": "sts3215-12v-6pk",
                     "sku": "KRS-STS-12V-6",
                     "title": "12V 30kg·cm · IDs 1-6",
+                    "option_values": ["STS3215", "12V", "servo"],
                     "price_cents": 11900,
                     "currency": "USD",
                     "in_stock": True,
@@ -70,6 +76,7 @@ BUILTIN_DEMO_CATALOG = {
                     "variant_id": "sts3215-7v-6pk",
                     "sku": "KRS-STS-7V-6",
                     "title": "7.4V 19kg·cm · IDs 1-6",
+                    "option_values": ["STS3215", "7.4V", "servo"],
                     "price_cents": 9900,
                     "currency": "USD",
                     "in_stock": False,
@@ -84,7 +91,7 @@ BUILTIN_DEMO_CATALOG = {
             "title": "120fps Global-Shutter USB-C Wrist Camera",
             "vendor": "Kestrel Robotics",
             "category": "Vision",
-            "description": "Low-latency UVC wrist camera with hardware frame timestamps and 110° low-distortion M12 lens.",
+            "description": "The camera option includes a 110° lens and a one-metre USB-C cable.",
             "url": "https://kestrel-supply.example.com/products/global-shutter-wrist-cam",
             "image": "",
             "variants": [
@@ -92,6 +99,7 @@ BUILTIN_DEMO_CATALOG = {
                     "variant_id": "cam-110-usb",
                     "sku": "KRS-CAM-110",
                     "title": "110° Lens · 1m Braided USB-C",
+                    "option_values": ["120fps", "USB-C", "1m"],
                     "price_cents": 8900,
                     "currency": "USD",
                     "in_stock": True,

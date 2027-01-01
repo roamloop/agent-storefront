@@ -1,0 +1,20 @@
+[
+  {"name":"yen","csv":"title,variant,sku,price,currency,in_stock,requires_shipping\n旅茶,桜,JP-A,1200,JPY,true,true\n","error":["row 2","JPY","USD","CNY","SGD","SEK"]},
+  {"name":"mixed","csv":"title,sku,price,currency\nTea,A,15,USD\nTea,B,16,EUR\n","error":["row 3","USD","EUR"]},
+  {"name":"mixed_by_id","csv":"title,product_id,sku,price,currency\nTea,tea,A,15,USD\n\nTea,tea,B,16,CNY\n","error":["row 4","USD","CNY"]},
+  {"name":"multiline","csv":"\ufefftitle,sku,price,currency\r\n\"Two\r\nlines\",A,2.00,USD\r\n\r\nTea,B,1200,JPY\r\n","error":["row 5","JPY","CNY","USD"]},
+  {"name":"short","csv":"title,variant,sku,price,currency,in_stock,requires_shipping\nTea,Small,S1,15.00,USD,true\n","error":["row 2","6","7"]},
+  {"name":"long","csv":"title,variant,sku,price,currency,in_stock,requires_shipping\nTea,Small,S1,15.00,USD,true,false,additional\n","error":["row 2","8","7"]},
+  {"name":"physical","csv":"title,sku,price,currency\n\"A\nB\",A,1,USD\n\nTea,B,3\n","error":["row 5","3","4"]},
+  {"name":"unsupported_minor","csv":"title,variant_id,price_cents,currency\nTea,T-1,50,JPY\n","error":["row 2","JPY","USD","HKD"]},
+  {"name":"currency_code","csv":"title,sku,price,currency\nTea,TEA,2,US\n","error":["row 2","US","USD"]},
+  {"name":"two_prices","csv":"title,sku,price,price_usd\nTea,TEA,2,5\n","error":["row 2","price"]},
+  {"name":"wrong_unit","csv":"title,sku,price_usd,currency\nTea,TEA,2,EUR\n","error":["row 2","USD","EUR"]},
+  {"name":"alias","csv":"title,variant_id,price_usd,in_stock\nTea,TEA-1,23.95,1\n","offers":[["tea","TEA-1",2395,"USD"]]},
+  {"name":"both_ids","csv":"title,product_id,variant_id,sku,price_usd\nTea,T1,TEA-1,TEA,4.50\n","offers":[["T1","TEA-1",450,"USD"]]},
+  {"name":"distinct","csv":"title,sku,price,currency\nTea,A,15,USD\nCup,B,16,EUR\n","offers":[["tea","A",1500,"USD"],["cup","B",1600,"EUR"]]},
+  {"name":"collision","csv":"title,sku,price,currency\nC++,CPP,5,USD\nC#,CS,9,CNY\nC++,CPP2,7,USD\n","offers":[["c~432b2b","CPP",500,"USD"],["c~432b2b","CPP2",700,"USD"],["c~4323","CS",900,"CNY"]]},
+  {"name":"unicode","csv":"title,variant,sku,price,currency\n\"茶具, \"\"青瓷\"\" & Co. ☕\",海蓝,杯-蓝/350,129.95,CNY\n","offers":[["茶具-青瓷-co.","杯-蓝/350",12995,"CNY"]]},
+  {"name":"unpriced","csv":"title,sku,price,currency\nTea,A,,JPY\n","offers":[["tea","A",null,"JPY"]]},
+  {"name":"no_unit","csv":"title,sku,price,currency\nTea,A,20,\n","offers":[["tea","A",2000,null]]}
+]

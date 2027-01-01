@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 
 from . import __version__
 from .acp import document_paths
-from .catalog import CURRENCIES
+from .catalog import CURRENCIES, QUERY_LIMIT
 
 UCP = "2026-08-25"
 ROOT = f"https://ucp.dev/{UCP}"
@@ -54,9 +54,12 @@ def build_ucp_manifest(catalog, api_base):
 
 
 def ucp_search(runtime, request):
-    if not isinstance(request, dict) or set(request) - {"query"}:
-        raise ValueError("This local catalog supports free-text query only")
-    data = runtime.search_catalog(query=request.get("query", ""))
+    # in_stock_only is an optional convenience of the local sandbox.
+    if not isinstance(request, dict) or set(request) - {"query", "in_stock_only"}:
+        raise ValueError("This local catalog supports query and in_stock_only")
+    data = runtime.search_catalog(
+        query=request.get("query", ""), in_stock_only=request.get("in_stock_only", False)
+    )
     products = []
     for p in data["products"]:
         offers = []
@@ -107,6 +110,14 @@ def obj(props=None, required=()):
     }
 
 
+QUERY = {
+    "type": "string",
+    "maxLength": QUERY_LIMIT,
+    "description": (
+        "Send a complete SKU, variant ID or whole option values. An optional product "
+        "title must be complete. Use other text or an empty query for manual browsing."
+    ),
+}
 STRING = {"type": "string"}
 CENTS = {"type": "integer", "minimum": 0}
 SID = {"session_id": {"type": "string", "minLength": 1}}
@@ -158,10 +169,10 @@ def build_mcp_tools_manifest(catalog):
     definitions = [
         (
             "search_catalog",
-            "Find exact variant IDs and minor-unit prices. Only explicit stock passes in_stock_only. No order is created.",
+            "Find exact variant IDs and minor-unit prices. Only explicit stock passes in_stock_only. Manual results require a choice. No order is created.",
             obj(
                 {
-                    "query": {"type": "string", "maxLength": 180},
+                    "query": QUERY,
                     "in_stock_only": {"type": "boolean"},
                     "max_price_cents": CENTS,
                     "currency": {"type": "string", "enum": sorted(CURRENCIES)},

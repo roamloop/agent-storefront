@@ -35,9 +35,15 @@ async def transact(name, streams):
 
         profile = await call("get_ucp_manifest")
         assert "dev.ucp.shopping.catalog.search" in profile["ucp"]["capabilities"]
-        products = await call("search_catalog", query="KRS-SO101-12V-EU", in_stock_only=True)
+        products = await call("search_catalog", query="EU/UK", in_stock_only=True)
         assert products["variants_found"] == 1
-        vid = products["products"][0]["variants"][0]["variant_id"]
+        selected = products["products"][0]["variants"][0]
+        vid = selected["variant_id"]
+        assert (vid, selected["currency"], selected["price_cents"]) == (
+            "so101-12v-eu",
+            "USD",
+            25400,
+        )
         items = [{"variant_id": vid, "quantity": 2}]
         quote = await call("create_checkout", items=items)
         sid = quote["id"]
@@ -59,6 +65,7 @@ async def transact(name, streams):
             "transport": name,
             "protocol": pv,
             "tools": len(tools),
+            "query": "EU/UK",
             "sku": vid,
             "total_minor_units": total,
             "charge": False,

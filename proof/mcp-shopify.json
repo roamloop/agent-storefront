@@ -1,0 +1,574 @@
+{
+  "start_utc": "2027-01-01T04:08:07Z",
+  "command_sha256": "c4e43000f1c25831c1d82b33176eb81beec106069c62a9b0c553ca3caf639053",
+  "ready_ms": 100,
+  "mcp_sdk": "2.4.1",
+  "server": {
+    "name": "agent-storefront",
+    "version": "1.0.0"
+  },
+  "protocol": "2025-11-25",
+  "tools": [
+    "store_search",
+    "store_get_variants",
+    "store_ask_policy",
+    "store_build_checkout_link",
+    "store_compare",
+    "store_protocol_info"
+  ],
+  "calls": [
+    {
+      "utc": "2027-01-01T04:08:11Z",
+      "name": "store_search",
+      "arguments": {
+        "store": "www.allbirds.com",
+        "query_sha256": "80ce0776cc6c0663a6f5bff1b8d7ac2baad9eadeb67c568091349e015d27c6d0",
+        "in_stock_only": true,
+        "max_price": 125
+      },
+      "elapsed_ms": 3298,
+      "structuredContent": {
+        "store": "www.allbirds.com",
+        "platform": "Shopify",
+        "source": "shopify_graphql_2026-01",
+        "status": "ok",
+        "count": 6,
+        "products": [
+          {
+            "product_id_sha256": "cc0656241f345463bf613854ab175a3ae7a5b6452b7b2220ee85b24f3031ab2a",
+            "handle_sha256": "6776681f630a78b61edc29c9c774e14ede7f4b3dc7892191daacabfc1a0839fc",
+            "title_sha256": "cf592725b49f3a1875394703ff39d3d2561ec84ae2825b6b002b6ba943f47440",
+            "url_sha256": "5c359f8ae8c3d808c7bc9c4c3169028849a2ed25d74e068d1bc13b34f767fd6a",
+            "variants": [
+              {
+                "variant_id_sha256": "44310ebd80a2b51881cd37349a1ee512ff2c42b8cdaaf7c3da602eaf696a7c95",
+                "title_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+                "sku_sha256": "9811cb8498c4e419f2fc1a3f625f4e87cc6ab594f220de87d4c82fa405b886fb",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              },
+              {
+                "variant_id_sha256": "a445cf34ccf99908ee3257ac37467a2b9963ee318fe87bd53ff4670d4ba0a005",
+                "title_sha256": "cc6f2aa507f6a1f7de2db7e09ddef04282962c09cb6c6d659f0fa9aa07ac3b6c",
+                "sku_sha256": "acd57e42b83d0cfa673714df4589ed965206c00937023b10faf67afe018e8ecb",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              },
+              {
+                "variant_id_sha256": "e8de24e0c4c592ea2a2c91221e15692db76ebd11d3d63ede50f819659ee0b8af",
+                "title_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+                "sku_sha256": "f8ab259a00dbdd2d916b3f787afb7fee05f159cd70224a63fab009eba9c0441f",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              }
+            ],
+            "more_variants": true
+          },
+          {
+            "product_id_sha256": "a21f3d502f486c91e5828ec21f6b2e91a476366327f583d36714beba3d19f709",
+            "handle_sha256": "8a22c86de3b92b58d10f9c800120b9be9db907d1a0a80a9a12465cff8e097672",
+            "title_sha256": "a252b6e2ad400e04dd9c6f53a3db557091979417d42bf6f2172f3877792ad020",
+            "url_sha256": "78b92ad2624b6203415c4456cbaba0f829e538a1833cccacb8eef0402614dfa3",
+            "variants": [
+              {
+                "variant_id_sha256": "1b5daacefdf502908d51a1bbaad168a813bbdc803e8d03602e4951ec63b443f8",
+                "title_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+                "sku_sha256": "b139dde09538bee060deb241fd213babc9792e85da056254bb4962cdabad1d9e",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              },
+              {
+                "variant_id_sha256": "f16b8262650f706a8dffb2cb11a06d13a97f72c4eb249ea57d12217c3c776e1b",
+                "title_sha256": "4819f5315cb49422b0b21be64e48bb69c9c157cf41c6631994f931ab9fba86bd",
+                "sku_sha256": "2b81d82947eb5902f92c6a1e55d0500cb12fe9510351b3100a1d486bf4772ca8",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              },
+              {
+                "variant_id_sha256": "4cf4f626b89edc7d02306a2d68e9b98f151352b65ff592c76380965ee229cdd1",
+                "title_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+                "sku_sha256": "4d2273c4b3451f9ecbeb37d1b8cf5c92e60e0b8ccdbf3615919a8f96c22c0e48",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              }
+            ],
+            "more_variants": true
+          },
+          {
+            "product_id_sha256": "2c30c01397b47b8ea815a263246e0712b9ecd2eca3778566c796b178ef0e4392",
+            "handle_sha256": "ff09cf2e750d36d3d005b82a77b37eb74781f1973d9cbf694e30e8b8467ec734",
+            "title_sha256": "5ea6150b9c96c37174bbce966742485e771724e183693070accc1c1e19ff5b7d",
+            "url_sha256": "070b3f00f1742796286d963d13a759078a0486d053dc880a55fc3873ee5e63e8",
+            "variants": [
+              {
+                "variant_id_sha256": "4569623c29723d83df472eb2aa0a9a2b4d95e30353f6668f7971c8f228051ca3",
+                "title_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+                "sku_sha256": "d92fe3bdf9ec0f8007613b225b6fa5496a7d5c1da314efbc1d3bd254f6821c85",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              },
+              {
+                "variant_id_sha256": "1707cd5a1e7bb41141a74451b7ca1bb6baf9f298e6ecea6c277b728efcc29559",
+                "title_sha256": "cc6f2aa507f6a1f7de2db7e09ddef04282962c09cb6c6d659f0fa9aa07ac3b6c",
+                "sku_sha256": "c6fbc866f763a592597b9e00ff2757019688ceba86f16239aaf96f1ed1730201",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              },
+              {
+                "variant_id_sha256": "30f9ae7e226c774db88de141633ae637f33f00d93d6a20a34d01e8d1a33e6e63",
+                "title_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+                "sku_sha256": "5b7a9465b317ecfaadca91489bb9ead8dd40b27ae4731c4a1bd777dff326731e",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              }
+            ],
+            "more_variants": true
+          },
+          {
+            "product_id_sha256": "134614ac21d508454262b3013e356df66ad1999733805fca970735bb01375f44",
+            "handle_sha256": "1419a002760d82dfdf306a5e5152024960070f8a04fc45a2a5999f4343c44f3b",
+            "title_sha256": "9cb616343143c719b1ae2bc9cd4954d09ed373aaddc9af00adcab38f6bcabf25",
+            "url_sha256": "ebaf999239d5951d89c420e7748e5a2f4abc1c0ee5e53a2b05e011b3f09eea40",
+            "variants": [
+              {
+                "variant_id_sha256": "5b75e0db6721c5e86f239ec4f44c0c82b3363d8f5a7467c548a761fdd4d8c58b",
+                "title_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+                "sku_sha256": "ef26066a6794cb426370fd095340e5d103981937f17b785835f7655c9c294505",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              },
+              {
+                "variant_id_sha256": "35a9fe5d9ba8b5c6c6a5ff0e3feb297b4f938c5a0b98d0d39f699d38cab7a3b9",
+                "title_sha256": "cc6f2aa507f6a1f7de2db7e09ddef04282962c09cb6c6d659f0fa9aa07ac3b6c",
+                "sku_sha256": "beb1f1a234a35ce7792f1f061b8e3af41a3ea2b917f2889b6ab09188d6e0d018",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              },
+              {
+                "variant_id_sha256": "cb00228fe8eb29b2ba4f6cd7fdb313b6fcb5e9bcc6829a5c53181a52f5d77f09",
+                "title_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+                "sku_sha256": "f490ec11188aed6051fb03326f328332a84749c2287091475a9b32dd0c2c95c9",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              }
+            ],
+            "more_variants": true
+          },
+          {
+            "product_id_sha256": "03272c6a86a141a35d6a625ee98801141ddfc938ba75baaee16e80d22070631f",
+            "handle_sha256": "faa8147b6cb657a6689e443ecac22ee9f20038ea4fa86ac98765bb9cdc79b5d4",
+            "title_sha256": "bb7f22eb50ace060ecee5b013d8ffe5d3a395b586e7714a8773876a6ff17d515",
+            "url_sha256": "1dc3404599ba0b5e630de2d4ea00261a024376ab37fdb7848746465e4472e656",
+            "variants": [
+              {
+                "variant_id_sha256": "4fe2524b0e116e959634d52e57c2e614ce72fc6bad70c98fb1bdd41076959cdb",
+                "title_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+                "sku_sha256": "2af70fc819e1c7094caa147ba13a48a8dfa0e208e2a30cb8cb9086f44809f5f2",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              },
+              {
+                "variant_id_sha256": "68b0d13c22534737afd6cd4ecfa94cdbcd8a2a6bbdcdf48b6c00bdada8d9b4f5",
+                "title_sha256": "cc6f2aa507f6a1f7de2db7e09ddef04282962c09cb6c6d659f0fa9aa07ac3b6c",
+                "sku_sha256": "dd5d498bafc0c27c2a68b564751dfdf02fad914dada9ebcea0e2317aed631d6b",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              },
+              {
+                "variant_id_sha256": "44353abd0a096371ed10fe59ae74d63afa9f2e90f4670c346fa56e0e1a5da435",
+                "title_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+                "sku_sha256": "ce1d5bb9c2c682dead886b56fa0d553b48424c9fc3a94c461601eda84be67a7a",
+                "price": "110.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              }
+            ],
+            "more_variants": true
+          },
+          {
+            "product_id_sha256": "aeb02e7269de0f58eaac13a137f24ce3c3e4fe38ca18ffd94729c765a9b2fa07",
+            "handle_sha256": "df045a5f9cd2a466ddf31b9dad79a2aa4f97fc887084923cec4ba1aa4b80fff6",
+            "title_sha256": "4d5ef5b63f87feeb2f3205c4e5ff07397be90b5bb58c4ca042e44e5cec1addaa",
+            "url_sha256": "5b230a90acc2e722740f5f14b2fbbeb439fe5aa1d34d569f8ac1a12e13ea6cff",
+            "variants": [
+              {
+                "variant_id_sha256": "c28ddf04e51f470981041942dd6a9f738b95e6c140fe3ea369e3b1c7606245ff",
+                "title_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+                "sku_sha256": "b50b371bd1ed13012b5f7b2f54fdca7d5b5de864caf438451dc97d7f6e27ce6d",
+                "price": "90.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              },
+              {
+                "variant_id_sha256": "9424fd239ce7ced9399e7059681c3b442989e1fe51ae1e69c82fd52f6dedab81",
+                "title_sha256": "4819f5315cb49422b0b21be64e48bb69c9c157cf41c6631994f931ab9fba86bd",
+                "sku_sha256": "c615c758728202aceec67e6f03c1b950aa98a5684bd91b6fd6c082d96864e967",
+                "price": "90.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              }
+            ],
+            "more_variants": false
+          }
+        ]
+      }
+    },
+    {
+      "utc": "2027-01-01T04:08:11Z",
+      "name": "store_get_variants",
+      "arguments": {
+        "store": "www.allbirds.com",
+        "product_id_or_handle_sha256": "6776681f630a78b61edc29c9c774e14ede7f4b3dc7892191daacabfc1a0839fc"
+      },
+      "elapsed_ms": 1,
+      "structuredContent": {
+        "store": "www.allbirds.com",
+        "product_id_sha256": "cc0656241f345463bf613854ab175a3ae7a5b6452b7b2220ee85b24f3031ab2a",
+        "handle_sha256": "6776681f630a78b61edc29c9c774e14ede7f4b3dc7892191daacabfc1a0839fc",
+        "title_sha256": "cf592725b49f3a1875394703ff39d3d2561ec84ae2825b6b002b6ba943f47440",
+        "url_sha256": "5c359f8ae8c3d808c7bc9c4c3169028849a2ed25d74e068d1bc13b34f767fd6a",
+        "variants": [
+          {
+            "variant_id_sha256": "44310ebd80a2b51881cd37349a1ee512ff2c42b8cdaaf7c3da602eaf696a7c95",
+            "title_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+            "sku_sha256": "9811cb8498c4e419f2fc1a3f625f4e87cc6ab594f220de87d4c82fa405b886fb",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": true,
+            "checkout_link": true
+          },
+          {
+            "variant_id_sha256": "a445cf34ccf99908ee3257ac37467a2b9963ee318fe87bd53ff4670d4ba0a005",
+            "title_sha256": "cc6f2aa507f6a1f7de2db7e09ddef04282962c09cb6c6d659f0fa9aa07ac3b6c",
+            "sku_sha256": "acd57e42b83d0cfa673714df4589ed965206c00937023b10faf67afe018e8ecb",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": true,
+            "checkout_link": true
+          },
+          {
+            "variant_id_sha256": "e8de24e0c4c592ea2a2c91221e15692db76ebd11d3d63ede50f819659ee0b8af",
+            "title_sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+            "sku_sha256": "f8ab259a00dbdd2d916b3f787afb7fee05f159cd70224a63fab009eba9c0441f",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": true,
+            "checkout_link": true
+          },
+          {
+            "variant_id_sha256": "e4284b72b6322955ccde6263e5fb477a9d65fc75739bb1daf5510bb0e579941d",
+            "title_sha256": "e0b04046fbfbc96f3437e4718a8a15e7eb5936298a36a8c2039226d1c5f41845",
+            "sku_sha256": "df8659d64152b574b78b14a6feab2ea3633939d0f75eb7da2976efca47039062",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": true,
+            "checkout_link": true
+          },
+          {
+            "variant_id_sha256": "1d88f903caf476e9df757953ee67bd0f2d5ba06670cc6a219ad4418cf6607d7e",
+            "title_sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5",
+            "sku_sha256": "6550d1a0448d853dbbd1d9f893144a2f200da773f6da8addfc87d95798b59a14",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": true,
+            "checkout_link": true
+          },
+          {
+            "variant_id_sha256": "e7983fae107b11478718ab91a8b3d79386b9e6423d60f88df28f4673bce0d661",
+            "title_sha256": "80b8062fef2cf5ac9caf4e26bb153218a1c9e27f2200942d1f0a91a9354034d3",
+            "sku_sha256": "64eefc6280da0b1568edc3f3be36499849cc68690b75a3c56996489015dadb3b",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": true,
+            "checkout_link": true
+          },
+          {
+            "variant_id_sha256": "041bbb9bd5e61b61f1b4cc08cc27ea88aa12d2c65806e91d0da17baf88797e4f",
+            "title_sha256": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8",
+            "sku_sha256": "8a5e05b4e78415d8eec9a6720b4390585adb2203eedb938ab8af968f753a284d",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": false,
+            "checkout_link": false
+          },
+          {
+            "variant_id_sha256": "4e97e77859815ea0ef16649e9bd59edbee9351f0cc5c7256cf8001dfd8e8f7f8",
+            "title_sha256": "d9d8b73e7fa3813fae560964e8385264962717722f793f97bd6c3baebe6941d6",
+            "sku_sha256": "01c33828e4bba3e3e5fab4feeecdd5e0a42659b7abe1c1ae4ad41ed4847c8f24",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": true,
+            "checkout_link": true
+          },
+          {
+            "variant_id_sha256": "e33513f0cf78cf50b15be37105d43db89998682f5e85f92de25b8bbfdbe8e3d4",
+            "title_sha256": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+            "sku_sha256": "70e03ae9e0a565226305224ffd6a53a3f064a7ffcbe6553d6266febaba53df2b",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": true,
+            "checkout_link": true
+          },
+          {
+            "variant_id_sha256": "ce148335716186a9c876cbf1ea246175bda9bc1215d74f33764666ca8aa1665e",
+            "title_sha256": "b902cc4550838229a710bfec4c38cbc7eb11082367a409df9135e7f007a96bda",
+            "sku_sha256": "91471d85b82ec3861c4d547a5a536ccb1b3ce7831a8b5510a2da79e4c9e8066a",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": true,
+            "checkout_link": true
+          },
+          {
+            "variant_id_sha256": "892ed2c2461bf6a98129c8f02226c5888a6a5d8c768c9898faac3ae024dd5aaa",
+            "title_sha256": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+            "sku_sha256": "c4f2196ebe713efd2edb08121a81ddfd0a9c3a17b460ea4f8f0f9d1655578870",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": true,
+            "checkout_link": true
+          },
+          {
+            "variant_id_sha256": "517f75ca96c246679d0a7870af3dc796e1c3ded6d193ab9bf64f09af5fb3fd8d",
+            "title_sha256": "49dd409d9fb9b718d70f9b826b855a65202b6d3a47378e0ac0501c928fe5ba92",
+            "sku_sha256": "ba5f4a0b304cc531dbd4966a2f29dfd744a06bffc90df3cf3fb49ef6b8705057",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": false,
+            "checkout_link": false
+          },
+          {
+            "variant_id_sha256": "81ee4ae78f797097b2f825464ac339602b1776812c1499705d2ff2ba5be80753",
+            "title_sha256": "8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61",
+            "sku_sha256": "b2fa80023801db660b91836ad46ac243e26fe7fcb76d21fcf79c3dbf382d837e",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": true,
+            "checkout_link": true
+          },
+          {
+            "variant_id_sha256": "694b24336282f9166bb1b96ffc101fffbcda0177bf9fa5bc63a2fe66a415a899",
+            "title_sha256": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb",
+            "sku_sha256": "228514f28efa4811fab84f3750bebab3bb7d1c76f967d1fb49a20d992fb68203",
+            "price": "110.00",
+            "currency": "USD",
+            "in_stock": false,
+            "checkout_link": false
+          }
+        ],
+        "more_variants": false
+      }
+    },
+    {
+      "utc": "2027-01-01T04:08:15Z",
+      "name": "store_ask_policy",
+      "arguments": {
+        "store": "www.allbirds.com",
+        "question_sha256": "c9415cb3a529c7666eb1dd99cef98f6fcddd3775a818de4b435a0be7bf07fc92"
+      },
+      "elapsed_ms": 3862,
+      "structuredContent": {
+        "store": "www.allbirds.com",
+        "source": "search_shop_policies_and_faqs",
+        "answers": [
+          {
+            "topic_sha256": "1d630127108f1feaf1f7beee59b66dd679daf712a441f3d0a39ee9ea0f2b7a95",
+            "excerpt_sha256": "31bc7dd619d2e48f5dd8de79c64a6d9793e720beefd7e28a6541153adc5cf274",
+            "url_sha256": "112cb0a62bc03337be0669c5bd4c9f64b78fa5abbe8b69b41b656bf0fb16f2fc",
+            "days_mentioned": 15
+          }
+        ],
+        "status": "ok"
+      }
+    },
+    {
+      "utc": "2027-01-01T04:08:15Z",
+      "name": "store_build_checkout_link",
+      "arguments": {
+        "items": [
+          {
+            "store": "www.allbirds.com",
+            "variant_id_sha256": "44310ebd80a2b51881cd37349a1ee512ff2c42b8cdaaf7c3da602eaf696a7c95",
+            "quantity": 1
+          }
+        ]
+      },
+      "elapsed_ms": 0,
+      "structuredContent": {
+        "store": "www.allbirds.com",
+        "checkout_url_sha256": "3fb04c33ed3ddbc5bafbc91796595972135d80168b3ee4698b344be9a6c3a67f",
+        "opened": false,
+        "order_created": false,
+        "checkout_binding_sha256": "5115c872335bf3b581f68b9d64ddedfd2aaeeb75d2ab0ff0284e7303ce37d0cf"
+      }
+    },
+    {
+      "utc": "2027-01-01T04:08:21Z",
+      "name": "store_protocol_info",
+      "arguments": {
+        "store": "www.allbirds.com"
+      },
+      "elapsed_ms": 6338,
+      "structuredContent": {
+        "store": "www.allbirds.com",
+        "ucp": {
+          "status": "detected",
+          "version": "2026-08-25",
+          "transports": [
+            "mcp"
+          ],
+          "capabilities": [
+            "dev.shopify.catalog",
+            "dev.shopify.shopping.declared_fields",
+            "dev.ucp.common.ask",
+            "dev.ucp.common.identity_linking",
+            "dev.ucp.common.location.lookup",
+            "dev.ucp.common.location.search",
+            "dev.ucp.shopping.buyer_consent",
+            "dev.ucp.shopping.cart",
+            "dev.ucp.shopping.catalog.lookup",
+            "dev.ucp.shopping.catalog.search",
+            "dev.ucp.shopping.checkout",
+            "dev.ucp.shopping.discount",
+            "dev.ucp.shopping.fulfillment",
+            "dev.ucp.shopping.order",
+            "dev.ucp.shopping.permalink"
+          ],
+          "profile_required": true,
+          "profile_evidence": "tools/list",
+          "profile_provided": false,
+          "last_call": null,
+          "buy_permalink": true
+        },
+        "acp": {
+          "status": "HTTP 404 at /.well-known/acp.json",
+          "version": null,
+          "services": []
+        },
+        "mcp": {
+          "index": "HTTP 404 at /.well-known/mcp.json",
+          "public_tools": [
+            "search_shop_policies_and_faqs"
+          ],
+          "ucp_tools": [
+            "ask_business",
+            "cancel_cart",
+            "cancel_checkout",
+            "complete_checkout",
+            "create_cart",
+            "create_checkout",
+            "get_cart",
+            "get_checkout",
+            "get_order",
+            "get_product",
+            "lookup_catalog",
+            "lookup_locations",
+            "search_catalog",
+            "search_locations",
+            "update_cart",
+            "update_checkout"
+          ],
+          "public_policy": true
+        },
+        "llms_txt": "detected",
+        "access": "public",
+        "observations": {
+          "robots": 200,
+          "ucp": 200,
+          "graphql_2026-01": 200,
+          "policy_mcp": 200,
+          "policy_answer": 200,
+          "ucp_mcp": 200,
+          "acp": 404,
+          "mcp_index": 404,
+          "llms": 200
+        }
+      }
+    },
+    {
+      "utc": "2027-01-01T04:08:25Z",
+      "name": "store_compare",
+      "arguments": {
+        "query_sha256": "07d31623714b81407dc39558d755fca6a13083d37fbadbf8903f16d28e064880"
+      },
+      "elapsed_ms": 3715,
+      "structuredContent": {
+        "query_sha256": "07d31623714b81407dc39558d755fca6a13083d37fbadbf8903f16d28e064880",
+        "basis": "sampled in-stock prices by local currency",
+        "stores": [
+          {
+            "store": "www.allbirds.com",
+            "status": "ok",
+            "source": "shopify_graphql_2026-01",
+            "products_matched": 6,
+            "lowest_in_stock": [
+              {
+                "product_sha256": "0096c56dce70488af3c0a7326ec2d455fd9ceaa2cf91c07efdc9d25137d8f2b9",
+                "product_id_sha256": "4a920a98cf820795f8912517f21398c354a00e36d1977cdce0221080614e11ef",
+                "url_sha256": "6aef6f74088573d93a7cb363d999ea29ba9583eb30ae5400192b88f218c69085",
+                "variant_id_sha256": "178608cd5612b4eeb6dc9b75a13454210261c24739d1f04707345eeb5d539eb1",
+                "title_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+                "sku_sha256": "9eeb2dbe102adb3a37e863e40675a83252f7a0f3afea1e84ab97beab8ce0ef3c",
+                "price": "73.50",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              }
+            ]
+          },
+          {
+            "store": "rothys.com",
+            "status": "ok",
+            "source": "shopify_graphql_2026-01",
+            "products_matched": 6,
+            "lowest_in_stock": [
+              {
+                "product_sha256": "a97fcc48c4aba46a202a79d688c07315175a85edf964b2ff086ea89e0018d0e3",
+                "product_id_sha256": "bed601de37aa8e883f386e15e267eaf8c34e8ef93c16469fa32cd2cb04589056",
+                "url_sha256": "42874344df331170c26e9855a3782ebd53075ef50dce41c6dc3bdfe0afd4e4b4",
+                "variant_id_sha256": "12fd029c17c826fc86ae3609c00d9713804628eb78caf2632da9963b9d9e2186",
+                "title_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+                "sku_sha256": "9cf65f56a2b58dff97cf848f0e474d87a6f980d524f604429d84b3a4358ede97",
+                "price": "145.00",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "end_utc": "2027-01-01T04:08:25Z"
+}

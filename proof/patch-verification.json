@@ -1,0 +1,94 @@
+{
+  "utc": "2027-01-01T03:49:38Z",
+  "schemas": {
+    "https://ucp.dev/2026-08-25/schemas/capability.json": "f5b24affb8f8e2c184e97d70d07d685018f8275ef562517a2f94bdfb45af59bc",
+    "https://ucp.dev/2026-08-25/schemas/common/types/amount.json": "cc39a25f0668f8a03575d39719930870a09be2b1e567c57792172cb9feaaaa8a",
+    "https://ucp.dev/2026-08-25/schemas/common/types/description.json": "f4cadff07bf74bbe0eda74126c6c43a49af6120b15785c0cf28368bc264c69b5",
+    "https://ucp.dev/2026-08-25/schemas/common/types/price.json": "727fcf560bf0bb597a9dbb347538cabaa92c8eb724ea7fd5179e1444be3fafb1",
+    "https://ucp.dev/2026-08-25/schemas/common/types/price_range.json": "ddf0be753e982f3efe7189e9afea0ede32b63f33c163670a6bf40577c230c444",
+    "https://ucp.dev/2026-08-25/schemas/common/types/reverse_domain_name.json": "b520a5ed76d1c34f9aeaa662b1797f5dc25c5a2f1331a01215337b86869a3834",
+    "https://ucp.dev/2026-08-25/schemas/service.json": "35ee281591d245719890e7574800366d8dcdcfa0a94e86c6fe224f70e8904aec",
+    "https://ucp.dev/2026-08-25/schemas/shopping/catalog_search.json": "4109c9debbbe8b62d1da60a725761104ba1026d9d90e9acab9c558caf55fa9ab",
+    "https://ucp.dev/2026-08-25/schemas/shopping/types/availability.json": "949c71de44bf2c66d241cbd17d3a94f6b60e7e54e89b01b8491b19b05d9a1efe",
+    "https://ucp.dev/2026-08-25/schemas/shopping/types/product.json": "9c9ebf6664e8d1105a37f69a951e1af3b666404cac3f4599b176f5efa31d4924",
+    "https://ucp.dev/2026-08-25/schemas/shopping/types/variant.json": "d2cb14c107f30094c32fe989986aab63f8b9313b1362f77312569ecb739a2e54",
+    "https://ucp.dev/2026-08-25/schemas/ucp.json": "6d9ff98e0e7677525b4467a0f164fd3dbedcabe9c50d75bcdcd5ea6dc82c38d8",
+    "https://raw.githubusercontent.com/agentic-commerce-protocol/agentic-commerce-protocol/main/spec/2026-04-17/json-schema/schema.agentic_checkout.json": "d0e4290617d66bf05d002b8ace388732be2b3eb9a92a1003db7a2daa1e0436f2",
+    "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json": "3fba09590c99f61735d234822279f4223fab9e300c0a81e81c91ab62a4114de0"
+  },
+  "validated": [
+    "UCP business profile",
+    "ACP DiscoveryResponse",
+    "MCP registry metadata",
+    "UCP search request",
+    "UCP live catalog response"
+  ],
+  "bridge": {
+    "mode": "loopback HTTP to WSGI, live merchant reads",
+    "status": "200 OK",
+    "products": 1,
+    "response_sha256": "f44d84ec8159e3d3ddd776a4a3bd940c1e39b22fd5833c66e37a439078e5f3c9",
+    "receipts": {
+      "robots": {
+        "http_status": 200,
+        "outcome": "ok",
+        "utc": "2027-01-01T03:49:39Z",
+        "sha256": "d537c9dbf7255ece0563537b652215b570862a171685e231107786fdd0a10880"
+      },
+      "ucp": {
+        "http_status": 404,
+        "outcome": "HTTP 404",
+        "utc": "2027-01-01T03:49:43Z",
+        "sha256": "fa7b55cebb273d7cb5464f8bd8ebd001663579e8057334b567457cc9d840d5ce"
+      },
+      "graphql_2026-01": {
+        "http_status": 404,
+        "outcome": "HTTP 404",
+        "utc": "2027-01-01T03:49:46Z",
+        "sha256": "4616e8cc52ff4a0914d3ba00b61fc69d6a6e9ac16584e763d006d265c7a82fd7"
+      },
+      "graphql_2025-10": {
+        "http_status": 404,
+        "outcome": "HTTP 404",
+        "utc": "2027-01-01T03:49:50Z",
+        "sha256": "4c2214238c75c06dcd52c110bd0dd216e817dad5ce86ce6cc8a6ba151c5e7af5"
+      },
+      "policy_mcp": {
+        "http_status": 404,
+        "outcome": "HTTP 404",
+        "utc": "2027-01-01T03:49:54Z",
+        "sha256": "42be3465512204245b5aa9fc886c9fac783b0c9093ddc8edd15d104b218cebfd"
+      },
+      "products_json": {
+        "http_status": 404,
+        "outcome": "HTTP 404",
+        "utc": "2027-01-01T03:49:57Z",
+        "sha256": "5f2413b189d3767ca365e7e5bae79ce152e73890d54499141915e78243e949d1"
+      },
+      "woo": {
+        "http_status": 200,
+        "outcome": "ok",
+        "utc": "2027-01-01T03:50:01Z",
+        "sha256": "9fee265028af6b0512eaa7624120b22ced4c8c8e20159f9621cd15368e94f1fc"
+      },
+      "woo_variations": {
+        "http_status": 200,
+        "outcome": "ok",
+        "utc": "2027-01-01T03:50:04Z",
+        "sha256": "f818ecd5d6b9047e554eac57db1bfa9b9690aed5bf6a54a8c246e19a41d5c56d"
+      }
+    },
+    "end_utc": "2027-01-01T03:50:05Z",
+    "domain": "www.nutribullet.com"
+  },
+  "observed_files_sha256": {
+    ".well-known/acp.json": "6bbdb6b9133f8db2012129f60e7accb0533198d7e353fb18075b7281e73a6a02",
+    ".well-known/ucp": "7a13096e6dfd212e1a3afbf79ed6e7c7dc5e559195c795b6bbb6287896ef53d3",
+    "DEPLOY.md": "e151c564b0efff7c7be67d6b58262748a87823327fdadbe90dabcd5fe2348670",
+    "catalog_service.py": "7f38c3a9cc45621c239d5c125faa638599f4279042c27089e50d6a47a579fb48",
+    "jsonld-snippet.html": "cdd8c8f90858f2c96f69b74cf00012e0edac609874f46487252df4a31f57f41f",
+    "llms.txt": "6409c261bcb91af9da9dfa6d43fdaa147c4fd1b8d23519ea3639e400d7cab4db",
+    "robots-ai-commerce.txt": "661d90f5c465fb3c16b68d41bb63b4367ff01cd2e20af919995b0da0042f7f08"
+  },
+  "scope": "Original dated merchant measurements. The included example folder is independently generated and checked in patch-offline.json."
+}

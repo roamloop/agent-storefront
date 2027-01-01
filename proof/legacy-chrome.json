@@ -1,0 +1,10 @@
+{
+  "chrome": "159.0.8154.113",
+  "mode": "served on loopback",
+  "variants": 5,
+  "combinations": 40,
+  "quote_totals_checked_with_service": 40,
+  "zip_json_matches_routes": 4,
+  "external_requests": 0,
+  "charged": false
+}

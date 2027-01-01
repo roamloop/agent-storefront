@@ -1,0 +1,180 @@
+{
+  "start_utc": "2027-01-01T03:42:44Z",
+  "command_sha256": "d66c88f0d296a77ab19fb835c7d50d5ae13922b9cfd784e893d5a9097906d1d3",
+  "ready_ms": 178,
+  "mcp_sdk": "2.4.1",
+  "server": {
+    "name": "agent-storefront",
+    "version": "1.0.0"
+  },
+  "protocol": "2025-11-25",
+  "tools": [
+    "store_search",
+    "store_get_variants",
+    "store_ask_policy",
+    "store_build_checkout_link",
+    "store_compare",
+    "store_protocol_info"
+  ],
+  "calls": [
+    {
+      "utc": "2027-01-01T03:43:13Z",
+      "name": "store_search",
+      "arguments": {
+        "store": "www.nutribullet.com",
+        "query_sha256": "c6171781d65f3ccce1135e3c89850cfbaa7f332fd72a1f8f6a841fbcf7fd362a",
+        "in_stock_only": true
+      },
+      "elapsed_ms": 28472,
+      "structuredContent": {
+        "store": "www.nutribullet.com",
+        "platform": "WooCommerce",
+        "source": "woo_store_api",
+        "status": "ok",
+        "count": 1,
+        "products": [
+          {
+            "product_id_sha256": "65fc768292b46f1738a3203481993e4a3090c38801ab6da889a83e9e0722d8ba",
+            "handle_sha256": "245d6c67adb532edf8fc5ac236e0c38bd8367da4b1086978c17fe4fd60f3000d",
+            "title_sha256": "cab6dfb028d218b428ede35c81d3e97b1b09d7913421b9b3779464cd08601641",
+            "url_sha256": "fe91be0c103cbe6ef646d9653b2c0ffc0e1e0aa02da30939cc5b99e0656f8e93",
+            "variants": [
+              {
+                "variant_id_sha256": "65fc768292b46f1738a3203481993e4a3090c38801ab6da889a83e9e0722d8ba",
+                "title_sha256": "cab6dfb028d218b428ede35c81d3e97b1b09d7913421b9b3779464cd08601641",
+                "sku_sha256": "e3e8b3fd099e25ac302fd8455269fa2b0dd0a73021dc2a7c39ff8afe830b2a6b",
+                "price": "29.99",
+                "currency": "USD",
+                "in_stock": true,
+                "checkout_link": true
+              }
+            ],
+            "more_variants": false
+          }
+        ]
+      }
+    },
+    {
+      "utc": "2027-01-01T03:43:13Z",
+      "name": "store_get_variants",
+      "arguments": {
+        "store": "www.nutribullet.com",
+        "product_id_or_handle_sha256": "245d6c67adb532edf8fc5ac236e0c38bd8367da4b1086978c17fe4fd60f3000d"
+      },
+      "elapsed_ms": 0,
+      "structuredContent": {
+        "store": "www.nutribullet.com",
+        "product_id_sha256": "65fc768292b46f1738a3203481993e4a3090c38801ab6da889a83e9e0722d8ba",
+        "handle_sha256": "245d6c67adb532edf8fc5ac236e0c38bd8367da4b1086978c17fe4fd60f3000d",
+        "title_sha256": "cab6dfb028d218b428ede35c81d3e97b1b09d7913421b9b3779464cd08601641",
+        "url_sha256": "fe91be0c103cbe6ef646d9653b2c0ffc0e1e0aa02da30939cc5b99e0656f8e93",
+        "variants": [
+          {
+            "variant_id_sha256": "65fc768292b46f1738a3203481993e4a3090c38801ab6da889a83e9e0722d8ba",
+            "title_sha256": "cab6dfb028d218b428ede35c81d3e97b1b09d7913421b9b3779464cd08601641",
+            "sku_sha256": "e3e8b3fd099e25ac302fd8455269fa2b0dd0a73021dc2a7c39ff8afe830b2a6b",
+            "price": "29.99",
+            "currency": "USD",
+            "in_stock": true,
+            "checkout_link": true
+          }
+        ],
+        "more_variants": false
+      }
+    },
+    {
+      "utc": "2027-01-01T03:43:17Z",
+      "name": "store_ask_policy",
+      "arguments": {
+        "store": "www.nutribullet.com",
+        "question_sha256": "b004e0d1ad922ddd5a710a27e1bda80719e5021eee323908371388e15b2ab327"
+      },
+      "elapsed_ms": 4126,
+      "structuredContent": {
+        "store": "www.nutribullet.com",
+        "source": "merchant_page",
+        "answers": [
+          {
+            "topic_sha256": "1d630127108f1feaf1f7beee59b66dd679daf712a441f3d0a39ee9ea0f2b7a95",
+            "excerpt_sha256": "3658eb46ff595bc699a131d35c73132f799f018ac88dbada0921cf9f85442bf2",
+            "url_sha256": "37b039723e8da611b1fa70fc341f2561998b18a659b45a8f39f4e7d8f4753c02",
+            "days_mentioned": 30
+          }
+        ],
+        "status": "ok"
+      }
+    },
+    {
+      "utc": "2027-01-01T03:43:17Z",
+      "name": "store_build_checkout_link",
+      "arguments": {
+        "items": [
+          {
+            "store": "www.nutribullet.com",
+            "variant_id_sha256": "65fc768292b46f1738a3203481993e4a3090c38801ab6da889a83e9e0722d8ba",
+            "quantity": 1
+          }
+        ]
+      },
+      "elapsed_ms": 0,
+      "structuredContent": {
+        "store": "www.nutribullet.com",
+        "checkout_url_sha256": "0fd93da6ff5db40301affd0755177966ddb60b22d7a8fa2395f2c92b13acb839",
+        "opened": false,
+        "order_created": false,
+        "checkout_binding_sha256": "dc09c8fa656a5c8205a8f5c14093fd0df41c65910a13c7f3d38f4228cacc6a4a"
+      }
+    },
+    {
+      "utc": "2027-01-01T03:43:27Z",
+      "name": "store_protocol_info",
+      "arguments": {
+        "store": "www.nutribullet.com"
+      },
+      "elapsed_ms": 10407,
+      "structuredContent": {
+        "store": "www.nutribullet.com",
+        "ucp": {
+          "status": "HTTP 404 at /.well-known/ucp",
+          "version": null,
+          "transports": [],
+          "capabilities": [],
+          "profile_required": null,
+          "profile_evidence": null,
+          "profile_provided": false,
+          "last_call": null,
+          "buy_permalink": false
+        },
+        "acp": {
+          "status": "HTTP 404 at /.well-known/acp.json",
+          "version": null,
+          "services": []
+        },
+        "mcp": {
+          "index": "HTTP 404 at /.well-known/mcp.json",
+          "public_tools": [],
+          "ucp_tools": [],
+          "public_policy": false
+        },
+        "llms_txt": "HTTP 404 at /llms.txt",
+        "access": "public",
+        "observations": {
+          "robots": 200,
+          "ucp": 404,
+          "graphql_2026-01": 404,
+          "graphql_2025-10": 404,
+          "policy_mcp": 404,
+          "products_json": 404,
+          "woo": 200,
+          "woo_variations": 200,
+          "home": 200,
+          "policy_page": 200,
+          "acp": 404,
+          "mcp_index": 404,
+          "llms": 404
+        }
+      }
+    }
+  ],
+  "end_utc": "2027-01-01T03:43:27Z"
+}

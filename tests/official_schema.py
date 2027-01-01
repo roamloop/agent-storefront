@@ -44,8 +44,12 @@ def run(cache, offline):
     reg = Registry(retrieve=retrieve)
     rt = StorefrontRuntime()
     checks = [("ucp.json#/$defs/business_schema", rt.get_ucp_manifest()["ucp"])]
-    for query in ("", "USB-C", "unlisted-item"):
-        req = {"query": query}
+    for req in (
+        {"query": ""},
+        {"query": "USB-C"},
+        {"query": "unlisted-item"},
+        {"query": "EU/UK", "in_stock_only": True},
+    ):
         checks += [
             ("shopping/catalog_search.json#/$defs/search_request", req),
             ("shopping/catalog_search.json#/$defs/search_response", ucp_search(rt, req)),

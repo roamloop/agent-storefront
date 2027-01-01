@@ -1,0 +1,18 @@
+{
+  "checks": 9,
+  "profile_scope": "ucp.business_schema",
+  "schemas": {
+    "https://ucp.dev/2026-08-25/schemas/capability.json": "f5b24affb8f8e2c184e97d70d07d685018f8275ef562517a2f94bdfb45af59bc",
+    "https://ucp.dev/2026-08-25/schemas/common/types/amount.json": "cc39a25f0668f8a03575d39719930870a09be2b1e567c57792172cb9feaaaa8a",
+    "https://ucp.dev/2026-08-25/schemas/common/types/description.json": "f4cadff07bf74bbe0eda74126c6c43a49af6120b15785c0cf28368bc264c69b5",
+    "https://ucp.dev/2026-08-25/schemas/common/types/price.json": "727fcf560bf0bb597a9dbb347538cabaa92c8eb724ea7fd5179e1444be3fafb1",
+    "https://ucp.dev/2026-08-25/schemas/common/types/price_range.json": "ddf0be753e982f3efe7189e9afea0ede32b63f33c163670a6bf40577c230c444",
+    "https://ucp.dev/2026-08-25/schemas/common/types/reverse_domain_name.json": "b520a5ed76d1c34f9aeaa662b1797f5dc25c5a2f1331a01215337b86869a3834",
+    "https://ucp.dev/2026-08-25/schemas/service.json": "35ee281591d245719890e7574800366d8dcdcfa0a94e86c6fe224f70e8904aec",
+    "https://ucp.dev/2026-08-25/schemas/shopping/catalog_search.json": "4109c9debbbe8b62d1da60a725761104ba1026d9d90e9acab9c558caf55fa9ab",
+    "https://ucp.dev/2026-08-25/schemas/shopping/types/availability.json": "949c71de44bf2c66d241cbd17d3a94f6b60e7e54e89b01b8491b19b05d9a1efe",
+    "https://ucp.dev/2026-08-25/schemas/shopping/types/product.json": "9c9ebf6664e8d1105a37f69a951e1af3b666404cac3f4599b176f5efa31d4924",
+    "https://ucp.dev/2026-08-25/schemas/shopping/types/variant.json": "d2cb14c107f30094c32fe989986aab63f8b9313b1362f77312569ecb739a2e54",
+    "https://ucp.dev/2026-08-25/schemas/ucp.json": "6d9ff98e0e7677525b4467a0f164fd3dbedcabe9c50d75bcdcd5ea6dc82c38d8"
+  }
+}

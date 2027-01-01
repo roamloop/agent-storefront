@@ -1,0 +1,51 @@
+rank,brand,domain,platform,score,status,status_http_code,status_endpoint,ucp_status,ucp_http_code,observed_utc,protocol,catalog,robots,schema,policy,handoff
+1,Away,www.awaytravel.com,Shopify,83,measured,,,detected,200,2027-01-01T03:09:54Z,20,25,15,3,10,10
+1,Olaplex,olaplex.com,Shopify,83,measured,,,detected,200,2027-01-01T03:10:35Z,20,25,15,3,10,10
+3,Alo Yoga,www.aloyoga.com,Shopify,80,measured,,,detected,200,2027-01-01T03:11:21Z,20,25,15,0,10,10
+3,Caraway,www.carawayhome.com,Shopify,80,measured,,,detected,200,2027-01-01T03:12:17Z,17,25,15,3,10,10
+3,Chubbies,www.chubbiesshorts.com,Shopify,80,measured,,,detected,200,2027-01-01T03:11:28Z,20,25,15,0,10,10
+3,ColourPop,colourpop.com,Shopify,80,measured,,,detected,200,2027-01-01T03:10:33Z,20,25,15,0,10,10
+3,Death Wish Coffee,www.deathwishcoffee.com,Shopify,80,measured,,,detected,200,2027-01-01T03:12:32Z,20,25,15,0,10,10
+3,Fenty Beauty,fentybeauty.com,Shopify,80,measured,,,detected,200,2027-01-01T03:10:12Z,20,25,15,0,10,10
+3,Frank Body,frankbody.com,Shopify,80,measured,,,detected,200,2027-01-01T03:16:42Z,20,25,15,0,10,10
+3,Kylie Cosmetics,kyliecosmetics.com,Shopify,80,measured,,,detected,200,2027-01-01T03:10:10Z,20,25,15,0,10,10
+3,MUJI,www.muji.us,Shopify,80,measured,,,detected,200,2027-01-01T03:14:20Z,20,25,15,0,10,10
+3,Ooni,ooni.com,Shopify,80,measured,,,detected,200,2027-01-01T03:12:08Z,20,25,15,0,10,10
+3,Pura Vida,www.puravidabracelets.com,Shopify,80,measured,,,detected,200,2027-01-01T03:11:45Z,20,25,15,0,10,10
+3,Rare Beauty,www.rarebeauty.com,Shopify,80,measured,,,detected,200,2027-01-01T03:10:15Z,20,25,15,0,10,10
+3,Rothy’s,rothys.com,Shopify,80,measured,,,detected,200,2027-01-01T03:09:48Z,20,25,15,0,10,10
+3,Stanley 1913,www.stanley1913.com,Shopify,80,measured,,,detected,200,2027-01-01T03:11:50Z,20,25,15,0,10,10
+3,Supergoop!,supergoop.com,Shopify,80,measured,,,detected,200,2027-01-01T03:10:42Z,20,25,15,0,10,10
+3,Who Gives A Crap,us.whogivesacrap.org,Shopify,80,measured,,,detected,200,2027-01-01T03:12:55Z,20,25,15,0,10,10
+19,Casper,casper.com,Shopify,79,measured,,,detected,200,2027-01-01T03:09:49Z,20,24,15,0,10,10
+19,Our Place,fromourplace.com,Shopify,79,measured,,,detected,200,2027-01-01T03:12:16Z,20,24,15,0,10,10
+21,SKIMS,skims.com,Shopify,77,measured,,,detected,200,2027-01-01T03:11:02Z,17,25,15,0,10,10
+22,Chamberlain Coffee,chamberlaincoffee.com,Schema.org,76,measured,,,detected,200,2027-01-01T03:16:59Z,17,25,15,9,10,0
+23,Kith,kith.com,Shopify,70,measured,,,detected,200,2027-01-01T03:10:57Z,20,25,15,0,10,0
+23,Nothing,nothing.tech,Shopify,70,measured,,,detected,200,2027-01-01T03:14:29Z,20,25,15,0,10,0
+25,Huel,uk.huel.com,Schema.org,59,measured,,,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:18:36Z,0,25,15,9,10,0
+26,Nutribullet,www.nutribullet.com,WooCommerce,50,measured,,,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:08:42Z,0,25,15,0,0,10
+26,Van Leeuwen,vanleeuwenicecream.com,WooCommerce,50,measured,,,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:13:58Z,0,25,15,0,0,10
+28,Kinfolk,www.kinfolk.com,WooCommerce,46,measured,,,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:13:53Z,0,21,15,0,0,10
+29,Vuori,vuoriclothing.com,Schema.org,44,measured,,,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:17:11Z,3,17,15,9,0,0
+30,Vegemite,vegemite.com.au,WooCommerce,42,measured,,,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:13:45Z,0,17,15,0,0,10
+,Aesop,www.aesop.com,Unknown,,restricted,403,graphql_2026-01,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:13:58Z,0,0,0,0,0,0
+,Allbirds,www.allbirds.com,Shopify,,rate-limited,429,product_page,detected,200,2027-01-01T03:08:03Z,17,25,15,0,10,0
+,Anker,www.anker.com,Shopify,,unavailable,500,graphql_2026-01,detected,200,2027-01-01T03:14:05Z,17,0,0,0,0,0
+,Bellroy,bellroy.com,Unknown,,partial,,,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:17:45Z,0,0,0,0,0,0
+,Bombas,bombas.com,Unknown,,rate-limited,429,robots,unobserved,,2027-01-01T03:09:26Z,0,0,0,0,0,0
+,Brooklinen,www.brooklinen.com,Shopify,,rate-limited,429,product_page,detected,200,2027-01-01T03:09:02Z,17,25,15,0,10,0
+,Drawn & Quarterly,drawnandquarterly.com,Unknown,,restricted,403,robots,unobserved,,2027-01-01T03:13:23Z,0,0,0,0,0,0
+,Form Nutrition,formnutrition.com,Unknown,,restricted,403,robots,unobserved,,2027-01-01T03:07:56Z,0,0,0,0,0,0
+,Glossier,www.glossier.com,Shopify,,rate-limited,429,product_page,detected,200,2027-01-01T03:09:02Z,17,25,15,0,10,0
+,Grüum,www.gruum.com,Unknown,,restricted,403,products_json,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:13:15Z,0,0,0,0,0,0
+,Gymshark,www.gymshark.com,Unknown,,restricted,403,products_json,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:09:10Z,0,0,0,0,0,0
+,Hydro Flask,www.hydroflask.com,Unknown,,restricted,403,products_json,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:11:42Z,0,0,0,0,0,0
+,Landyachtz,landyachtz.com,Unknown,,unavailable,500,woo,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:08:14Z,0,0,0,0,0,0
+,OnePlus,www.oneplus.com,Unknown,,restricted,403,robots,unobserved,,2027-01-01T03:14:07Z,0,0,0,0,0,0
+,Patagonia,www.patagonia.com,Unknown,,robots-unconfirmed,200,robots,unobserved,,2027-01-01T03:08:47Z,0,0,0,0,0,0
+,Peak Design,www.peakdesign.com,Shopify,,unavailable,500,graphql_2026-01,detected,200,2027-01-01T03:09:32Z,17,0,0,0,0,0
+,Reformation,www.thereformation.com,Unknown,,restricted,403,products_json,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:10:49Z,0,0,0,0,0,0
+,Uniqlo,www.uniqlo.com,Unknown,,unavailable,,robots,unobserved,,2027-01-01T03:14:05Z,0,0,0,0,0,0
+,Wild Souls,www.wildsouls.gr,Unknown,,restricted,403,ucp,restricted,403,2027-01-01T03:16:24Z,0,0,0,0,0,0
+,YETI,www.yeti.com,Unknown,,restricted,403,graphql_2026-01,HTTP 404 at /.well-known/ucp,404,2027-01-01T03:11:49Z,0,0,0,0,0,0

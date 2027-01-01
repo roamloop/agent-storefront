@@ -10,8 +10,9 @@ import threading
 import time
 from functools import wraps
 
-from .catalog import CURRENCIES
+from .catalog import CURRENCIES, QUERY_LIMIT, catalog_query, check_unit
 from .example import BUILTIN_DEMO_CATALOG
+from .products import match_variants
 
 SHIPPING = {"standard": 900, "express": 2400}
 PROMO_BP = {"AGENT10": 1000, "LAUNCH15": 1500}
@@ -41,7 +42,8 @@ def validate_catalog(catalog):
     ):
         raise ValueError("Supply a catalog with at least one product")
     seen, product_ids = set(), set()
-    for product in catalog["products"]:
+    for number, product in enumerate(catalog["products"], 1):
+        unit = None
         if (
             not isinstance(product, dict)
             or not isinstance(product.get("title"), str)
@@ -58,7 +60,7 @@ def validate_catalog(catalog):
             if not isinstance(var, dict):
                 raise TypeError("Expected a variant")
             vid = var.get("variant_id")
-            if not isinstance(vid, str) or not vid.strip() or vid in seen or len(vid) > 160:
+            if not isinstance(vid, str) or not vid.strip() or vid in seen or len(vid) > QUERY_LIMIT:
                 raise ValueError("Use distinct, nonempty variant IDs")
             seen.add(vid)
             if var.get("in_stock") is not None and type(var["in_stock"]) is not bool:
@@ -71,6 +73,7 @@ def validate_catalog(catalog):
                 or not re.fullmatch(r"[A-Z]{3}", var["currency"])
             ):
                 raise ValueError("Use an uppercase three-letter currency code")
+            unit = check_unit(var.get("currency"), price is not None, number, unit)
 
 
 class Till:
@@ -96,7 +99,8 @@ class Till:
 
     @locked
     def search_catalog(self, query="", in_stock_only=False, max_price_cents=None, currency=None):
-        if not isinstance(query, str) or len(query) > 180 or type(in_stock_only) is not bool:
+        catalog_query(query)
+        if type(in_stock_only) is not bool:
             raise ValueError("Use text for query and a boolean for in_stock_only")
         if currency is not None and (not isinstance(currency, str) or currency not in CURRENCIES):
             raise ValueError("Select a supported two-decimal currency")
@@ -107,27 +111,22 @@ class Till:
                 currencies = {v.get("currency") for _, v in self._variants.values()}
                 if len(currencies) != 1 or next(iter(currencies)) not in CURRENCIES:
                     raise ValueError("Select currency before comparing prices")
-        words = query.casefold().split()
+        # MCP and UCP consume the same pre-filter selection as the mounted shop.
+        # Never retry a failed price or availability check against suggestions.
+        suggestions = []
+        resolved = match_variants(self.catalog["products"], query, suggestions=suggestions)
+
+        def eligible(v):
+            if in_stock_only and v.get("in_stock") is not True:
+                return False
+            if currency and currency != v.get("currency"):
+                return False
+            price = v.get("price_cents")
+            return max_price_cents is None or (price is not None and price <= max_price_cents)
+
         products = []
-        for p in self.catalog["products"]:
-            text = " ".join(
-                str(p.get(k, "")) for k in ("title", "category", "description", "vendor", "handle")
-            )
-            matches = []
-            for v in p["variants"]:
-                if in_stock_only and v.get("in_stock") is not True:
-                    continue
-                if currency and currency != v.get("currency"):
-                    continue
-                if max_price_cents is not None and (
-                    v.get("price_cents") is None or v["price_cents"] > max_price_cents
-                ):
-                    continue
-                hay = (
-                    text + " " + " ".join(str(v.get(k, "")) for k in ("title", "variant_id", "sku"))
-                ).casefold()
-                if all(word in hay for word in words):
-                    matches.append(v)
+        for p in resolved:
+            matches = [v for v in p["variants"] if eligible(v)]
             if matches:
                 products.append({**p, "variants": matches})
         return {
@@ -137,6 +136,7 @@ class Till:
             "count": len(products),
             "variants_found": sum(len(p["variants"]) for p in products),
             "products": products,
+            **({"suggestions": suggestions} if suggestions and not resolved else {}),
         }
 
     def _quote(self, items, shipping_tier, promo_code):
@@ -179,7 +179,7 @@ class Till:
                     "variant_id": vid,
                     "sku": v.get("sku", ""),
                     "quantity": qty,
-                    "title": f"{p['title']} · {v.get('title', 'Standard')}",
+                    "title": f"{p['title']} · {v.get('title') or 'Standard'}",
                     "currency": cur,
                     "unit_price_cents": price,
                     "line_total_cents": price * qty,

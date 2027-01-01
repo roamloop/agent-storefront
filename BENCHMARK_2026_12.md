@@ -1,17 +1,19 @@
 # Where a shopping agent can find the catalog
 
-**3 shops advertised MCP in UCP even though the separate MCP index returned 404.** [www.allbirds.com](https://www.allbirds.com/.well-known/ucp), [www.brooklinen.com](https://www.brooklinen.com/.well-known/ucp), [www.glossier.com](https://www.glossier.com/.well-known/ucp). Reading just the index would have missed these transport declarations. We did not invoke the services.
+**3 shops advertised MCP in UCP even though the separate MCP index returned 404.** www.allbirds.com, www.brooklinen.com, www.glossier.com. Reading just the index would have missed these transport declarations. We did not invoke the services.
 
 6 named storefronts, 5 UCP responses, 3 matching UCP profiles, 3 matching text guides. The first five product rows per available feed exposed 76 variant records. 0 carried all three of an explicit supported currency, a usable price and an affirmative stock flag in that same feed. A storefront may disclose currency elsewhere.
 
 | Store | Robots | UCP | ACP draft | MCP file | Text | Products | Home | UCP binding | Variants | Price + stock | Signals /100 | Wall s |
 |---|---:|---:|---:|---:|---:|---:|---:|:---|---:|---:|---:|---:|
-| [www.allbirds.com](https://www.allbirds.com/) | 200 | 200 | 404 | 404 | 200 | 200 | — | mcp | 59 | 59 | 75 | 18.01 |
-| [www.gymshark.com](https://www.gymshark.com/) | 200 | 404 | 404 | 404 | 404 | 403 | — | — | — | — | 0 | 18.43 |
-| [www.brooklinen.com](https://www.brooklinen.com/) | 200 | 200 | 404 | 404 | 200 | 200 | — | mcp | 11 | 11 | 75 | 16.67 |
-| [www.glossier.com](https://www.glossier.com/) | 200 | 200 | 404 | 404 | 200 | 200 | — | mcp | 6 | 6 | 75 | 14.02 |
-| [ruggable.com](https://ruggable.com/) | 200 | 404 | 404 | 404 | 404 | 404 | 200 | — | — | — | 0 | 18.11 |
-| [bombas.com](https://bombas.com/) | 429 | — | — | — | — | — | — | — | — | — | — | 1.50 |
+| www.allbirds.com | 200 | 200 | 404 | 404 | 200 | 200 | — | mcp | 59 | 59 | 75 | 18.01 |
+| www.gymshark.com | 200 | 404 | 404 | 404 | 404 | 403 | — | — | — | — | 0 | 18.43 |
+| www.brooklinen.com | 200 | 200 | 404 | 404 | 200 | 200 | — | mcp | 11 | 11 | 75 | 16.67 |
+| www.glossier.com | 200 | 200 | 404 | 404 | 200 | 200 | — | mcp | 6 | 6 | 75 | 14.02 |
+| ruggable.com | 200 | 404 | 404 | 404 | 404 | 404 | 200 | — | — | — | 0 | 18.11 |
+| bombas.com | 429 | — | — | — | — | — | — | — | — | — | — | 1.50 |
+
+This independent snapshot has no affiliation, sponsorship or endorsement from any named merchant or platform. Names and trademarks belong to their owners and identify the observations only. Request a re-check, correction or removal at [yorukagari@proton.me](mailto:yorukagari@proton.me).
 
 ## What the rows mean
 
@@ -24,7 +26,7 @@ Read on 2026-12-29 UTC. 6 robots responses and 26 other HTTP responses. The [rec
 
 ## Reproduce
 
-From an installed checkout, `python measure.py` verifies the saved report offline. `agent-storefront scan https://www.allbirds.com --timeout 10 --summary` reads one shop. `python measure.py --live next.json` queries the fixed set once and writes a new summary. It never overwrites this snapshot. A maximum of three different shops are read in parallel. Within a shop, requests are sequential with at least one second in between. Robots restrictions are honored. No redirects, logins, payment attempts, merchant tool calls or retries after a refusal. Use your own authorized catalog for a transaction rehearsal.
+`python measure.py` verifies this archived report offline. To read your own shop, replace the reserved address in `agent-storefront scan https://your-store.example.com --timeout 10 --summary`. A maximum of three different shops are read in parallel. Within a shop, requests are sequential with at least one second in between. Robots restrictions are honored. No redirects, logins, payment attempts, merchant tool calls or retries after a restricted response, rate limit or challenge. Use your own authorized catalog for a transaction rehearsal.
 
 ## 给商家
 

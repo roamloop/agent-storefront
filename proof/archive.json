@@ -1,0 +1,33 @@
+{
+  "date_utc": "2027-01-01",
+  "scope": "Historical public reads, minimized offline. Original files are referenced only by their SHA-256 digests. No store requests during this review.",
+  "minimization": "Merchant prose, URLs, commands, product and variant labels, IDs, SKUs, handles, questions and query terms use SHA-256 digests. Text uses UTF-8 and arrays use compact JSON. Before removing IDs we verified the original checkout URL digests. Each binding hashes the URL with the ID replaced by its SHA-256, followed by a newline and the original URL digest. This supports consistency checks, not recovery of the original URL.",
+  "files": {
+    "terminal-mount.json": {
+      "source_sha256": "705480819000d3c839a1b5032e710f236bcf5dd879bde5f0da89a411fa970b41",
+      "current_sha256": "f06d8b3f1cecd3af38b9b0e6d22b0b9c8b37c2eb83870d8e7b793a3ff53590e2",
+      "stage_1_sha256": "91e33c628d948d6a846311f9d6e9bc6cae43656b9a6bd01ddee6a355ff06bacc",
+      "original_handoff_digest_verified_before_minimization": true
+    },
+    "mcp-shopify.json": {
+      "source_sha256": "bba27a3fdc3addacb51944e0b4c3a36c1e94e99977679dcf4141cc0a888752f3",
+      "current_sha256": "8274f71f229a8e0281715064174c49b36fb4c655890ab4881b21c1dbd39b6d51",
+      "stage_1_sha256": "a8d23f0cff20924b8436165bc96b5f1d6d08ea3c1a9d7d4b2de74d9bae1fad10",
+      "original_handoff_digest_verified_before_minimization": true
+    },
+    "mcp-woocommerce.json": {
+      "source_sha256": "29114edb57ecffd9f69aec44a3e84a03a2af49651e7bcaaa2d936c7e3aaee9a4",
+      "current_sha256": "dd73b0d849ad07db98179c883761c424f39bf53efb59eaaba74dc89cd3720a36",
+      "stage_1_sha256": "e02b70fd53a3177136e99ae96856303951b8fb98897f8af9a0f18674b592816e",
+      "original_handoff_digest_verified_before_minimization": true
+    },
+    "audit.json": {
+      "source_sha256": "bd8fabd00af52e66de84dcdc54f76dd5f3d869ef7bf320dec2096c0082cccd5b",
+      "current_sha256": "eebd888689dfa348cad102915a895c05d50c150514d4edd7d3d09ebc1f05f0d8"
+    },
+    "patch-verification.json": {
+      "source_sha256": "b64363efba298640f8c1aebb3f32c2036f9be158866a9f7f1a26e80bb2104252",
+      "current_sha256": "434c0a57e1140dbfab9bc09cea1e705a8f61b2f1909d7afe769a34582d9ad9a6"
+    }
+  }
+}

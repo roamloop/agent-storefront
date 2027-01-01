@@ -27,7 +27,11 @@ TABLE = """title,variant,sku,price,currency,in_stock,requires_shipping,internal_
 
 def merchant(command, src):
     studio = src / "studio.html"
-    subprocess.run([command, "export-ui", "--out", str(studio)], check=True, capture_output=True)
+    subprocess.run(
+        [command, "export-ui", "--source", "demo", "--out", str(studio)],
+        check=True,
+        capture_output=True,
+    )
     with sync_playwright() as browser_engine:
         chrome = browser_engine.chromium.launch(channel="chrome", headless=True)
         ctx = chrome.new_context(
@@ -114,8 +118,12 @@ async def receive(command, isolated):
                 )
                 return receipt
 
-        search = await call(
+        partial = await call(
             "search_catalog", query="镜头座 加长", currency="CNY", in_stock_only=True
+        )
+        assert not partial["products"] and partial["suggestions"][0]["variant_id"] == "XL"
+        search = await call(
+            "search_catalog", query="镜头座, 快拆 加长", currency="CNY", in_stock_only=True
         )
         assert search["variants_found"] == 1
         selected = search["products"][0]["variants"][0]

@@ -1,0 +1,1424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about:; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Agent Storefront · Try a sample order</title>
+<style>
+:root {
+  --ink:#141921;--muted:#596274;--dim:#657083;--line:#e1e5eb;--surface:#f6f8fb;
+  --blue:#204ee8;--active:#1240d4;--tone:#edf2ff;--green:#087653;--amber:#925918;
+  --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  color:var(--ink);font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
+  line-height:1.45;font-size:16px;font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}
+body{background:white}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button{padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button,a,select,input{-webkit-tap-highlight-color:transparent}
+button,a{transition:color .14s,background .14s,border-color .14s}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #6c91ff;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+a{color:inherit;text-underline-offset:4px}
+a:hover,button:hover{color:var(--active)}
+svg{display:block;flex:none}
+.wrap{width:min(1200px,90%);margin-inline:auto}
+.flex{display:flex;align-items:center}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ix{height:18px;width:18px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:52px;height:72px}
+.logo{gap:10px;letter-spacing:-.034em;font-size:20px;font-weight:690;white-space:nowrap}
+.logo svg{width:32px;height:34px}
+.tabs{align-self:stretch;gap:30px}
+.tabs button{height:100%;position:relative;font-size:15px;font-weight:510;color:var(--muted);white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:620}
+.tabs button[aria-pressed=true]:after{content:"";height:2.5px;position:absolute;bottom:-1px;left:0;right:0;background:var(--blue)}
+.tabs button:hover{color:var(--active)}
+.aux{margin-left:auto;gap:22px;font-size:14px;font-weight:500;color:var(--muted)}
+.aux a,.foot a{display:flex;align-items:center;gap:4px;text-decoration:none}
+.aux a .ix,.foot a .ix{width:15px;height:15px}
+.languages{background:#f1f3f6;padding:3px;border-radius:8px;gap:1px}
+.languages button{height:30px;min-width:40px;border:1px solid transparent;font-weight:550;font-size:13px;border-radius:6px}
+.languages button[aria-pressed=true]{color:var(--ink);background:white;border-color:#e0e4e9;box-shadow:0 1px 2px #202a3810}
+.overline{font:530 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em;gap:12px;color:var(--muted)}
+.edition{gap:7px;color:var(--blue);font-weight:630}
+.overline .ix{width:16px;height:16px;stroke-width:1.8}
+.sep{width:1px;height:13px;background:#c6ccd6}
+h1{font-size:clamp(38px,3.85vw,56px);line-height:1.08;letter-spacing:-.042em;font-weight:625;margin:13px 0 12px;text-wrap:balance}
+:lang(zh) h1{letter-spacing:-.04em;font-size:clamp(36px,3.7vw,51px);line-height:1.15;font-weight:650}
+.lede{font-size:17px;line-height:1.52;color:var(--muted);letter-spacing:-.015em;text-wrap:pretty}
+.lede b{color:var(--ink);font-weight:620}
+.terminal{display:flex;align-items:center;gap:12px;border:1px solid #dbe0e8;border-radius:9px;background:#f8f9fb;
+  padding:6px 7px 6px 14px;max-width:100%;min-height:51px;justify-content:space-between}
+
+.export{position:relative;flex:none}
+#formats{position:absolute;right:0;top:calc(100% + 5px);background:white;border:1px solid var(--line);padding:5px;width:132px;box-shadow:0 6px 24px #16233a14;border-radius:10px;z-index:3}
+#formats button{width:100%;padding:10px 12px;justify-content:start;font-size:14px;font-weight:550;gap:12px;border-radius:6px}
+#formats button:hover{background:var(--surface)}
+.terminal code{display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere;font:14px/1.55 var(--mono);color:#252d3b;letter-spacing:-.025em;user-select:all}
+.terminal code span{min-width:0}
+.terminal code .ix{color:var(--blue);stroke-width:2.1;width:19px;height:19px}
+.copy{flex:none;gap:7px;background:white;border:1px solid #d9dfe8;color:#273346;border-radius:6px;font-size:13px;min-width:76px;height:36px;font-weight:570;padding:0 10px;box-shadow:0 1px 2px #202a380a}
+.copy .ix{width:16px;height:16px}.copy b{font-weight:590}
+.copy:hover,.iconBtn:hover,.filter:hover{border-color:#aebbd2;background:#f5f8ff}
+.copy.good,.good{color:var(--green)!important}
+h2{font-size:24px;font-weight:630;letter-spacing:-.028em;line-height:1.28}
+#total{font:13px var(--mono);padding:3px 7px;background:#eff2f6;color:#455165;border-radius:5px;white-space:nowrap}
+.tools{display:flex;align-items:center;gap:9px}
+.search,.filter,.iconBtn{background:#fff;height:42px;border:1px solid #dbe0e7;border-radius:8px;display:flex;align-items:center;font-size:14px;position:relative;box-shadow:0 1px 2px #18263c05}
+.search{padding:0 10px 0 12px;gap:9px;color:#5d6777;width:245px}
+.search:focus-within{outline:2px solid #6887ff;outline-offset:1px}
+.search input{height:100%;flex:1;border:0;background:none;outline:0;color:var(--ink);padding:0}
+.search input::placeholder{color:#667183}
+.search kbd{font:13px var(--mono);line-height:20px;min-width:20px;text-align:center;border:1px solid var(--line);border-radius:4px;color:#737e8f}
+.search:focus-within kbd,.search:has(input:not(:placeholder-shown)) kbd{display:none}
+.filter select{appearance:none;-webkit-appearance:none;padding:0 32px 0 12px;height:100%;width:100%;font-weight:520;color:#303947;letter-spacing:-.01em;border:0;background:transparent;border-radius:inherit}
+.filter select.filtered{color:var(--blue);background:#f4f7ff}
+.filter .ix{pointer-events:none;position:absolute;right:11px;width:15px}
+#platform{min-width:146px}
+#status{min-width:139px}
+.iconBtn{width:42px;flex:none;color:#3a465a;justify-content:center}
+table{border-spacing:0;border-collapse:separate;width:100%;table-layout:fixed}
+th,td{padding:0 12px;text-align:left}
+th{background:var(--surface);color:#5a6576;font-weight:540;font-size:13px;height:44px;white-space:nowrap;border-block:1px solid #e6e9ef}
+th:first-child{border-radius:8px 0 0 8px}
+th:last-child{border-radius:0 8px 8px 0}
+th button{height:40px;gap:5px}
+th .ix{width:15px;height:15px}
+th[aria-sort] .ix{color:var(--blue)}
+td{height:73px;border-bottom:1px solid #e9ecf1;font-size:15px;color:#353e4c}
+td:first-child,th:first-child{padding-left:20px}
+tbody tr{cursor:pointer;transition:background .13s}
+tbody tr:hover,tbody tr:focus-within{background:#f6f8ff}
+.rk{width:7%}.brandCell{width:30%}.tech{width:16%}.proto{width:19%}.readiness{width:23%}.actions{width:5%}
+.rank{font:14px var(--mono);color:#596577}
+.brandBtn{gap:14px;text-align:left;justify-content:flex-start;max-width:100%;width:100%;min-height:58px}
+.brandBtn span,.detailBrand>div{min-width:0}
+.brandBtn strong{font-weight:600;font-size:16px;letter-spacing:-.023em;display:block;color:var(--ink);line-height:1.34;overflow-wrap:anywhere}
+.brandBtn small{display:block;font-size:13px;color:var(--dim);line-height:1.4;margin-top:2px;overflow-wrap:anywhere}
+.brandBtn:hover strong{color:var(--active)}
+.glyph{height:41px;width:41px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--wash);color:var(--stroke);box-shadow:inset 0 0 0 1px #00000005}
+.glyph svg{height:29px;width:29px}
+.system{gap:7px;font-size:14px;white-space:nowrap}
+.system .ix{width:17px;height:17px;color:#657187}
+.dot{display:inline-flex;gap:8px;align-items:center;white-space:nowrap;font-size:14px;color:#556172}
+.dot:before{content:'';width:7px;height:7px;background:#9ba5b4;border-radius:50%;flex:none}
+.dot.yes{color:var(--green)}
+.dot.yes:before{background:#099b71}
+.dot.hold{color:var(--amber)}
+.dot.hold:before{background:#cf8c32}
+.score{display:flex;align-items:center;gap:14px;color:var(--ink);font-size:18px;font-weight:620;letter-spacing:-.025em}
+.rail{height:6px;border-radius:2px;background:#e9ecf3;flex:1;max-width:136px;overflow:hidden}
+.rail i{display:block;height:100%;width:var(--w);border-radius:2px;background:var(--blue)}
+.score .outof{display:none}
+.operate{justify-content:flex-end;gap:10px;padding-right:5px}
+.go{width:23px;height:38px;color:var(--dim)}
+.go .ix{width:17px}
+.readiness .dot,.proto .dot,#facts .dot,#detailSummary .dot{white-space:normal;line-height:1.3}
+.readiness .dot .responseCode,.proto .dot .responseCode{white-space:nowrap}
+.dot b{font-weight:540}
+.moreStatus{display:none;font-size:13px;color:var(--muted);margin-top:3px}
+#noResults{text-align:center;padding:60px 18px;background:#fafbfc;border-radius:0 0 12px 12px}
+#noResults p{margin:8px auto 18px;color:var(--muted)}
+.primary{background:var(--blue);color:white;border:1px solid var(--blue);border-radius:7px;font-weight:560;padding:10px 16px}
+.primary:hover{background:var(--active);color:white;border-color:var(--active)}
+.foot{padding:26px 0 44px;gap:16px;color:var(--muted);font-size:14px}
+.foot .flex{gap:20px}
+.mobileOnly{display:none}
+#sandbox{width:100%;border:0;display:block;height:calc(100dvh - 73px)}
+</style>
+<style>
+body:has(dialog[open]){overflow:hidden}
+dialog{color:inherit;background:white;border:0;border-radius:18px;box-shadow:0 22px 90px #0002;max-width:calc(100vw - 40px);padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#111b353d;backdrop-filter:blur(1.2px)}
+#sheet{width:540px;height:100dvh;max-height:100dvh;margin:0 0 0 auto;max-width:100%;border-radius:0}
+#method{width:660px;max-height:90dvh;padding:28px}
+.closeBtn{height:38px;width:38px;border-radius:7px;color:var(--muted)}
+.closeBtn:hover{background:#edf1f8}
+.closeBtn .ix{width:21px;height:21px}
+.sheetHead{min-height:65px;border-bottom:1px solid var(--line);font-size:14px;font-weight:560;color:var(--muted);padding:0 28px;background:white;position:sticky;top:0;z-index:2}
+.sheetHead>div{gap:5px}
+.sheetHead .closeBtn:last-child{margin-left:8px}
+.sheetBody{padding:28px 32px 32px}
+.detailBrand{display:flex;align-items:center;gap:16px}
+.detailBrand .glyph{width:54px;height:54px;border-radius:12px}
+.detailBrand .glyph svg{height:38px;width:38px}
+.detailBrand h2{font-size:29px;overflow-wrap:anywhere}
+.detailBrand p{font-size:14px;overflow-wrap:anywhere;color:var(--muted)}
+#detailSummary{border-bottom:1px solid var(--line);display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:20px;padding-bottom:19px}
+#detailSummary>div:first-child{display:flex;align-items:baseline;gap:6px}
+.huge{font-size:60px;line-height:1.05;letter-spacing:-.062em;font-weight:590}
+.scale{font-size:20px;font-weight:460;color:var(--dim)}
+.caption{font-size:14px;color:var(--muted)}
+#facts{flex-direction:column;align-items:end;gap:5px;margin-bottom:4px}
+#facts .dot{font-size:14px}
+#summaryNote{font-size:14px;padding:12px 14px;background:#fff6e8;border-radius:8px;color:#75440e;margin-top:14px}
+#sheet h3{font-size:17px;line-height:1.3;font-weight:615;letter-spacing:-.023em}
+.sectionHead{margin:23px 0 7px}
+.textLink{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;gap:4px;color:var(--blue);font-size:14px;font-weight:520}
+details summary{list-style:none;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+details summary:hover{color:var(--blue)}
+.dimLine{padding:9px 0}
+.dimLine summary{font-size:15px;display:flex;align-items:center;gap:10px}
+.sheetFoot .textLink .ix{width:15px;height:15px}.dimLine summary>span:first-child{flex:1;display:flex;align-items:center;gap:5px}
+.dimLine .rail{height:6px;width:29%;flex:none;max-width:none}
+.dimLine summary .ix{width:14px;height:14px;color:var(--dim)}
+details[open]>summary .ix{transform:rotate(180deg)}
+.dimLine summary strong{font:555 14px var(--mono);width:66px;text-align:right}
+.dimLine summary strong span{color:var(--muted);font-weight:400}
+.checks{padding:12px 14px;margin-top:8px;background:var(--surface);border-radius:7px;font-size:14px;display:grid;gap:7px;color:#4a5669}
+.checks .spread span:last-child{font:13px var(--mono)}
+.reference{margin:17px 0 18px;border-radius:10px;background:#f4f7fc;border:1px solid #e1e7f2;padding:12px 16px 15px}
+.reference h3{font-size:16px!important}
+.reference .copy{min-width:114px;color:var(--blue)}
+.observedLine{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;font:14px/1.42 var(--mono);margin:9px 0 6px}
+#focusPath{overflow-wrap:anywhere;color:#19263f}
+#focusCode{color:#465d84}
+#focusHash{font:12px/1.5 var(--mono);color:#596a85;display:block;word-break:break-all}
+.sheetFoot{flex-wrap:wrap;gap:6px}
+.history{font-weight:600;font-size:15px;margin:20px 0 5px;overflow-wrap:anywhere}
+.textLink .ix{width:15px;height:15px}
+#receipts{border-block:1px solid var(--line);padding:15px 0}
+
+#receipts summary{font-size:15px;font-weight:560}
+#receipts .caption{margin:12px 0}
+.receipt{padding:11px 0 9px;border-top:1px solid #eceef2}
+.receipt .spread{flex-wrap:wrap;gap:4px;font-size:14px}
+.receipt small{display:block;color:var(--muted);font:12px/1.6 var(--mono);margin:4px 0}
+.receipt code{font:12px/1.5 var(--mono);display:block;word-break:break-all;color:#526078}
+.sheetFoot{font-size:14px;margin-top:20px;color:var(--muted)}
+#method h2{font-size:26px}
+#method p{color:var(--muted);font-size:15px;line-height:1.55;margin:14px 0}
+#method dl{margin:20px 0}
+#method dt{font-weight:610;font-size:16px;margin-top:13px}
+#method dt strong{color:var(--blue)}
+#method dd{font-size:14px;margin-top:3px;color:var(--muted)}
+#announce{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:26px;background:#152139;color:white;
+  padding:12px 18px;font-size:14px;box-shadow:0 8px 30px #101d3b20;border-radius:9px;max-width:92%;width:max-content;text-align:center}
+#announce:empty{display:none}
+#manual{padding:22px;width:min(480px,94vw)}
+#manual textarea{font:15px/1.5 var(--mono);margin-top:14px;width:100%;display:block;height:115px}
+:lang(zh) .overline{font-family:inherit;font-size:14px;letter-spacing:.02em}
+:lang(zh) h2,:lang(zh) h3{letter-spacing:0}
+@media(max-width:1150px){
+  .wrap{width:92%}.top .wrap{gap:34px}.aux{gap:16px}.hero{gap:4%;grid-template-columns:1.65fr 1fr}
+  .brandCell{width:29%}.readiness{width:22%}.tech{width:17%}.proto{width:20%}.actions{width:5%}
+  .brandBtn{gap:11px}.operate{gap:6px;padding-right:0}.hero .terminal{gap:10px}
+  .terminal code{font-size:13px;gap:6px}.chip{display:none}
+}
+@media(max-width:940px){
+  .top .wrap{gap:26px;height:66px}.tabs{gap:20px}.aux .desktopLink{display:none}
+  .hero{display:block;padding:31px 0 19px}.figure{display:none}
+  h1{font-size:44px}.terminal code{font-size:14px}
+  .search{width:min(200px,21vw)}.filter select{font-size:14px}#platform,#status{min-width:0}
+  .tools{gap:7px}.controls{gap:12px}.listTitle{gap:8px}h2{font-size:22px}
+  .brandCell{width:31%}.tech{width:19%}.proto{width:18%}.readiness{width:20%}.actions{width:5%}
+  td,th{padding:0 8px}.score{gap:10px}td:first-child,th:first-child{padding-left:12px}
+  #sandbox{height:calc(100dvh - 67px)}
+}
+@media(max-width:800px){
+  .controls{flex-wrap:wrap;padding:20px 0 15px;gap:14px}
+  .tools{width:100%}.search{width:auto;flex:1}.aux{gap:9px}.aux .ix{width:19px;height:19px}
+  .aux .methods>span{display:none}.score .rail{display:none}.score .outof{display:inline;color:var(--dim);font-size:13px;font-weight:480}
+  .score{gap:3px}.proto{display:none}.brandCell{width:38%}.tech{width:22%}.readiness{width:26%}.actions{width:6%}.rk{width:8%}
+}
+@media(min-width:651px) and (max-width:940px){
+  .readiness .dot{white-space:normal;font-size:13px;line-height:1.25}
+}
+@media(max-width:650px){
+  .wrap{width:calc(100% - 36px)}
+  .top .wrap{height:101px;flex-wrap:wrap;gap:0;justify-content:space-between}
+  .tabs{order:3;width:100%;height:43px;gap:24px;position:relative}
+  .tabs button{font-size:15px}.mobileOnly{display:flex}
+  .tabs a{margin-left:auto;align-items:center;text-decoration:none;font-size:13px;gap:3px;color:var(--muted)}
+  .tabs a .ix{width:14px}
+  .logo{height:58px;gap:8px;font-size:18px}.logo svg{width:27px;height:29px}
+  .languages{padding:2px}.languages button{height:32px;min-width:36px}.aux{gap:6px}
+  .methods{height:42px;width:36px}
+  .hero{padding:22px 0 10px}.previewNote{gap:8px;margin-top:3px}.previewNote .textLink{min-height:36px}
+  .overline{font-size:11px;letter-spacing:.045em;gap:10px}
+  :lang(zh) .overline{font-size:13px}
+  h1{font-size:clamp(32px,8.9vw,40px);margin:11px 0 9px;letter-spacing:-.038em;line-height:1.08;text-wrap:initial}
+  :lang(zh) h1{font-size:clamp(29px,7.8vw,37px)}
+  .lede{font-size:15px;line-height:1.46}
+  .examples{width:100%;margin-top:14px;padding:0 8px 0 11px}.examples .terminal{min-height:50px;gap:6px}
+  .terminal code{font-size:13px;gap:9px;line-height:1.46}
+  .terminal code .ix{width:16px;height:16px}.terminal .copy{min-width:40px;width:40px;height:40px}.terminal .copy b{display:none}
+  .terminal .copy svg{width:18px;height:18px}
+  .controls{gap:12px;padding:18px 0 14px}.listTitle h2{font-size:21px}
+  .tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 42px;gap:8px}
+  .search{grid-column:1/-1;height:44px}.search input{font-size:16px}.search kbd{display:none}
+  .filter{min-width:0}.filter select{padding:0 28px 0 11px;text-overflow:ellipsis}.filter .ix{right:9px}
+  .tech{display:none}
+  .brandCell{width:auto}.rk{width:36px}.readiness{width:83px}.actions{width:23px}
+  td,th{padding:0 2px}td:first-child,th:first-child{padding-left:7px}
+  th{font-size:12px;height:38px}th:first-child{font-size:0}th:first-child:before{content:"#";font:13px var(--mono)}
+  th button{height:36px;gap:3px}
+  .rank{font-size:13px}.brandBtn{gap:10px}.brandBtn strong{font-size:15px;line-height:1.25}
+  .brandBtn small{display:none}.moreStatus{display:block;font-size:12.5px}.glyph{width:36px;height:36px;border-radius:9px}
+  .glyph svg{width:26px;height:26px}.score{font-size:18px;justify-content:flex-end;padding-right:4px}
+  .readiness{text-align:right}.readiness .dot{white-space:normal;display:block;font-size:12px}.readiness .dot:before{display:none}
+  .go{width:22px;height:46px}.go .ix{width:15px}.operate{justify-content:center}
+  td{height:68px}.foot{align-items:start;flex-direction:column;padding-bottom:32px}
+  #sandbox{height:calc(100dvh - 102px)}
+  .sheetHead{min-height:56px;padding:0 14px 0 20px}.sheetHead .closeBtn{width:34px}
+  .sheetHead .closeBtn:last-child{margin-left:0}
+  .sheetBody{padding:21px 20px 28px}.detailBrand{gap:13px}.detailBrand h2{font-size:25px}
+  .detailBrand .glyph{width:48px;height:48px}.detailBrand .glyph svg{width:34px;height:34px}
+  #detailSummary{margin-top:16px;padding-bottom:15px}.huge{font-size:49px}.scale{font-size:18px}
+  #facts .dot,#facts .caption{font-size:13px}
+  .sectionHead{margin:19px 0 5px}.dimLine{padding:10px 0}.dimLine summary{font-size:14px;gap:7px}
+  .dimLine .rail{width:22%;height:5px}.dimLine summary strong{font-size:13px;width:58px}
+  .reference{padding:10px 13px 12px;margin:14px 0}
+  .reference h3{font-size:15px!important}
+  .observedLine{font-size:13px}
+  .sheetFoot{flex-wrap:wrap}.checks{font-size:13px}
+  #method{max-width:calc(100% - 24px);padding:18px}#method h2{font-size:21px}
+}
+@media(max-width:365px){
+  .wrap{width:calc(100% - 28px)}.logo{font-size:17px}.tabs{gap:14px}.tabs a{font-size:12px}
+  .tabs button{font-size:14px}.terminal code .ix{display:none}.terminal code{font-size:12px}
+  .filter select{padding-left:8px;font-size:13px}.sheetBody{padding-inline:15px}
+  .glyph{width:31px;height:31px}.brandBtn{gap:7px}.brandBtn strong{font-size:14px}.moreStatus{font-size:12px}
+  .dimLine .rail{width:18%}.dimLine summary>span:first-child{gap:1px}.rk{width:32px}.readiness{width:72px}
+  .dimLine summary{font-size:13px}.readiness .outof{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Index notes */
+.foot{color:var(--muted);padding:20px 0 44px;scroll-margin-top:22px}
+.foot:focus{outline:none}
+.foot>.spread{border-bottom:1px solid var(--line);padding-bottom:20px;flex-wrap:wrap}
+.legal{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:4%;margin-top:26px;font-size:14px;line-height:1.6}
+.legal h3{font-weight:610;line-height:1.4;font-size:16px;letter-spacing:-.015em;color:var(--ink);margin-bottom:9px}
+.legal p{max-width:58ch}
+.legal .textLink,.ownNotes .textLink{margin-top:9px;display:inline-flex;white-space:normal;overflow-wrap:anywhere;min-height:28px}
+.legal>div,.ownNotes,.ownWork,.ownGrid>div{min-width:0}
+/* No input is shared between the store workspace and the snapshot. */
+#ownStore{padding:55px 0 60px}
+.ownHead{margin-bottom:34px}
+.ownHead h1{font-size:clamp(38px,3.7vw,50px);margin:15px 0 13px}
+.ownHead .lede{max-width:48em}
+.ownGrid{display:grid;grid-template-columns:minmax(0,2.14fr) minmax(275px,.9fr);gap:7%;padding-top:30px;border-top:1px solid var(--line)}
+#ownForm label,#commands h3{display:block;font-size:16px;line-height:1.42;font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
+.entry{display:flex;gap:10px}
+.entry input{font-size:16px;border:1px solid #cbd3e1;border-radius:8px;padding:12px 14px;flex:1;min-height:49px}
+.entry input[aria-invalid=true]{border-color:#c1792d}
+.entry input::placeholder{color:#667183}
+.entry button{font-size:15px;flex:none;padding-inline:18px;gap:10px}
+#ownHelp{min-height:24px;margin-top:9px}
+#ownHelp.invalid{color:#954a15}
+#commands{border-top:1px solid var(--line);margin-top:27px;padding-top:25px}
+.targetLine{gap:12px;align-items:baseline;margin-bottom:26px}
+#ownName{font-size:22px;overflow-wrap:anywhere}
+.targetTag{color:var(--blue);font-size:13px;font-weight:570;line-height:1.5;padding:3px 8px;border-radius:5px;background:var(--tone);flex:none}
+#commands .terminal{margin-bottom:22px;padding:12px 13px 12px 16px;min-height:61px}
+#commands code{display:block;line-height:1.65}
+#commands .caption{line-height:1.55}
+.ownNotes{border-left:1px solid var(--line);padding-left:11%;align-self:start}
+.ownNotes h2{font-size:19px}
+.ownNotes p{font-size:15px;color:var(--muted);line-height:1.6;margin-top:10px}
+.ownNotes section+section{margin-top:25px;padding-top:26px;border-top:1px solid var(--line)}
+#facts{text-align:right;max-width:56%}
+#facts .dot:not(.yes):before{display:none}
+#focusHash{letter-spacing:-.015em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;row-gap:1px}
+#focusHash span{max-inline-size:32ch;letter-spacing:0;word-break:break-all;min-width:0}
+#demoCommand{text-wrap:balance}
+#focusPath,#facts .caption{overflow-wrap:anywhere}
+#ownStore #ownName{font-family:var(--mono);font-size:16px;font-weight:520;letter-spacing:-.02em}
+#commands code span{display:inline-block;max-width:100%;overflow-wrap:anywhere;vertical-align:top}
+#rules button{margin-top:4px}
+#q::-webkit-search-cancel-button{cursor:pointer}
+@media(max-width:940px){.search kbd{display:none}}
+#evidence strong,.checks span,.sheetHead>span{overflow-wrap:anywhere}
+#evidence strong{font-weight:570}
+#evidence .receipt:first-of-type{margin-top:8px}
+.demoLine{display:flex;gap:8px;align-items:center;margin-top:14px;border:1px solid var(--line);background:var(--surface);padding:9px 9px 9px 12px;border-radius:8px}
+.demoLine code{font:13px/1.55 var(--mono);letter-spacing:-.015em;overflow-wrap:anywhere;text-wrap:pretty}
+.demoLine code span{display:inline-block;max-width:100%}
+.demoLine .copy{min-width:36px;padding:0 8px}.demoLine .copy b{display:none}
+.aux .desktopLink{display:inline-flex}
+#status{width:172px}
+#platform{width:149px}
+@media(max-width:1150px){
+ .tabs{gap:22px}.aux{gap:18px}
+ .examples{padding-left:10px}.hero .terminal{gap:6px}
+ .search{width:206px}
+ .ownGrid{gap:5%}.ownNotes{padding-left:9%}
+}
+@media(max-width:1030px){.aux .desktopLink{display:none}}
+@media(min-width:800px) and (max-width:1030px){.top .wrap{gap:27px}}
+@media(max-width:940px){
+ .ownGrid{gap:4%;grid-template-columns:minmax(0,2fr) minmax(230px,1fr)}
+ .ownNotes{padding-left:8%}.entry button{padding-inline:14px}
+ .legal{gap:28px;grid-template-columns:1fr 1fr}
+ #status{width:157px}#platform{width:138px}.search{width:min(194px,21vw)}
+ .tabs{gap:16px}
+}
+@media(min-width:651px) and (max-width:940px){
+ .filter select{padding:0 26px 0 9px}.filter .ix{right:7px}
+}
+@media(min-width:651px) and (max-width:865px){
+ .top .wrap{gap:16px}.logo{font-size:17px;gap:7px}.logo svg{width:24px}
+ .tabs{gap:14px}.tabs button{font-size:14px}.aux{gap:6px}.languages button{min-width:32px}
+}
+@media(min-width:801px) and (max-width:865px){
+ .controls{flex-wrap:wrap;gap:14px}.tools{width:100%}.search{width:auto;flex:1}
+ #platform{width:157px}#status{width:177px}
+}
+@media(max-width:800px){
+ .search{width:auto}
+ .ownGrid{grid-template-columns:minmax(0,1fr);gap:30px}
+ .ownNotes{border-left:0;border-top:1px solid var(--line);padding:23px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8%}
+ .ownNotes section+section{margin:0;padding:0;border:0}
+ #ownStore{padding:32px 0 44px}.ownHead{margin-bottom:24px}
+ .ownGrid{padding-top:25px}
+}
+@media(max-width:650px){
+ .top .wrap{gap:0}.search{width:100%}.tabs{gap:26px}.tabs button{letter-spacing:-.012em}
+ #status,#platform{width:100%}
+ .previewNote .textLink{min-height:34px}
+ .previewNote{gap:1px 12px;font-size:13px;line-height:1.45}
+ .foot>.spread{gap:6px 16px;align-items:baseline}.foot>.spread>span{line-height:1.65}
+ .legal,.ownNotes{grid-template-columns:minmax(0,1fr);gap:20px}
+ .legal{margin-top:21px;font-size:14px}
+ .legal h3{margin-bottom:5px}
+ .entry{flex-direction:column}.entry button{min-height:46px}
+ .previewNote .textLink{min-height:32px}
+ .foot #indexNote{text-wrap:balance}
+ #commands{margin-top:21px;padding-top:20px}
+ #commands .terminal{padding:9px 10px 9px 12px;gap:8px;margin-bottom:19px}
+ .ownHead h1,:lang(zh) .ownHead h1{font-size:clamp(29px,8vw,38px);margin:12px 0}
+ #ownName{font-size:19px}
+ .targetLine{gap:9px;margin-bottom:19px}
+ .ownNotes{gap:18px}
+ .ownNotes section+section{padding-top:20px;border-top:1px solid var(--line)}
+ .ownNotes h2{font-size:18px}
+ .sheetFoot{font-size:13px}
+ .reference .copy{width:auto;min-width:0;height:36px;font-size:13px;padding:0 9px}
+ .reference .copy b{display:inline}
+ #facts .dot{font-size:13px;white-space:normal;justify-content:end}
+ .dot:before{flex:none}
+ .readiness .dot{overflow-wrap:anywhere}
+}
+@media(max-width:419px){
+ .tools{grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr)}
+ .tools .search{grid-area:1/1/2/3;width:calc(100% - 50px)}
+ .tools .export{grid-area:1/2;justify-self:end}
+}
+@media(max-width:390px){
+ .tabs{gap:0;justify-content:space-between}
+ .previewNote{gap:0 10px}
+}
+@media(max-width:365px){
+ .reference .copy .ix{display:none}
+ .aux .methods{width:29px}.languages button{min-width:31px}.aux{gap:4px}
+ .top .wrap{gap:0}.logo{gap:6px}.logo svg{width:24px}
+ .sheetFoot span{font-size:12px}
+ .sheetHead{padding-inline:13px}
+ #facts .dot:before,#detailSummary>div:first-child .dot:before{display:none}
+ .sheetHead>span{font-size:13px;line-height:1.25}
+}
+
+/* A sample order, followed by the dated observations. */
+.hero{display:grid;grid-template-columns:minmax(0,1.11fr) minmax(0,1fr);align-items:start;gap:5%;padding:44px 0 29px}
+.promise{align-self:center;min-width:0}
+#indexTitle{max-width:16ch;font-size:clamp(48px,4.65vw,66px);line-height:1.025;letter-spacing:-.055em;margin:0;text-wrap:balance;font-weight:650}
+:lang(zh) #indexTitle{font-size:clamp(40px,3.8vw,53px);letter-spacing:-.036em;line-height:1.18;max-width:none}
+.promise .lede{font-size:18px;line-height:1.5;max-width:53ch;margin:17px 0 23px;color:#525f73;text-wrap:pretty}
+.starters{gap:11px;flex-wrap:wrap}
+.starters button{min-height:47px;border-radius:9px;font-size:15px;letter-spacing:-.01em;font-weight:570;white-space:nowrap}
+#trySample{padding-inline:19px 15px;gap:15px;box-shadow:inset 0 1px #ffffff22,0 2px 3px #204ee81a}
+#trySample .ix{stroke-width:2}
+#useCsv{border:1px solid #ced6e3;padding:8px 16px;box-shadow:0 1px 2px #2736500a}
+#useCsv:hover{border-color:#aabbe1;background:#f6f9ff}
+#explore{padding-inline:10px;color:#33415a;gap:5px}
+#explore .ix{width:16px}
+#explore:hover{color:var(--blue)}
+#setupExamples{margin-top:10px;max-width:100%}
+#setupExamples summary{display:flex;align-items:center;gap:6px;width:fit-content;min-height:34px;font-size:14px;font-weight:500;color:var(--muted)}
+#setupExamples summary:hover{color:var(--blue)}
+#setupExamples summary .ix{width:16px}
+#setupExamples[open] summary .ix:first-child{transform:none}
+#setupExamples[open]{margin-bottom:13px}
+.examples{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:10px;padding:19px}
+.examples h3{font-size:16px;font-weight:605;margin-bottom:8px;letter-spacing:-.015em}
+.examples h3:not(:first-child){margin-top:19px}
+.examples .terminal{border:1px solid var(--line);background:#fff}
+.examples code{font-size:13px;line-height:1.55}
+.examples p{color:var(--muted);font-size:14px;margin:7px 0}
+.previewNote{border-top:1px solid var(--line);margin-top:16px;padding-top:6px}
+.previewNote .textLink{min-height:30px}
+.samplePrint{position:relative;isolation:isolate;border-radius:18px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(206px,1fr);align-items:center;
+ padding:29px 28px 29px 12px;overflow:hidden;background-color:#f0f5fd;background-image:radial-gradient(#bfcee690 .95px,transparent 1px);
+ background-size:14px 14px;background-position:6px 4px;border:1px solid #e0e8f6}
+.sampleArt{min-width:0;text-align:center;align-self:center}
+#heroArm{margin:0 -6% 2% -6%;position:relative;z-index:-1;aspect-ratio:450/284}
+#heroArm svg{width:100%}
+.artLabel{font-size:15px;color:#24334c;letter-spacing:-.02em;font-weight:630}
+.artLabel small{display:block;font:12px/1.5 var(--mono);color:#55657c;margin-top:3px}
+.samplePrint figcaption{background:white;position:relative;padding:21px 19px 20px;box-shadow:0 8px 24px #28497e12,0 1px 4px #4153790d;
+ border:1px solid #dbe3ee;border-radius:9px 9px 3px 3px}
+.samplePrint figcaption:after{content:'';position:absolute;height:8px;left:0;right:0;top:calc(100% - 1px);background:conic-gradient(from 315deg at 50% 100%,white 90deg,transparent 0) center top / 14px 7px repeat-x}
+.slipHead,.slipRow{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.slipHead{font-size:17px;font-weight:620;letter-spacing:-.025em;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.slipHead .ix{color:var(--blue);width:20px;height:20px}
+.slipRow{font-size:14px;line-height:1.5;color:#4f5b6e;margin:7px 0}
+.slipRow span:last-child{color:#293449;font:13px var(--mono)}
+#sampleDiscount{color:var(--green)}
+#sampleTotal{display:block;border-top:1px dashed #bfc9da;padding-top:12px;margin-top:14px;font:630 24px/1.25 var(--mono);letter-spacing:-.045em}
+.compactTerms,.mobileUcp{display:none}
+#observations{border-top:1px solid var(--line);scroll-margin-top:10px;padding-top:24px}
+.overview{gap:16px}
+.studyTitle{gap:14px;flex-wrap:wrap}
+.studyTitle h2{font-size:26px;font-weight:625;letter-spacing:-.035em}
+#editionDate{font:13px var(--mono);color:var(--muted);border-left:1px solid #c9d1df;padding-left:14px}
+#scopeNote i{font-style:normal}#scopeNote{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.45}
+#median{display:flex;gap:15px;text-align:right;align-items:center}
+#barInfo{font-size:16px;font-weight:600;letter-spacing:-.015em;display:block}
+#rankedCount{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+#barSet{display:flex;height:44px;gap:2px;align-items:end;flex:none}
+#barSet:empty{display:none}
+.chartBar{height:100%;width:5px;align-items:end;position:relative}
+.chartBar span{background:#829def;display:block;flex:1;height:var(--p);border-radius:1px 1px 0 0}
+.chartBar:hover span,.chartBar:focus-visible span{background:var(--active)}
+.controls{gap:14px;padding:21px 0 14px}
+.listTitle{gap:12px;font-size:14px;color:var(--muted)}#finding{max-width:46ch;text-wrap:pretty}#resetView{min-height:36px}
+.tied{font-size:12px;color:var(--dim);white-space:nowrap;font-weight:470;line-height:1.1;display:block;margin-top:1px}
+.dimLine summary small{display:block;font-size:12.5px;line-height:1.25;color:var(--muted);font-weight:460}
+.dimLine{padding:7px 0}
+.dimLine summary>span:first-child{justify-content:space-between;padding-right:6px}
+@media(max-width:1150px){
+ .hero{gap:3%;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);padding-top:36px}
+ .samplePrint{grid-template-columns:minmax(0,1fr) minmax(182px,1fr);padding:27px 17px 27px 6px}
+ .samplePrint figcaption{padding:17px 14px}
+ #sampleTotal{font-size:21px}.slipRow{font-size:13px}
+ .starters{gap:8px}.starters button{font-size:14px}
+ #trySample,#useCsv{padding-inline:12px;gap:7px}
+ #explore{padding-inline:4px}
+ .promise .lede{font-size:17px}
+ .top .wrap{gap:28px}.aux{gap:16px}
+}
+@media(max-width:1000px){
+ .hero{padding-top:28px;align-items:center}
+ .samplePrint{grid-template-columns:1fr;position:relative;padding:8px 15px 22px}
+ .sampleArt{display:flex;justify-content:center;align-items:center;gap:8px}
+ #heroArm{margin:0;width:48%}
+ .samplePrint figcaption{padding:12px 15px 10px}
+ .slipHead{font-size:16px;padding-bottom:8px;margin-bottom:6px}
+ .slipRow{margin:4px 0}.slipRow span:last-child{font-size:13px}
+ #sampleTotal{margin-top:9px;padding-top:9px;font-size:20px}
+ .promise .lede{margin:14px 0 18px}
+ .starters button{min-height:44px}
+ #explore{min-height:34px}
+ #indexTitle{font-size:clamp(38px,5.3vw,48px)}
+ :lang(zh) #indexTitle{font-size:clamp(30px,4vw,42px)}
+ #barSet{gap:1px;height:38px}.chartBar{width:3px}
+ .aux .methods>span{display:none}
+}
+@media(max-width:865px){
+ .listTitle:has(#total[hidden]){display:none}.listTitle{width:100%;justify-content:space-between}.studyTitle{gap:9px}
+ .studyTitle h2{font-size:23px}
+ #barSet{display:none}#median{flex:none}
+ #editionDate{font-size:12px;padding-left:9px}
+ .sampleArt{gap:0}#heroArm{width:45%}.artLabel small{font-size:11px}
+ #scopeNote{font-size:14px}.promise .lede{font-size:16px}
+ .controls{padding-top:16px;gap:10px}
+}
+@media(max-width:800px){
+ .mobileUcp{display:inline-block;font-size:12px;line-height:1.4;white-space:nowrap;color:#485d82;border-radius:4px;padding:0 4px;background:#edf2fa;margin-top:3px}
+ .tied{text-align:left}
+ .top .wrap{gap:10px}.aux .repo{font-size:13px;gap:1px}
+ .aux .repo .ix{width:13px}
+}
+@media(max-width:715px){
+ .repo .ix{display:none}
+ .aux .methods{display:none}
+ .artLabel small{display:none}
+}
+@media(max-width:650px){
+ .top .wrap{gap:0}
+ .aux .methods{display:flex}
+ .aux{gap:10px}
+ .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:11px 9px;align-items:center;padding:23px 0 15px}
+ .hero h1,.promise .lede,.samplePrint{grid-column:1/-1}
+ .promise .lede{padding-bottom:3px}
+ .hero .samplePrint{grid-row:4;order:0}
+ .hero #explore{grid-area:5/1;order:0;width:max-content;z-index:1;align-self:start}
+ .hero #setupExamples{grid-area:5/1/6/3;order:0;margin:0 0 0 auto;width:100%}
+ .hero .starters{display:contents}
+ .promise{display:contents}
+ #indexTitle{font-size:clamp(35px,9.5vw,45px);line-height:1.04;margin:0;max-width:17ch;letter-spacing:-.047em}
+ :lang(zh) #indexTitle{font-size:clamp(28px,7.5vw,37px)}
+ .promise .lede{margin:0;font-size:16px;line-height:1.46;text-wrap:pretty;max-width:none}
+ .samplePrint{order:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,1.7fr);align-items:center;gap:4px;border-radius:12px;padding:9px 10px 9px 5px}
+ #heroArm{width:100%;max-width:147px}
+ .samplePrint figcaption{background:none;box-shadow:none;border:0;padding:0 0 0 7px}
+ .samplePrint figcaption:after,.artLabel,.slipRow,.slipHead .ix{display:none}
+ .slipHead{margin:0;border:0;padding:0;font-size:13px;color:#465675;letter-spacing:0;font-weight:560}
+ #scopeNote i{display:none}#scopeNote span{display:block}
+ .compactTerms{display:block;font-size:14px;color:#263852;letter-spacing:-.02em}
+ #sampleTotal{font-size:21px;border:0;margin:4px 0 0;padding:0}
+ .starters button{font-size:15px}
+ #explore{grid-column:1;justify-content:flex-start;min-height:36px;padding-left:0;font-size:14px}
+ #setupExamples[open]{width:100%;margin-bottom:0}
+ #setupExamples summary{margin-left:auto;min-height:36px;font-size:13px}
+ #setupExamples summary .ix:first-child{display:none}
+ #setupExamples[open] .examples{padding:14px}
+ .overview{align-items:flex-start;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .study{display:contents}
+ .studyTitle{grid-column:1;gap:3px;display:grid}
+ .studyTitle h2{font-size:20px}
+ :lang(zh) .studyTitle h2{font-size:18px}
+ #editionDate{border:0;padding:0}#scopeNote{grid-row:2;grid-column:1/-1;margin:0;text-wrap:balance}
+ #observations{padding-top:17px}
+ #barInfo{font-size:15px}#rankedCount{font-size:12.5px}
+ #median{display:block;align-self:center}
+ .controls{padding:12px 0}.tied{text-align:right;padding-right:4px}
+ .moreStatus{display:inline-block;margin:0 4px 0 0}
+ .dimLine{padding:6px 0}
+ .dimLine summary small{font-size:12px}
+}
+@media(max-width:415px){
+ .aux{gap:7px}.aux .methods{width:30px}
+ .starters button{font-size:14px}.compactTerms{font-size:13px}
+ #setupExamples summary{gap:2px}
+}
+@media(max-width:380px){
+ .aux .methods{display:none}
+ #trySample,#useCsv{padding-inline:8px;gap:4px}
+ .samplePrint{grid-template-columns:minmax(0,1fr) minmax(191px,1.9fr);padding:7px 6px}
+ #explore{font-size:13px;gap:3px}
+ #explore .ix{width:13px}
+ #setupExamples summary{font-size:12.5px}
+ .promise .lede{font-size:15px}
+ #scopeNote{font-size:13.5px}
+ .studyTitle h2{font-size:19px}
+ :lang(zh) .studyTitle h2{font-size:16px}
+ .hero{gap:9px 6px;padding-bottom:12px}
+ .aux .repo{font-size:12px}
+ .mobileUcp{font-size:11.5px}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo flex">
+    <svg viewBox="0 0 34 34" aria-hidden="true">
+      <path d="M2 24 12 4h9L11 24z" fill="#204ee8"/><path d="M14 24 22 8l10 20h-9l-2-4z" fill="#152258"/>
+      <path d="M2 27h17l2 4H0z" fill="#204ee8"/>
+    </svg>Agent Storefront
+  </div>
+  <nav class="tabs flex" aria-label="Studio">
+    <button id="showIndex" aria-pressed="true" aria-controls="index" data-t="indexTab"></button>
+    <button id="showSandbox" aria-pressed="false" aria-controls="sandbox" data-t="sandboxTab"></button>
+    <button id="showOwn" aria-pressed="false" aria-controls="ownStore" data-t="ownTab"></button>
+  </nav>
+  <div class="aux flex">
+    <button class="methods" id="showMethod" aria-label="Methodology"><i data-i="info"></i><span data-t="method"></span></button>
+    <a class="desktopLink" id="noticeLink" href="#notice" data-t="noticeNav"></a>
+    <a class="repo" href="https://github.com/roamloop/agent-storefront" target="_blank" rel="noopener noreferrer">GitHub<i data-i="external"></i></a>
+    <div class="languages flex"><button id="en" lang="en" aria-pressed="true">EN</button><button id="zh" lang="zh" aria-pressed="false">中文</button></div>
+  </div>
+</div></header>
+<main id="index" class="wrap">
+  <section class="hero" aria-labelledby="indexTitle">
+    <div class="promise">
+      <h1 id="indexTitle" data-t="title"></h1>
+      <p class="lede" id="lede" data-t="lede"></p>
+      <div class="starters flex">
+        <button class="primary" id="trySample"><span data-t="trySample"></span><i data-i="right"></i></button>
+        <button id="useCsv"><i data-i="upload"></i><span data-t="useCsv"></span></button>
+        <button id="explore" class="textLink"><span data-t="explore"></span><i data-i="arrowDown"></i></button>
+      </div>
+      <details id="setupExamples">
+        <summary><i data-i="terminal"></i><span data-t="showCommands"></span><i data-i="down"></i></summary>
+        <div class="examples">
+          <h3 data-t="offline"></h3>
+          <div class="terminal">
+            <code id="exportCommand">agent-storefront export-ui --source demo --out demo.html</code>
+            <button class="copy" id="copyExport"></button>
+          </div>
+          <p data-t="openDemo"></p>
+          <h3 data-t="localMcp"></h3>
+          <div class="terminal">
+            <code id="demoCommand">uvx agent-storefront mcp --source demo</code>
+            <button id="copyDemo" class="copy"></button>
+          </div>
+          <p data-t="promptDemo"></p>
+          <h3 data-t="liveMcp"></h3>
+          <div class="terminal">
+            <code id="example">uvx agent-storefront mount https://your-store.example.com</code>
+            <button id="copyMain" class="copy"></button>
+          </div>
+          <p data-t="promptLive"></p>
+          <div class="previewNote"><p data-t="placeholder"></p>
+            <button id="toOwn" class="textLink"><span data-t="ownLink"></span><i data-i="right"></i></button>
+          </div>
+        </div>
+      </details>
+    </div>
+    <figure class="samplePrint">
+      <div class="sampleArt">
+        <div id="heroArm" aria-hidden="true"></div>
+        <div class="artLabel"><span data-t="kit"></span><small>KRS-SO101-12V-EU</small></div>
+      </div>
+      <figcaption>
+        <div class="slipHead"><span data-t="testReceipt"></span><i data-i="receipt"></i></div>
+        <div class="slipRow"><span data-t="lineProduct"></span><span id="sampleItems"></span></div>
+        <div class="slipRow"><span data-t="lineDelivery"></span><span id="sampleShipping"></span></div>
+        <div class="slipRow"><span>AGENT10</span><span id="sampleDiscount"></span></div>
+        <div class="slipRow"><span data-t="lineTax"></span><span id="sampleTax"></span></div>
+        <div class="compactTerms" data-t="compactTerms"></div>
+        <strong id="sampleTotal"></strong>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="observations" aria-labelledby="leaderTitle">
+    <div class="spread overview">
+      <div class="study">
+        <div class="studyTitle flex"><h2 id="leaderTitle" data-t="leaders"></h2><time id="editionDate"></time></div>
+        <p id="scopeNote"></p>
+      </div>
+      <div id="median">
+        <div><strong id="barInfo"></strong><span id="rankedCount"></span></div>
+        <div id="barSet"></div>
+      </div>
+    </div>
+    <div class="spread controls">
+      <div class="listTitle flex"><span id="finding"></span><span id="total" role="status" hidden></span><button id="resetView" class="textLink" hidden data-t="reset"></button></div>
+      <div class="tools">
+        <label class="search"><i data-i="search"></i><input type="search" id="q" autocomplete="off" spellcheck="false" maxlength="260"><kbd>/</kbd></label>
+        <label class="filter"><select id="platform"></select><i data-i="down"></i></label>
+        <label class="filter"><select id="status"></select><i data-i="down"></i></label>
+        <div class="export">
+          <button class="iconBtn" id="download" aria-expanded="false" aria-controls="formats"><i data-i="download"></i></button>
+          <div id="formats" hidden>
+            <button id="saveJson"><i data-i="download"></i> JSON</button>
+            <button id="saveCsv"><i data-i="download"></i> CSV</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <table id="board" aria-labelledby="leaderTitle">
+      <thead><tr>
+        <th class="rk" data-t="rank"></th>
+        <th class="brandCell"><button id="sortBrand"><span data-t="brand"></span><i data-i="sort"></i></button></th>
+        <th class="tech" data-t="platform"></th>
+        <th class="proto" data-t="ucp"></th>
+        <th class="readiness" aria-sort="descending"><button id="sortScore"><span data-t="score"></span><i data-i="arrowDown"></i></button></th>
+        <th class="actions" aria-label="Details"></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="noResults" hidden><h2 data-t="none"></h2><p data-t="tryAgain"></p><button id="clearFilters" class="primary" data-t="reset"></button></div>
+  </section>
+  <footer class="foot" id="notice" tabindex="-1">
+    <div class="spread"><span id="indexNote"></span><button class="textLink" id="secondMethod" data-t="method"></button></div>
+    <div class="legal">
+      <div><h3 data-t="independent"></h3><p data-t="ownership"></p></div>
+      <div><h3 data-t="snapshotNote"></h3><p data-t="reading"></p></div>
+      <div><h3 data-t="corrections"></h3><p data-t="request"></p><a href="mailto:yorukagari@proton.me" class="textLink">yorukagari@proton.me</a></div>
+    </div>
+  </footer>
+</main>
+<iframe id="sandbox" hidden title="CSV sandbox"></iframe>
+<main id="ownStore" class="wrap" hidden aria-labelledby="ownHeading">
+  <header class="ownHead">
+    <div class="overline flex"><span class="edition flex"><i data-i="terminal"></i><span data-t="build"></span></span></div>
+    <h1 id="ownHeading" data-t="ownHeading"></h1>
+    <p class="lede" data-t="ownIntro"></p>
+  </header>
+  <div class="ownGrid">
+    <div class="ownWork">
+      <form id="ownForm" novalidate>
+        <label for="address" data-t="address"></label>
+        <div class="entry">
+          <input id="address" type="url" placeholder="https://your-store.example.com" maxlength="1024" spellcheck="false" autocapitalize="none" autocomplete="off" aria-describedby="ownHelp">
+          <button class="primary" id="generate" type="submit"><span data-t="generate"></span><i data-i="right"></i></button>
+        </div>
+        <p class="caption" id="ownHelp" role="status"></p>
+      </form>
+      <section id="commands" aria-labelledby="ownName">
+        <div class="flex targetLine"><span class="targetTag" id="targetTag"></span><h2 id="ownName"></h2></div>
+        <h3 data-t="mount"></h3>
+        <div class="terminal"><code id="ownMount"></code><button class="copy" id="copyOwn"></button></div>
+        <h3 data-t="deploy"></h3>
+        <div class="terminal"><code id="ownAudit"></code><button class="copy" id="copyOwnPatch"></button></div>
+        <p class="caption" data-t="preview"></p>
+      </section>
+    </div>
+    <aside class="ownNotes">
+      <section><h2 data-t="practice"></h2><p data-t="practiceNote"></p>
+        <div class="demoLine"><code id="ownDemo">uvx <span>agent-storefront</span> <span>mcp --source demo</span></code><button class="copy" id="copyOwnDemo"></button></div>
+        <button class="textLink" id="tryCSV"><span data-t="openCSV"></span><i data-i="right"></i></button></section>
+      <section id="setup"><h2 data-t="setup"></h2><p data-t="pilot"></p>
+        <a href="mailto:yorukagari@proton.me?subject=Optional%20fixed-fee%20pilot%20for%20my%20own%20store" class="textLink">yorukagari@proton.me<i data-i="external"></i></a></section>
+    </aside>
+  </div>
+</main>
+<dialog id="sheet" aria-labelledby="brandName">
+  <div class="sheetHead spread">
+    <span id="rankText"></span>
+    <div class="flex"><button id="prev" class="closeBtn"><i data-i="left"></i></button><button id="next" class="closeBtn"><i data-i="right"></i></button><button id="closeSheet" class="closeBtn"><i data-i="close"></i></button></div>
+  </div>
+  <div class="sheetBody">
+    <div class="detailBrand" id="identity"></div>
+    <div id="detailSummary"></div>
+    <p id="summaryNote" hidden></p>
+    <div class="sectionHead spread"><h3 data-t="breakdown"></h3><button id="how" class="textLink" data-t="how"></button></div>
+    <div id="dimensions"></div>
+    <section class="reference" aria-labelledby="referenceLabel">
+      <div class="spread"><h3 data-t="reference" id="referenceLabel"></h3><button class="copy" id="copyReference"></button></div>
+      <div class="observedLine"><span id="focusPath"></span><span id="focusCode"></span></div>
+      <code id="focusHash"></code>
+    </section>
+    <details id="receipts"><summary class="spread"><span data-t="receipts"></span><i data-i="down"></i></summary><div id="evidence"></div></details>
+    <div class="sheetFoot spread"><time id="checked"></time><span id="observationCount"></span></div>
+  </div>
+</dialog>
+<dialog id="method" aria-labelledby="methodTitle">
+  <div class="spread"><h2 data-t="scoring" id="methodTitle"></h2><button id="closeMethod" class="closeBtn"><i data-i="close"></i></button></div>
+  <div id="rules"></div>
+</dialog>
+<dialog id="manual"><div class="spread"><h3 data-t="manual"></h3><button id="closeManual" class="closeBtn"><i data-i="close"></i></button></div><textarea id="copyText" readonly></textarea></dialog>
+<div id="announce" role="status" aria-live="polite"></div>
+<script id="snapshot" type="application/json">__INDEX__</script>
+<script id="sandboxData" type="application/json">__SANDBOX__</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const index = JSON.parse(el('snapshot').textContent);
+const all = index.brands;
+const stats = index.summary;
+const ranked = all.filter(b => b.rank !== null);
+const svgPaths = {
+  upload:'M4 15v5h16v-5M12 15V4M7 9l5-5 5 5',
+  receipt:'M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 10h6m-6 4h4',
+  close:'M5 5l14 14M19 5 5 19',left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',down:'m5 9 7 7 7-7',
+  arrowDown:'M12 4v16m-6-6 6 6 6-6',arrowUp:'M12 20V4m-6 6 6-6 6 6',sort:'M8 20V4L4 8m12-4v16l4-4',
+  external:'M6 18 18 6M7 6h11v11',info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.2',
+  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+  terminal:'m4 6 6 6-6 6m9 0h7',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+  download:'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',check:'m4 12 5 5L20 6',
+  copy:'M9 8h10q2 0 2 2v9q0 2-2 2H9q-2 0-2-2v-9q0-2 2-2ZM4 15H3V5a2 2 0 0 1 2-2h10v1',
+  Shopify:'M5 7h14l2 14H3L5 7Zm4 3V6a3 3 0 0 1 6 0v4',
+  WooCommerce:'M2 4h3l3 12h11l3-9H6m4 13h.1m8 0h.1',
+  schema:'m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18',Unknown:'M4 12h16'
+};
+function icon(name) {
+  return '<svg class="ix" aria-hidden="true" viewBox="0 0 24 24"><path d="'+svgPaths[name]+'"/></svg>';
+}
+document.querySelectorAll('[data-i]').forEach(i=>{i.outerHTML=icon(i.dataset.i)});
+function esc(raw) {
+  return String(raw).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+// Small category illustrations, drawn locally. No merchant logos or product assets.
+const glyphs = {
+  travel:['#e6edff','#2447a4','#9db7ff','M8 9h16q2 0 2 3v14H6V12q0-3 2-3Z','M13 9V4h6v5M10 13v9m6-9v9m6-9v9M10 26v2m12-2v2'],
+  beauty:['#faeee8','#883f29','#edb99d','M11 8h10v3q3 1 3 5v11H8V16q0-4 3-5Z','M12 8V4h8v4m-9 9h10m-9 4h7'],
+  top:['#e8e9ed','#30394e','#a4abbb','M12 5q4 5 8 0l8 4-3 7-4-2v13H11V14l-4 2-3-7Z','M10 6q6 9 12 0M11 24h10'],
+  pan:['#f9e9df','#9f4621','#f89565','M5 15h19q-1 10-8 10h-3q-7 0-8-10Z','M5 15h20l4-5M7 12q7-7 15 0Zm6-4h4'],
+  shorts:['#e4f3eb','#226149','#7acba9','M7 6h18l2 19H17l-1-7-2 7H5Z','M7 10h18m-9-1-3 4m3-4 3 4M8 22h5m6 0h5'],
+  lip:['#f9e7ed','#8b3455','#e688aa','M10 15h12v13H10Zm2-3V7l8-4v9Z','M12 15v-3h8v3m-10 4h12m-8 2v4'],
+  coffee:['#f1ebe5','#643b28','#c9a686','M5 10h17v7q0 8-8 8h-1q-8 0-8-8Z','M22 12h3q6 4-4 8M10 7V4m6 3V4M5 27h19'],
+  shoe:['#eeeafc','#553f93','#b3a7ef','M4 14 9 9l5 5 11 4q3 1 3 6H4Z','M4 21h23M11 16l3-3m1 5 3-3'],
+  bottle:['#def3f5','#1c606b','#85c7d0','M12 7h8v4l3 4v12H9V15l3-4Z','M12 4h8v3h-8zM9 16h14M12 20h7'],
+  box:['#edf0f3','#45546a','#aabace','M4 11 16 5l12 6v13l-12 5-12-5Z','m4 11 12 6 12-6m-12 6v12M10 8l12 6v4'],
+  bed:['#e5edf7','#45617d','#9eb9d7','M4 14h24v10H4Z','M6 14V8h20v6m-17 0v-3h5v3m4 0v-3h5v3M4 21h24M7 24v3m18-3v3'],
+  book:['#f6eddb','#75542b','#dfbd79','M6 5h20v21H6Z','M10 6v20m4-16h8m-8 4h6m-6 7h8'],
+  food:['#f9f0da','#865a19','#e2af53','M8 10h16l1 17H7Z','M10 10V6h12v4M7 15h18M8 23h16m-11-4h6'],
+  device:['#e4ecf8','#283d64','#96b7ed','M10 4h12q2 0 2 2v20q0 2-2 2H10q-2 0-2-2V6q0-2 2-2Z','M9 8h14m-9 16h4m-1-13-4 5h6l-4 5']
+};
+const kinds = {
+  travel:['Away','Bellroy','Peak Design'],
+  beauty:['Olaplex','Frank Body','Supergoop!','Aesop','Grüum'],
+  top:['Alo Yoga','Kith','SKIMS','Vuori','Reformation','Gymshark','Uniqlo','Patagonia','Bombas'],
+  pan:['Caraway','Ooni','Our Place'],shorts:['Chubbies'],lip:['ColourPop','Kylie Cosmetics','Glossier','Rare Beauty','Fenty Beauty'],
+  coffee:['Death Wish Coffee','Chamberlain Coffee'],shoe:['Rothy’s','Allbirds'],bottle:['Stanley 1913','YETI','Hydro Flask'],
+  bed:['Casper','Brooklinen'],book:['Kinfolk','Drawn & Quarterly'],
+  food:['Huel','Van Leeuwen','Vegemite','Nutribullet','Wild Souls','Form Nutrition'],
+  device:['Nothing','Anker','OnePlus']
+};
+function art(b) {
+  const [wash,stroke,paint,shape,lines] = glyphs[Object.keys(kinds).find(k=>kinds[k].includes(b.brand))||'box'];
+  return `<span class="glyph" style="--wash:${wash};--stroke:${stroke}" aria-hidden="true">
+    <svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+    <path d="${shape}" fill="${paint}"/><path d="${lines}" fill="none"/></svg></span>`;
+}
+const words = {
+  indexTab:['Overview','概览'],sandboxTab:['CSV sandbox','CSV 试算'],ownTab:['Your store','我的店铺'],
+  method:['Methodology','评分方法'],noticeNav:['Index notices','榜单说明'],
+  title:['See which SKU your agent picks.','AI 会选中哪个 SKU？'],
+  lede:['Open a CSV, choose a variant and get an itemized test receipt on this device. Or explore 50 dated store observations.','导入 CSV，选好规格，就能在本机生成一张有明细的模拟收据。也可以查看 50 家店铺的公开接口记录。'],
+  trySample:['Try a sample order','试算示例订单'],useCsv:['Use my CSV','导入 CSV'],explore:['Explore 50 stores','查看 50 家店铺'],
+  showCommands:['Show setup commands','查看运行命令'],offline:['Offline demo · installed v1','离线演示 · 已安装 v1'],
+  openDemo:['Open demo.html. Select EU/UK, quantity 2, Express and 10% off for USD 518.92.','打开 demo.html，选择欧英规、2 件、加急、九折，应付 518.92 美元。'],
+  localMcp:['8 local MCP tools','8 个本地 MCP 工具'],liveMcp:['6 mounted MCP tools','6 个店铺 MCP 工具'],
+  promptDemo:['Ask your MCP client to search EU/UK with store_search_catalog and quote two with Express and AGENT10.','在 MCP 客户端用 store_search_catalog 搜索 EU/UK，试算两件，选加急并使用 AGENT10。'],
+  promptLive:['Replace the URL with your authorized store. Ask your MCP client to find a SKU with store_search and check returns with store_ask_policy.','请替换为自营或获授权的店铺网址。在 MCP 客户端用 store_search 找 SKU，用 store_ask_policy 查询退货政策。'],
+  copyExport:['Copy export command','复制导出命令'],
+  kit:['SO-101 arm kit','SO-101 机械臂套件'],testReceipt:['Test receipt','模拟收据'],
+  lineProduct:['EU/UK plug × 2','欧英规 × 2'],lineDelivery:['Express','加急配送'],lineTax:['Tax · 8.25%','模拟税 · 8.25%'],
+  compactTerms:['EU/UK × 2 · Express · 10% off','欧英规 × 2 · 加急 · 九折'],
+  leaders:['Store observations','50 家店铺的公开接口观察'],
+  search:['Brand or domain','搜索品牌或域名'],platform:['Platform','平台'],allPlatforms:['All platforms','全部平台'],
+  access:['Sample status','观测状态'],allStatuses:['All statuses','全部状态'],rank:['Rank','排名'],brand:['Brand','品牌'],
+  ucp:['UCP profile','UCP 声明'],score:['Score','得分'],download:['Export filtered results','导出筛选结果'],
+  measured:['Ranked','已排名'],restricted:['restricted','访问受限'],'rate-limited':['rate-limited','请求限流'],
+  'challenge response':['challenge response','验证响应'],unknown:['Incomplete','观测不全'],
+  'robots-unconfirmed':['rules unclear','规则未确认'],unavailable:['unavailable','未完成'],
+  'robots-restricted':['robots rule','爬虫规则'],partial:['Partial','部分观测'],redirect:['redirect','重定向'],
+  detected:['Detected','已发现'],unobserved:['Unobserved','未观测'],timeout:['Timeout','超时'],
+  'other-content':['Other content','其他内容'],disallowed:['Skipped by rule','依规则跳过'],
+  'crawl-delay':['Deferred','已推迟'],Unknown:['Unconfirmed','平台未确认'],http_error:['HTTP response','HTTP 响应'],
+  checkout:['Link generated','已生成链接'],hasUcp:['UCP detected','已发现 UCP'],
+  none:['No matching brands','没有找到品牌'],tryAgain:['Try a shorter name or change a filter.','试试更短的关键词，或更改筛选条件。'],
+  reset:['Clear filters','清空筛选'],copy:['Copy','复制'],copied:['Copied','已复制'],manual:['Select and copy','选中并复制'],
+  details:['View scorecard','查看评分明细'],prior:['Previous brand','上一个品牌'],next:['Next brand','下一个品牌'],
+  close:['Close','关闭'],breakdown:['Score breakdown','分项得分'],how:['How it works','评分说明'],
+  scoring:['How scoring works','评分方法'],receipts:['HTTP receipts','HTTP 请求记录'],
+  intro:['Six dimensions add up to 100. Equal scores share a rank. Only signals observed during this snapshot earn points.','六个维度共 100 分，分数相同的品牌并列。只为当次实测确认的信号计分。'],
+  caveat:['Each status describes one public endpoint at the time shown. A 404 at /.well-known/ucp describes only that path. The same site may publish other interfaces. Regional results can vary. Samples with interrupted or inconclusive reads remain unranked.','每条状态只反映当时对相应公开端点的读取结果。/.well-known/ucp 返回 404 仅说明该路径当时的响应。店铺可能还提供其他接口，结果也因地区而异。观测中断或信息不足时不排名。'],
+  placeholder:['These uvx commands require v1 on PyPI. For a local v1 installation, omit uvx. Both MCP servers wait for a client.','uvx 命令需等 v1 在 PyPI 发布。已在本机安装 v1 时请去掉 uvx。两个 MCP 服务都会等待客户端连接。'],
+  ownLink:['Run locally','本机运行'],copyCmd:['Copy example command','复制示例命令'],copyDemo:['Copy local demo command','复制本地演示命令'],
+  reference:['Snapshot reference','快照引用'],copyReference:['Copy JSON','复制 JSON'],
+  earlier:['Earlier sample','此前观测'],noDigest:['No complete response body','未取得完整响应正文'],
+  limited:['No rank was assigned. A dash indicates that this sample did not confirm the signal.','本次未排名。短横线表示在该次观测中未确认这项信息。'],
+  refusal:['The sample ended at this response. Earlier observations are retained. No rank was assigned.','观测在此次响应后结束。保留此前的记录，不参与排名。'],
+  evidence:['Each hash identifies a complete response body. The index stores no response text.','每个 SHA-256 对应一份完整响应。榜单不存储响应正文。'],
+  noRank:['Unranked','未排名'],checkoutYes:['Link constructed locally','已在本地生成链接'],product_page:['Product page','商品页'],
+  home:['Storefront','店铺首页'],median:['Median','中位数'],protocol:['Protocol discovery','协议发现'],
+  catalog:['Catalog fidelity','商品数据'],robots:['AI bot access','AI 爬虫访问'],schema:['Structured data','结构化数据'],policy:['Policies & FAQs','政策与问答'],handoff:['Checkout handoff','结账链接'],
+  independent:['Independent observation','独立观测'],
+  ownership:['This project is not affiliated with, sponsored by, or endorsed by any listed merchant or platform. Company names, product names and trademarks belong to their respective owners and are used solely for nominative factual identification.','本项目与所列商家及平台无关联，未接受其赞助，也未获其背书。公司名称、产品名称及商标均归各自权利人所有，仅用于指明观测对象。'],
+  snapshotNote:['One UTC snapshot','单次 UTC 快照'],
+  reading:['HTTP statuses reflect a single UTC snapshot of rate-limited, read-only requests to public endpoints. User-Agent: AgentStorefront/1.0. No checkout or payment actions were performed.','HTTP 状态仅反映本次 UTC 快照中的公开端点响应。观测限速、只读，使用 User-Agent: AgentStorefront/1.0。未执行任何结账或付款操作。'],
+  corrections:['Corrections & opt-out','更正与退出'],
+  request:['Merchants may request a re-check, a correction or removal from this snapshot.','商家可申请复核、更正或从本次快照中移除记录。'],
+  build:['v1.0 · Your store','v1.0 · 我的店铺'],ownHeading:['Prepare commands','准备店铺命令'],
+  ownIntro:['Use a store you run or have permission to connect. This page works offline.','仅用于自营或获授权的店铺。此页面在本地生成命令，不会访问店铺。'],
+  address:['Store URL','店铺网址'],generate:['Create commands','生成命令'],
+  ownHelp:['Use HTTPS. Query parameters and fragments are removed.','请使用 HTTPS 网址。查询参数和片段会自动移除。'],
+  invalid:['Enter a public HTTPS store or product URL without login details, cart or account paths.','请输入可公开访问的 HTTPS 店铺或商品网址，勿包含登录信息、购物车或账户路径。'],
+  sample:['Example','示例'],entered:['Your input','已输入'],mount:['Connect to MCP','接入 MCP'],deploy:['Prepare discovery files','生成发现文件'],
+  preview:['These uvx examples require v1 on PyPI. With v1 installed locally, omit uvx. Review the generated files before deploying.','uvx 示例需等 v1 在 PyPI 发布。本机已安装 v1 时，请去掉 uvx。部署前请检查生成的文件。'],
+  copyOwn:['Copy MCP command','复制 MCP 命令'],copyOwnPatch:['Copy discovery command','复制配置命令'],
+  practice:['Run locally','在本机运行'],
+  practiceNote:['Run the MCP demo or open a CSV in your browser. Both use local data.','可运行 MCP 演示，也可在浏览器打开 CSV 试算。两种方式均使用本地数据。'],
+  openCSV:['Open CSV sandbox','打开 CSV 试算'],
+  setup:['Optional setup help','可选配置服务'],
+  pilot:['If you’d like help connecting your own store, ask about an optional fixed-fee pilot.','需要帮忙接入自己的店铺？可咨询固定费用试点。']
+};
+
+const explanations = {
+  protocol:['UCP shopping service 10, ACP services 5, MCP tools or transport 7, readable llms.txt 3.','UCP 购物服务 10 分，ACP 服务 5 分，MCP 工具或传输声明 7 分，可读的 llms.txt 3 分。'],
+  catalog:['Identifiable products earn 5. Variant IDs, prices, ISO currencies, stock and SKUs each earn up to 4 based on coverage, rounded down.','可识别商品计 5 分。规格 ID、价格、ISO 币种、库存和 SKU 各占 4 分，按样本覆盖率向下取整。'],
+  robots:['Five points per bot allowed on the homepage and sampled catalog path, evaluated locally from robots.txt.','基于 robots.txt 在本机解析。每允许一种爬虫同时访问首页和抽样目录路径计 5 分。'],
+  schema:['JSON-LD product or group 5, priced offer 4, return policy 3, shipping details 3.','JSON-LD 商品或商品组 5 分，含币种报价 4 分，退货政策、配送信息各 3 分。'],
+  policy:['A declared question tool or structured FAQ earns 10. Structured return or shipping facts alone earn 5.','有问答工具声明或结构化问答计 10 分。仅有结构化退货或配送信息计 5 分。'],
+  handoff:['Ten for a link built from a priced, in-stock variant. No link was opened.','按有价格、币种且在售的规格生成链接计 10 分。链接未被打开。']
+};
+const evidenceTypes={
+  protocol:['Declared','接口声明'],catalog:['Observed','实测'],robots:['Observed rules','规则实测'],
+  schema:['Observed','实测'],policy:['Declared or observed','声明或实测'],handoff:['Constructed','本地构建']
+};
+const checkLabels = {
+  ucp:['UCP service','UCP 服务'],acp:['ACP services','ACP 服务'],mcp:['MCP transport or tools','MCP 传输或工具'],llms:['llms.txt','llms.txt'],
+  product:['Product identity','可识别商品'],variant_id:['Variant ID','规格 ID'],price:['Price','价格'],currency:['ISO currency','ISO 币种'],
+  in_stock:['Availability','库存状态'],sku:['SKU','SKU'],offer:['Priced offer','含价报价'],returns:['Returns','退货政策'],
+  shipping:['Shipping','配送信息'],policy_query_or_faq:['Question tool or FAQ','问答工具或 FAQ'],policy_detail:['Machine-readable policies','机器可读政策'],
+  permalink:['Local link construction','本地生成链接']
+};
+const endpoints = {
+  robots:'/robots.txt',ucp:'/.well-known/ucp',acp:'/.well-known/acp.json',mcp_index:'/.well-known/mcp.json',
+  llms:'/llms.txt',policy_mcp:'/api/mcp',ucp_mcp:'/api/ucp/mcp',products_json:'/products.json',
+  woo:'/wp-json/wc/store/v1/products',woo_variations:'WooCommerce · variants',
+  'graphql_2026-01':'/api/2026-01/graphql.json','graphql_2025-10':'/api/2025-10/graphql.json'
+};
+let zh = location.hash === '#zh';
+let shown = [],current = null,sortKey = 'score',ascending = false,view = 'index';
+const t = key=>words[key]?.[zh?1:0] ?? key;
+const loc = (en,cn)=>zh?cn:en;
+const labels = (key,name)=>{el(key).title=name;el(key).setAttribute('aria-label',name)};
+const date = (v,full=false) => {
+  const d = new Date(v);
+  const base = d.toLocaleDateString(zh?'zh-CN':'en-GB',{timeZone:'UTC',day:'2-digit',month:zh?'numeric':'short',year:'numeric'});
+  return full?base+' · '+v.slice(11,19)+' UTC':base;
+};
+const sampleDomain='your-store.example.com';
+// This workspace has no access to index selections. Only the URL entered here is used.
+function readStore(value){
+  if(/[\x00-\x1f\x7f]/.test(value))return null;
+  const raw=value.trim();
+  if(!/^https:\/\//i.test(raw)||raw.length>1024)return null;
+  const input=raw.slice(8).split(/[?#]/,1)[0],parts=input.split('/');
+  const host=parts.shift().toLowerCase().replace(/:443$/,'');
+  if(host.length>253||!/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(host)||
+      /\.(local|internal|localhost|lan|home|arpa)$/.test(host)||input.includes('//'))return null;
+  // Inspect each original segment before a URL parser can collapse dot segments.
+  const encoded=[];
+  for(const segment of parts){
+    if(!/^[\p{L}\p{N}\p{M}._%~+-]*$/u.test(segment))return null;
+    let path;
+    try{path=decodeURIComponent(segment)}catch{return null}
+    if(/[\x00-\x1f\x7f\\/?#]|%[0-9a-f]{2}/i.test(path)||/^\.\.?$/.test(path)||
+      /^(?:cart|carts|buy|checkouts?|account|my-account|orders?|admin|login|logout|add-to-cart|remove-item|register|unsubscribe|wp-admin|wp-login\.php)(?:[;.]|$)/i.test(path))return null;
+    encoded.push(encodeURIComponent(path).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase()).replace(/%2B/g,'+'));
+  }
+  if(encoded.join('/').length>1499)return null;
+  return [host,...encoded].join('/').replace(/\/$/,'');
+}
+let ownValue=sampleDomain;
+function ownCommands(){
+  const invalid=el('address').getAttribute('aria-invalid')==='true';
+  el('ownHelp').textContent=t(invalid?'invalid':'ownHelp');
+  el('ownHelp').classList.toggle('invalid',invalid);
+  el('commands').hidden=!ownValue;
+  el('ownName').textContent=ownValue?.split('/')[0]||'';
+  el('targetTag').textContent=t(ownValue===sampleDomain?'sample':'entered');
+  el('ownMount').textContent=ownValue?'uvx agent-storefront mount https://'+ownValue:'';
+  el('ownAudit').replaceChildren();
+  if(ownValue){
+    const flags=document.createElement('span');
+    flags.textContent='--generate-ucp --out storefront-patch';
+    el('ownAudit').append('uvx agent-storefront audit https://'+ownValue+' ',flags);
+  }
+  for(const key of ['copyOwn','copyOwnPatch'])copyLabel(el(key),t(key));
+}
+el('address').oninput=()=>{
+  clearToast();
+  el('address').setAttribute('aria-invalid','false');
+  ownValue=el('address').value ? null : sampleDomain;
+  ownCommands();
+};
+el('ownForm').onsubmit=e=>{
+  e.preventDefault();
+  const input=el('address');
+  ownValue=readStore(input.value);
+  input.setAttribute('aria-invalid',String(!ownValue));
+  if(ownValue)input.value='https://'+ownValue;
+  ownCommands();
+  if(!ownValue)input.focus();
+  else el('copyOwn').focus({preventScroll:true});
+};
+const stopped = b=>['restricted','rate-limited','challenge response'].includes(b.status);
+const sys = b=>b.platform==='Unknown'?t('Unknown'):b.platform;
+const isTied=b=>!!b.rank&&ranked.filter(x=>x.score===b.score).length>1;
+function desc(b){
+  if(b.rank!==null)return t('measured');
+  if(b.status_http_code!=null)return 'HTTP '+b.status_http_code+' ('+t(b.status)+')';
+  if(b.receipts[b.status_endpoint]?.outcome==='timeout')return t('timeout')+' ('+t('unavailable')+')';
+  return t(b.status);
+}
+const tag = (label,kind='',detail='')=>'<span class="dot '+kind+'"'+(detail?' title="'+esc(detail)+'"':'')+'><span>'+esc(label).replace(/HTTP (\d{3})/g,'<b class="responseCode">HTTP $1</b>')+'</span></span>';
+function ucpValue(b,short=false){
+  const status=b.ucp_status, code=b.ucp_http_code;
+  if(!code)return t(status);
+  if(status==='HTTP '+code+' at /.well-known/ucp')return short?'HTTP '+code:status;
+  if(status==='detected')return short?t('detected'):'HTTP '+code+' ('+t(status)+')';
+  return 'HTTP '+code+' ('+t(status)+')';
+}
+const ucp = b=>tag(ucpValue(b,true),b.ucp_status==='detected'?'yes':(stopped(b)&&b.status_endpoint==='ucp'?'hold':''),ucpValue(b));
+const rail = percent=>`<span class="rail" aria-hidden="true"><i style="--w:${percent}%"></i></span>`;
+const hits = (n,max)=>`<strong>${n}<span> / ${max}</span></strong>`;
+const totals = key=>Object.values(index.scoring[key]).reduce((a,b)=>a+b,0);
+const commandTimers = new WeakMap();
+let toastTimer;
+function clearToast(){
+  clearTimeout(toastTimer);
+  el('announce').textContent='';
+}
+function copyLabel(btn,label) {
+  clearTimeout(commandTimers.get(btn));
+  btn.classList.remove('good');
+  btn.innerHTML=icon('copy')+'<b>'+t(btn.id==='copyReference'?'copyReference':'copy')+'</b>';
+  btn.title=label;
+  btn.setAttribute('aria-label',label);
+}
+async function copyText(value,button) {
+  if(!value||button.closest('[hidden]'))return;
+  let ok=false;
+  try {await navigator.clipboard.writeText(value);ok=true}catch{}
+  if(!ok) {
+    const input=document.createElement('textarea');
+    input.value=value;
+    input.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    (button.closest('dialog')||document.body).append(input);
+    input.focus();input.select();
+    try{ok=document.execCommand('copy')}catch{}
+    input.remove();button.focus({preventScroll:true});
+  }
+  if(!ok) {
+    el('copyText').value=value;el('manual').showModal();el('copyText').select();return;
+  }
+  clearTimeout(commandTimers.get(button));
+  button.classList.add('good');
+  button.innerHTML=icon('check')+'<b>'+t('copied')+'</b>';
+  button.setAttribute('aria-label',t('copied'));
+  commandTimers.set(button,setTimeout(()=>copyLabel(button,button.title),1700));
+  if(!el('sheet').open) {
+    el('announce').textContent=button.id==='copyMain'?loc('Copied · Replace the example URL','已复制 · 请替换示例网址'):
+      ['copyDemo','copyOwnDemo'].includes(button.id)?loc('Demo command copied','已复制演示命令'):loc('Command copied','已复制命令');
+    clearTimeout(toastTimer);toastTimer=setTimeout(()=>el('announce').textContent='',1700);
+  }
+}
+
+function options(id,choices) {
+  const node=el(id),old=node.value;
+  node.replaceChildren(...choices.map(([value,label])=>new Option(label,value)));
+  if(choices.some(([k])=>k===old))node.value=old;
+}
+function drawChart() {
+  const cohort=shown.filter(b=>b.score!==null).sort((a,b)=>b.score-a.score);
+  const n=cohort.length;
+  const median=n?(cohort[Math.floor(n/2)].score+cohort[Math.floor((n-1)/2)].score)/2:'—';
+  const reset=()=>{
+    el('barInfo').textContent=t('median')+' '+median;
+    el('rankedCount').textContent=loc(n+' ranked in view','当前上榜 '+n+' 家');
+  };
+  el('barSet').replaceChildren();
+  cohort.forEach((b,i)=>{
+    const button=document.createElement('button');
+    button.className='chartBar';button.tabIndex=i===0?0:-1;
+    button.setAttribute('aria-label',b.brand+' · '+b.score+'/100');
+    button.style.setProperty('--p',b.score+'%');button.append(document.createElement('span'));
+    button.onmouseenter=button.onfocus=()=>{el('barInfo').textContent=b.brand+'  '+b.score+'/100'};
+    button.onmouseleave=button.onblur=reset;
+    button.onkeydown=e=>{
+      if(['ArrowLeft','ArrowRight'].includes(e.key)){
+        e.preventDefault();
+        const target=e.key==='ArrowRight'?button.nextElementSibling:button.previousElementSibling;
+        if(target){button.tabIndex=-1;target.tabIndex=0;target.focus()}
+      }
+    };
+    button.onclick=()=>openBrand(b,cohort);
+    el('barSet').append(button);
+  });
+  reset();
+}
+const ordinals=new Intl.PluralRules('en',{type:'ordinal'});
+function row(b){
+  const tr=document.createElement('tr');
+  tr.dataset.domain=b.domain;
+  tr.dataset.status=b.status;
+  const score=b.score===null?tag(desc(b),stopped(b)?'hold':''):`<span class="score">${rail(b.score)}${b.score}<span class="outof">/100</span></span>`;
+  const system=b.platform==='Schema.org'||b.platform==='Open Graph'?'schema':b.platform;
+  const tie=isTied(b)?loc('Tied '+b.rank+({one:'st',two:'nd',few:'rd'}[ordinals.select(b.rank)]||'th'),'并列第 '+b.rank+' 名'):'';
+  const mobileStatus='UCP '+(b.ucp_http_code??'—');
+  tr.innerHTML=`
+    <td class="rk"><span class="rank" title="${tie}" aria-label="${tie||b.rank||'—'}">${b.rank??'—'}</span></td>
+    <td class="brandCell"><button class="brandBtn" aria-label="${esc(t('details')+' · '+b.brand)}" aria-haspopup="dialog">
+      ${art(b)}<span><strong>${esc(b.brand)}</strong><small>${esc(b.domain)}</small><span class="moreStatus">${esc(sys(b))}</span><span class="mobileUcp" title="${esc(ucpValue(b))}">${mobileStatus}</span></span>
+    </button></td>
+    <td class="tech"><span class="system flex">${icon(system in svgPaths?system:'schema')}${esc(sys(b))}</span></td>
+    <td class="proto">${ucp(b)}</td>
+    <td class="readiness">${score}${tie&&b.rank===1?'<small class="tied">'+tie+'</small>':''}</td>
+    <td class="actions"><div class="operate flex">
+      <span class="go flex" aria-hidden="true">${icon('right')}</span>
+    </div></td>`;
+  tr.onclick=()=>{tr.querySelector('.brandBtn').focus({preventScroll:true});openBrand(b,shown)};
+  return tr;
+}
+const fold = s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f’']/g,'');
+function list(){
+  const q=fold(el('q').value.trim().replace(/^https?:\/\//i,'').split(/[/?#]/)[0].replace(/^www\./i,''));
+  const platform=el('platform').value, mode=el('status').value;
+  const conditions={
+    '':()=>true,measured:b=>!!b.rank,unknown:b=>!b.rank&&!stopped(b),
+    restricted:b=>b.status==='restricted'&&b.status_http_code===403,
+    'rate-limited':b=>b.status==='rate-limited'&&b.status_http_code===429,
+    'challenge response':b=>b.status==='challenge response',
+    checkout:b=>b.dimensions.handoff>0,hasUcp:b=>b.ucp_status==='detected',
+    ucp404:b=>b.ucp_http_code===404,ucp410:b=>b.ucp_http_code===410,
+    ucpOther:b=>b.ucp_status==='unobserved'
+  };
+  shown=all.filter(b=>(!q||fold(b.brand+' '+b.domain).includes(q))&&(!platform||platform===b.platform)&&conditions[mode](b));
+  shown.sort((a,b)=>{
+    if(sortKey==='brand')return (ascending?1:-1)*a.brand.localeCompare(b.brand,'en');
+    if((a.score===null)!==(b.score===null))return a.score===null?1:-1;
+    return (ascending?1:-1)*(a.score-b.score)||a.brand.localeCompare(b.brand,'en');
+  });
+  closeFormats();
+  drawChart();
+  el('rows').replaceChildren(...shown.map(row));
+  el('noResults').hidden=!!shown.length;
+  el('download').disabled=!shown.length;
+  const filtered=!!(q||mode||platform);
+  el('finding').hidden=filtered;
+  el('total').hidden=el('resetView').hidden=!filtered;
+  el('total').textContent=loc(shown.length+' of '+all.length+' stores', '显示 '+shown.length+' / '+all.length+' 家');
+  for(const field of ['platform','status'])el(field).classList.toggle('filtered',!!el(field).value);
+  for(const key of ['brand','score']){
+    const btn=el(key==='brand'?'sortBrand':'sortScore'),active=sortKey===key;
+    btn.innerHTML=esc(t(key))+icon(active?(ascending?'arrowUp':'arrowDown'):'sort');
+    if(active)btn.parentElement.setAttribute('aria-sort',ascending?'ascending':'descending');
+    else btn.parentElement.removeAttribute('aria-sort');
+    btn.title=loc('Sort by ','排序 · ')+t(key);
+  }
+}
+function sortBy(key){
+  ascending=sortKey===key?!ascending:key==='brand';
+  sortKey=key;list();
+}
+let panelSet=[];
+function openBrand(b,group) {
+  clearToast();
+  current=b;
+  if(group)panelSet=group;
+  const pos=panelSet.indexOf(b);
+  const ranked=b.rank!==null;
+  el('prev').disabled=pos<=0;el('next').disabled=pos>=panelSet.length-1;
+  el('rankText').textContent=ranked?loc((isTied(b)?'Tied for rank ':'Rank ')+b.rank+' of '+stats.ranked,(isTied(b)?'并列第 ':'第 ')+b.rank+' 名 · 共 '+stats.ranked+' 家上榜'):t('noRank');
+  el('identity').innerHTML=art(b)+`<div><h2 id="brandName">${esc(b.brand)}</h2><p>${esc(b.domain)} · ${esc(sys(b))}</p></div>`;
+  const total=ranked?`<span class="huge">${b.score}</span><span class="scale">/ 100</span>`:tag(desc(b),stopped(b)?'hold':'');
+  const focus=b.status_endpoint||'ucp';
+  const observed=b.receipts[focus];
+  const profile=ucpValue(b);
+  el('detailSummary').innerHTML=`<div>${total}</div><div id="facts" class="flex">
+      ${tag('UCP · '+ucpValue(b,true),b.ucp_status==='detected'?'yes':'',profile)}
+      <span class="caption">${esc(b.dimensions.handoff?t('checkoutYes'):b.status_endpoint?endpoints[focus]||t(focus):b.receipts.product_page?t('product_page'):t('home'))}</span></div>`;
+  el('summaryNote').hidden=ranked;
+  el('summaryNote').textContent=t(stopped(b)?'refusal':'limited');
+  el('dimensions').innerHTML=Object.entries(index.scoring).map(([key,weights])=>{
+    const n=b.dimensions[key],max=totals(key);
+    const label=n?evidenceTypes[key][zh?1:0]
+      :!ranked?loc('Unscored','未计分')
+      :key==='handoff'?loc('No link built','未生成链接'):loc('No matching signal','未观测到对应信号');
+    const entries=Object.entries(weights).map(([name,points])=>{
+      const label=checkLabels[name]?.[zh?1:0]??name;
+      const v=b.checks[key][name];
+      return `<div class="spread"><span>${esc(label)}</span><span>${!ranked&&!v?'—':v} / ${points}</span></div>`;
+    }).join('');
+    return `<details class="dimLine" data-dimension="${esc(key)}"><summary><span><span>${esc(t(key))}<small>${label}</small></span>${icon('down')}</span>${rail(n/max*100)}
+      ${hits(!ranked&&!n?'—':n,max)}</summary><div class="checks">${entries}</div></details>`;
+  }).join('');
+  const endpoint=endpoints[focus]||t(focus);
+  el('focusPath').textContent=endpoint;
+  el('focusCode').textContent=observed?.http_status!=null?'HTTP '+observed.http_status:t(observed?.outcome||'unobserved');
+  el('focusHash').innerHTML=observed?.sha256?'SHA-256 <span>'+esc(observed.sha256)+'</span>':esc(t('noDigest'));
+  copyLabel(el('copyReference'),t('copyReference'));
+  el('checked').textContent=date(b.observed_utc,true);
+  el('checked').dateTime=b.observed_utc;
+  el('receipts').open=false;
+  let body=`<p class="caption">${t('evidence')}</p>`;
+  let samples=0;
+  for(let part=b;part;part=part.prior){
+    samples++;
+    if(part!==b)body+=`<h4 class="history">${t('earlier')} · ${esc(part.domain)}</h4>`;
+    body+=Object.entries(part.receipts).map(([name,r])=>{
+      const title=endpoints[name]||t(name);
+      const code=r.http_status===null?'':'HTTP '+r.http_status;
+      const label=['ok','http_error',code].includes(r.outcome)?'':t(r.outcome);
+      const status=[code,label].filter(Boolean).join(' · ');
+      return `<div class="receipt"><div class="spread"><strong>${esc(title)}</strong><span>${esc(status)}</span></div>
+        <small>${esc(r.utc)}</small><code>${esc(r.sha256??'—')}</code></div>`;
+    }).join('');
+  }
+  el('observationCount').textContent=loc(samples+' observation'+(samples===1?'':'s'),samples+' 次观测');
+  el('evidence').innerHTML=body;
+  if(!el('sheet').open)el('sheet').showModal();
+  el('sheet').scrollTop=0;
+  el('closeSheet').focus({preventScroll:true});
+}
+function change(n) {
+  const next=panelSet[panelSet.indexOf(current)+n];if(next)openBrand(next);
+}
+function methodology(){
+  const finding=loc(`${stats.ucp_unranked} of ${stats.ucp_detected} detected UCP profiles belonged to unranked samples.`,
+    `检测到 UCP 声明的 ${stats.ucp_detected} 家店铺中，有 ${stats.ucp_unranked} 家未参与排名。`);
+  el('rules').innerHTML='<p>'+finding+' '+t('intro')+'</p><dl>'+Object.keys(index.scoring).map(k=>
+    `<dt class="spread">${t(k)}<strong>${totals(k)}</strong></dt><dd>${explanations[k][zh?1:0]}</dd>`).join('')+
+    '</dl><p>'+t('caveat')+'</p>';
+  const notice=document.createElement('button');
+  notice.className='textLink';notice.id='readNotice';notice.textContent=t('noticeNav');
+  notice.onclick=()=>{el('method').close();if(el('sheet').open)el('sheet').close();el('notice').focus();el('notice').scrollIntoView()};
+  el('rules').append(notice);
+  el('method').showModal();
+}
+function closeFormats(){
+  el('formats').hidden=true;
+  el('download').setAttribute('aria-expanded','false');
+}
+function showFormats(){
+  if(!el('formats').hidden){closeFormats();return}
+  el('formats').hidden=false;
+  el('download').setAttribute('aria-expanded','true');
+  el('saveJson').focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.export'))closeFormats()});
+document.addEventListener('focusin',e=>{if(!e.target.closest('.export'))closeFormats()});
+function csvCell(value){
+  const literal=String(value??'');
+  return /[",\n\r]/.test(literal)?'"'+literal.replaceAll('"','""')+'"':literal;
+}
+function download(type){
+  if(!shown.length)return;
+  const report={...index,brands:shown};
+  // A selection preserves source ranks and UTC receipts. The full-cohort summary no longer applies.
+  if(shown.length!==all.length)delete report.summary;
+  const csv=type==='csv';
+  const columns=index.csv_fields;
+  const body=csv?[columns.join(','),...shown.map(b=>columns.map(key=>csvCell(key in b?b[key]:b.dimensions[key])).join(','))].join('\n')+'\n':
+    JSON.stringify(report,null,2)+'\n';
+  const data=new Blob([body],{type:csv?'text/csv;charset=utf-8':'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(data);a.download='agent-storefront-'+index.last_observation_utc.slice(0,10)+'.'+type;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  closeFormats();el('download').focus({preventScroll:true});
+}
+
+const quote=__TOTALS__;
+for(const [name,field] of Object.entries({sampleItems:'subtotal',sampleShipping:'shipping',sampleDiscount:'discount',sampleTax:'tax',sampleTotal:'total'})){
+  const prefix=field==='total'?'USD ':field==='discount'?'−$':'$';
+  el(name).textContent=prefix+(quote[field+'_cents']/100).toFixed(2);
+}
+const sandbox=el('sandbox');
+let pending=null;
+sandbox.onload=()=>{
+  const art=sandbox.contentDocument.querySelector('#artist svg')?.cloneNode(true);
+  if(!art)return;
+  art.setAttribute('viewBox','78 -2 450 284');
+  el('heroArm').replaceChildren(art);
+  if(view==='sandbox')syncSandbox();
+};
+sandbox.srcdoc=JSON.parse(el('sandboxData').textContent);
+function syncSandbox(){
+  const doc=el('sandbox').contentDocument;
+  if(typeof sandbox.contentWindow?.setLanguage!=='function')return;
+  sandbox.contentWindow.setLanguage(zh?'zh':'en');
+  if(pending==='sample')sandbox.contentWindow.openSample();
+  if(pending==='resume'||pending==='import')sandbox.contentWindow.resumeCsv();
+  if(pending==='import'&&!doc.getElementById('importer').open)doc.getElementById('open').click();
+  pending=null;
+}
+function switchPage(nextView){
+  clearToast();
+  closeFormats();
+  view=nextView;
+  for(const [id,name] of [['showIndex','index'],['showSandbox','sandbox'],['showOwn','ownStore']]){
+    el(id).setAttribute('aria-pressed',String(name===view));
+    el(name).hidden=name!==view;
+  }
+  el('noticeLink').hidden=view!=='index';
+  el('showMethod').hidden=view!=='index';
+  if(view==='sandbox')syncSandbox();
+  window.scrollTo(0,0);
+  document.title=t({index:'title',sandbox:'sandboxTab',ownStore:'ownTab'}[view])+' · Agent Storefront';
+}
+function language(isZh) {
+  zh=isZh;document.documentElement.lang=zh?'zh-CN':'en';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  el('zh').setAttribute('aria-pressed',zh);el('en').setAttribute('aria-pressed',!zh);
+  el('q').placeholder=t('search');
+  for(const [id,key] of Object.entries({q:'search',platform:'platform',status:'access',download:'download',showMethod:'method',
+    prev:'prior',next:'next',closeSheet:'close',closeMethod:'close',closeManual:'close',sandbox:'sandboxTab'}))labels(id,t(key));
+  el('editionDate').textContent=date(index.last_observation_utc)+' UTC';
+  el('editionDate').dateTime=index.last_observation_utc;
+  el('scopeNote').innerHTML=loc(
+    `<span>${stats.brands} selected stores · ${stats.ranked} ranked</span><i> · </i><span>${stats.direct_links} links built · ${stats.links_opened} opened</span>`,
+    `<span>选取 ${stats.brands} 家店铺 · ${stats.ranked} 家上榜</span><i> · </i><span>生成 ${stats.direct_links} 条结账链接 · 打开 ${stats.links_opened} 条</span>`);
+  el('finding').textContent=loc(`${stats.ucp_unranked} of ${stats.ucp_detected} detected UCP profiles were on unranked stores.`,
+    `检测到 UCP 声明的 ${stats.ucp_detected} 家店铺中，有 ${stats.ucp_unranked} 家未参与排名。`);
+  const n403=all.filter(b=>b.status_http_code===403).length;
+  const n429=all.filter(b=>b.status_http_code===429).length;
+  const remaining=all.filter(b=>!b.rank&&!stopped(b)).length;
+  el('indexNote').textContent=[
+    loc(ranked.length+' ranked',ranked.length+' 家上榜'),
+    'HTTP 403 × '+n403, 'HTTP 429 × '+n429,
+    ...(stats.statuses['challenge response']?[t('challenge response')+' × '+stats.statuses['challenge response']]:[]),
+    loc(remaining+' incomplete',remaining+' 家观测不全')
+  ].join('  ·  ');
+  copyLabel(el('copyMain'),t('copyCmd'));
+  copyLabel(el('copyDemo'),t('copyDemo'));
+  copyLabel(el('copyExport'),t('copyExport'));
+  copyLabel(el('copyOwnDemo'),t('copyDemo'));
+  ownCommands();
+  options('platform',[['',t('allPlatforms')],...[...new Set(all.map(b=>b.platform))].map(k=>[k,t(k)])]);
+  options('status',[
+    ['',t('allStatuses')],['measured',t('measured')],
+    ['restricted',loc('403 · Restricted','403 · 访问受限')],['rate-limited',loc('429 · Rate-limited','429 · 请求限流')],
+    ...(stats.statuses['challenge response']?[['challenge response',t('challenge response')]]:[]),
+    ['unknown',t('unknown')],['checkout',t('checkout')],['hasUcp',t('hasUcp')],
+    ...[404,410].filter(code=>all.some(b=>b.ucp_http_code===code)).map(code=>['ucp'+code,'UCP · HTTP '+code]),
+    ['ucpOther',loc('UCP unobserved','UCP 未观测')]
+  ]);
+  list();
+  if(current&&el('sheet').open)openBrand(current);
+  switchPage(view);
+}
+function filterStores(){
+  list();
+  if(innerWidth>640)return;
+  const first=el('rows').firstElementChild||el('noResults');
+  if(first.getBoundingClientRect().bottom>innerHeight){
+    el('observations').scrollIntoView({block:'start'});
+  }
+}
+el('q').oninput=filterStores;el('platform').onchange=filterStores;el('status').onchange=filterStores;
+el('resetView').onclick=el('clearFilters').onclick=()=>{el('q').value=el('platform').value=el('status').value='';list();el('q').focus()};
+el('sortBrand').onclick=()=>sortBy('brand');el('sortScore').onclick=()=>sortBy('score');
+el('download').onclick=showFormats;
+el('saveJson').onclick=()=>download('json');
+el('saveCsv').onclick=()=>download('csv');
+for(const [id,field] of [['copyExport','exportCommand'],['copyMain','example'],['copyDemo','demoCommand'],['copyOwnDemo','ownDemo'],['copyOwn','ownMount'],['copyOwnPatch','ownAudit']]){
+  el(id).onclick=()=>copyText(el(field).textContent,el(id));
+}
+el('copyReference').onclick=()=>{
+  if(el('sheet').open&&current)copyText(JSON.stringify(current,null,2),el('copyReference'));
+};
+el('en').onclick=()=>language(false);el('zh').onclick=()=>language(true);
+el('showIndex').onclick=()=>switchPage('index');
+function launch(action){
+  pending=action;
+  switchPage('sandbox');
+}
+el('trySample').onclick=()=>launch('sample');
+el('useCsv').onclick=()=>launch('import');
+el('showSandbox').onclick=el('tryCSV').onclick=()=>launch('resume');
+el('explore').onclick=()=>{
+  el('observations').scrollIntoView({block:'start'});
+  el('q').focus({preventScroll:true});
+};
+el('showOwn').onclick=el('toOwn').onclick=()=>{switchPage('ownStore');el('address').focus({preventScroll:true})};
+el('showMethod').onclick=el('secondMethod').onclick=el('how').onclick=methodology;
+
+el('prev').onclick=()=>change(-1);el('next').onclick=()=>change(1);
+for(const name of ['sheet','method','manual']) {
+  const dlg=el(name);
+  el('close'+name[0].toUpperCase()+name.slice(1)).onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{
+    if(e.target!==dlg)return;
+    const r=dlg.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();
+  });
+}
+document.addEventListener('keydown',e=>{
+  if(view!=='index'||e.altKey||e.ctrlKey||e.metaKey||el('method').open||el('manual').open)return;
+  if(e.key==='Escape'&&!el('formats').hidden){closeFormats();el('download').focus();return}
+  if(el('sheet').open){
+    if(e.key==='ArrowLeft')change(-1);
+    if(e.key==='ArrowRight')change(1);
+  }else if(e.key==='/'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){
+    e.preventDefault();el('q').focus();
+  }else if(e.key==='Enter'&&e.target===el('q')&&shown.length){
+    if(e.isComposing)return;
+    e.preventDefault();
+    openBrand(shown[0],shown);
+  }
+});
+language(zh);
+</script>
+</body>
+</html>

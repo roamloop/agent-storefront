@@ -1,0 +1,144 @@
+{
+  "domain": "www.nutribullet.com",
+  "started_utc": "2027-01-01T03:48:10Z",
+  "observed_utc": "2027-01-01T03:49:02Z",
+  "platform": "WooCommerce",
+  "catalog_adapter": "woo_store_api",
+  "status": "measured",
+  "ucp_status": "HTTP 404 at /.well-known/ucp",
+  "score": 50,
+  "confirmed_points": 50,
+  "dimensions": {
+    "protocol": 0,
+    "catalog": 25,
+    "robots": 15,
+    "schema": 0,
+    "policy": 0,
+    "handoff": 10
+  },
+  "checks": {
+    "protocol": {
+      "ucp": 0,
+      "acp": 0,
+      "mcp": 0,
+      "llms": 0
+    },
+    "catalog": {
+      "product": 5,
+      "variant_id": 4,
+      "price": 4,
+      "currency": 4,
+      "in_stock": 4,
+      "sku": 4
+    },
+    "robots": {
+      "OAI-SearchBot": 5,
+      "ClaudeBot": 5,
+      "PerplexityBot": 5
+    },
+    "schema": {
+      "product": 0,
+      "offer": 0,
+      "returns": 0,
+      "shipping": 0
+    },
+    "policy": {
+      "policy_query_or_faq": 0,
+      "policy_detail": 0
+    },
+    "handoff": {
+      "permalink": 10
+    }
+  },
+  "receipts": {
+    "robots": {
+      "http_status": 200,
+      "outcome": "ok",
+      "utc": "2027-01-01T03:48:12Z",
+      "sha256": "d537c9dbf7255ece0563537b652215b570862a171685e231107786fdd0a10880"
+    },
+    "ucp": {
+      "http_status": 404,
+      "outcome": "HTTP 404",
+      "utc": "2027-01-01T03:48:17Z",
+      "sha256": "39552a25bf31cb12fbc64e89628493d62d9850dd35e5843cab761dd108cd4cc2"
+    },
+    "graphql_2026-01": {
+      "http_status": 404,
+      "outcome": "HTTP 404",
+      "utc": "2027-01-01T03:48:22Z",
+      "sha256": "8099014937530ce285aa83ed3f2f323d9dd69379259ef53b94aa273b0dfdfbfa"
+    },
+    "graphql_2025-10": {
+      "http_status": 404,
+      "outcome": "HTTP 404",
+      "utc": "2027-01-01T03:48:26Z",
+      "sha256": "db12727c2fb39c6e49c37c0da29eaaff8ca1b7e62d0efe08418fd1266b76741c"
+    },
+    "policy_mcp": {
+      "http_status": 404,
+      "outcome": "HTTP 404",
+      "utc": "2027-01-01T03:48:31Z",
+      "sha256": "85be8abaac3e47492f74e05408254ef2039bc9ae6f3977f7b9f5570a387d6772"
+    },
+    "products_json": {
+      "http_status": 404,
+      "outcome": "HTTP 404",
+      "utc": "2027-01-01T03:48:35Z",
+      "sha256": "824de61783d786f4256aa15a91d79a7e19cd886b6ce7bfbe00ca3badaf9bdd9f"
+    },
+    "woo": {
+      "http_status": 200,
+      "outcome": "ok",
+      "utc": "2027-01-01T03:48:40Z",
+      "sha256": "9fee265028af6b0512eaa7624120b22ced4c8c8e20159f9621cd15368e94f1fc"
+    },
+    "woo_variations": {
+      "http_status": 200,
+      "outcome": "ok",
+      "utc": "2027-01-01T03:48:46Z",
+      "sha256": "f818ecd5d6b9047e554eac57db1bfa9b9690aed5bf6a54a8c246e19a41d5c56d"
+    },
+    "home": {
+      "http_status": 200,
+      "outcome": "ok",
+      "utc": "2027-01-01T03:48:49Z",
+      "sha256": "dd1a4dd26ee39e548b40498d27acbd01ddb94d3a265b6edeeba1b3e8d95ceafd"
+    },
+    "acp": {
+      "http_status": 404,
+      "outcome": "HTTP 404",
+      "utc": "2027-01-01T03:48:53Z",
+      "sha256": "764edff69ff3208f655872895e3d69ce66f2192b1856213e261ad5d8df6d0389"
+    },
+    "mcp_index": {
+      "http_status": 404,
+      "outcome": "HTTP 404",
+      "utc": "2027-01-01T03:48:57Z",
+      "sha256": "404d0f53add8cae6788ac9af4f6e881ebd6c62256f91c383c04350ecca994bbc"
+    },
+    "llms": {
+      "http_status": 404,
+      "outcome": "HTTP 404",
+      "utc": "2027-01-01T03:49:02Z",
+      "sha256": "f18180c667d1e53754153b2ee7e7f43e8d072ea046e007a57391198f78cd9322"
+    }
+  },
+  "patch": {
+    "files": [
+      ".well-known/ucp",
+      ".well-known/acp.json",
+      "llms.txt",
+      "jsonld-snippet.html",
+      "robots-ai-commerce.txt",
+      "catalog_service.py",
+      "DEPLOY.md"
+    ],
+    "ucp": "catalog_service",
+    "acp": "no_services",
+    "llms": "new"
+  },
+  "ucp_http_code": 404,
+  "status_endpoint": null,
+  "status_http_code": null
+}

@@ -1,0 +1,1282 @@
+{
+  "file": "studio-v1.html",
+  "sha256": "b3e43e7dceceb8163dea0d26a54b1bc02693552ade812aa891ef29b844e712be",
+  "runs": [
+    {
+      "viewport": [
+        1440,
+        940
+      ],
+      "views": {
+        "index": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "brand-detail": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "receipts": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "method": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh-detail": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "notices": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "allbirds-access": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "restricted": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "empty": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-measured": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-restricted": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-rate-limited": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-unknown": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-checkout": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-hasUcp": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-ucp404": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-ucpOther": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "search": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "ucp-path": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "setup-commands": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-example": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-invalid": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-product": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "your-store": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "your-store-zh": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "sandbox-tab": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-order": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-us": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-unavailable": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-receipt": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-importer": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-unknown": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-sold-out": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-input": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-receipt": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-export": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh-csv": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "exact-sku": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "sold-out": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        },
+        "back-at-index": {
+          "width": 1440,
+          "overflow": 0,
+          "issues": []
+        }
+      },
+      "clipboard_checks": [
+        "#copyReference",
+        "#copyReference",
+        "#copyExport",
+        "#copyDemo",
+        "#copyMain",
+        "#copyOwnDemo",
+        "#copyOwn",
+        "#copyOwnPatch"
+      ],
+      "screenshots": {
+        "desktop-index-1440.png": "87a7b3460206ba7ae89ec39228209b9bd692caf0f2c734a08c86aff0d518b3f8",
+        "desktop-brand-detail-1440.png": "230ac3a1fd96046295e73c248921fe4591e38f0bd7ac32aa613e2f2e95b91837",
+        "desktop-zh-1440.png": "96306463221bda30b93f1ca239855d31c54bb7765eca2068bffc07e239c90e82",
+        "desktop-notices-1440.png": "68a670925d46005f6064c59eb5a1fac3ac4a627e22d5afab037319d28d08d07c",
+        "desktop-allbirds-access-1440.png": "9d877c5c13a05b9116f25334945e4b4feec6c0d29cd6e289744649e43851f2b0",
+        "desktop-restricted-1440.png": "9fdaa527d149cf7cc8890246fb8bf21bef62b2e1f251c085994f9deeb12912be",
+        "desktop-search-1440.png": "9479fd93f9a90b781029dff2adba536c043ce0aaba59f7e95091b82e862d63a4",
+        "desktop-ucp-path-1440.png": "40a15e32a5dde6b0334b771355cc96106483c085f50660a9d03a09d44f5bd5c7",
+        "desktop-your-store-1440.png": "8116948b718b4cfab827d8825828d2e16a38db107bb4feee8170060e0d2de721",
+        "desktop-your-store-zh-1440.png": "7ebfdd6194d4e2d4b1477f61bce8769ce68da0a7d5f041d8da13552e3a665797",
+        "desktop-sandbox-tab-1440.png": "6f96836d3e1f45e871c389d19efc8c0ef89dadf4b580c5e9c0e061def9f94f53",
+        "desktop-sample-order-1440.png": "b72b1cf68c7be32f59b4e9955ee2694416ffa8839de07a79f546800bb7b6a29b",
+        "desktop-sample-receipt-1440.png": "b5c50ebbed0b7f874fdf41da3bcf3c7200e82586418a09c6ea37220dfc360f5d",
+        "desktop-csv-input-1440.png": "a7c53f5c265605d19c7c0d551e687203f2e17b1f1d5b5fea48fdb6e0276d982c",
+        "desktop-csv-receipt-1440.png": "d3e4383887747e2cd5fe683e37fecb4ed7334a53b88e836f5cab913a7cb9a390",
+        "desktop-exact-sku-1440.png": "c8bd2bc77136765e363c660822f0320e1abb136dee60b390e56340b97415b0ae",
+        "desktop-sold-out-1440.png": "e3fa68f65b6e01b2b17ee1bc156a908e1293996d88d82d9dd20f76190837b92b"
+      },
+      "touch_emulation": false,
+      "console_errors": [],
+      "external_requests": [],
+      "complete_exports_verified": true,
+      "filtered_export_pairs": 8,
+      "brand_sheets_verified": 50,
+      "brand_sheets_verified_zh": 50,
+      "sample": {
+        "variant": "so101-12v-eu",
+        "total_cents": 51892,
+        "near_match_total_cents": 50918,
+        "sold_out_disabled": true,
+        "charged": false
+      },
+      "csv": {
+        "sku": "TF-750",
+        "quantity": 2,
+        "total_cents": 7174,
+        "sold_out_disabled": true,
+        "unknown_stock_disabled": true,
+        "paged_selection": "TF-500",
+        "charged": false,
+        "zip_files": 5,
+        "preserved_on_tab_change": true,
+        "lookup_in_5000_rows": "TR-4999",
+        "exact_sold_out": {
+          "sku": "TEA-1",
+          "suggestion_bottom": 387
+        }
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "views": {
+        "index": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "brand-detail": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "receipts": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "method": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh-detail": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "notices": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "allbirds-access": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "restricted": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "empty": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-measured": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-restricted": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-rate-limited": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-unknown": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-checkout": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-hasUcp": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-ucp404": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-ucpOther": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "search": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "ucp-path": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "setup-commands": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-example": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-invalid": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-product": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "your-store": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "your-store-zh": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "sandbox-tab": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-order": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-us": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-unavailable": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-receipt": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-importer": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-unknown": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-sold-out": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-input": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-receipt": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-export": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh-csv": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "exact-sku": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "sold-out": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        },
+        "back-at-index": {
+          "width": 390,
+          "overflow": 0,
+          "issues": []
+        }
+      },
+      "clipboard_checks": [
+        "#copyReference",
+        "#copyReference",
+        "#copyExport",
+        "#copyDemo",
+        "#copyMain",
+        "#copyOwnDemo",
+        "#copyOwn",
+        "#copyOwnPatch"
+      ],
+      "screenshots": {
+        "mobile-index-390.png": "9645d4fe55c4c52dff283ea19e988f36e4e92d574e4079966ccc0e9fcf87e314",
+        "mobile-brand-detail-390.png": "9dc170cfe2b6bc90157e430a774f91b39b52899085d439b011ff9f509654b2c3",
+        "mobile-zh-390.png": "fba1a8b421d1753df1cc99eec8cc156f62f7ed005bbe76459079a90c3ad859a0",
+        "mobile-notices-390.png": "3bcb09a1a35ab6f2d10f0af352c9b266b967a3e6cf3f03b4ecc642070f879c51",
+        "mobile-allbirds-access-390.png": "2ea77f08aaa4161f00fe4e366c599928b3b06f99454ea35e65ea921a573a7d29",
+        "mobile-restricted-390.png": "0013211b034b9d5a06c7ea6e1ca449e5b3cef534c29b322dd6eac295a2326f37",
+        "mobile-search-390.png": "0c9f253cf1c3fceed94dc834a34b696c161d708cdea497712166dfdd47175656",
+        "mobile-ucp-path-390.png": "67151d44af1138a6cde78f4f8788af4f37a091f7382b7cac57953ee62ff0f054",
+        "mobile-your-store-390.png": "a52a833a91f842277084228be3422dc1bbfaa2aa7c47429d53c7607dce1db79e",
+        "mobile-your-store-zh-390.png": "00bb3fb64ede12510a2219cf035496fd1c16502743b29b95cfb244f6557ef9ab",
+        "mobile-sandbox-tab-390.png": "8101a05b19beec9af66ec2322dc255a29a0eaaf248d12368f8d92f1915defd34",
+        "mobile-sample-order-390.png": "f98642887cb2bef88f06d8b6ca9a5c120c4a5da0fd0249a3ab7683a95cd76f5f",
+        "mobile-sample-receipt-390.png": "31a40581df7f28572924e22f2851f5d3e8ff79ea12cb9f0dfb8aa6716bbc1053",
+        "mobile-csv-input-390.png": "a8d8e5eca266f4cead6b58fc57c99259b0a9034cf958c2750a2c6a9e46c21752",
+        "mobile-csv-receipt-390.png": "408c9f53b9ef1d45ceb3953e15539c3cc8cf62959c4593b935bd20908c0ac2e1",
+        "mobile-exact-sku-390.png": "6052e32941a64a10442b8b9b0784d7548b9bd1c27812b6dc523d2210f1e8a0de",
+        "mobile-sold-out-390.png": "abf4c8698846dcd31a83662b416157699dc6f0a07eb3009c9e70e7b8b3e0301b"
+      },
+      "touch_emulation": true,
+      "console_errors": [],
+      "external_requests": [],
+      "complete_exports_verified": true,
+      "filtered_export_pairs": 8,
+      "brand_sheets_verified": 50,
+      "brand_sheets_verified_zh": 50,
+      "sample": {
+        "variant": "so101-12v-eu",
+        "total_cents": 51892,
+        "near_match_total_cents": 50918,
+        "sold_out_disabled": true,
+        "charged": false
+      },
+      "csv": {
+        "sku": "TF-750",
+        "quantity": 2,
+        "total_cents": 7174,
+        "sold_out_disabled": true,
+        "unknown_stock_disabled": true,
+        "paged_selection": "TF-500",
+        "charged": false,
+        "zip_files": 5,
+        "preserved_on_tab_change": true,
+        "exact_sold_out": {
+          "sku": "TEA-1",
+          "suggestion_bottom": 351
+        }
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "views": {
+        "index": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "brand-detail": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "receipts": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "method": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh-detail": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "notices": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "allbirds-access": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "restricted": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "empty": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-measured": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-restricted": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-rate-limited": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-unknown": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-checkout": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-hasUcp": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-ucp404": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-ucpOther": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "search": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "ucp-path": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "setup-commands": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-example": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-invalid": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-product": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "your-store": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "your-store-zh": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "sandbox-tab": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-order": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-us": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-unavailable": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-receipt": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-importer": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-unknown": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-sold-out": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-input": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-receipt": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-export": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh-csv": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "exact-sku": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "sold-out": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        },
+        "back-at-index": {
+          "width": 320,
+          "overflow": 0,
+          "issues": []
+        }
+      },
+      "clipboard_checks": [],
+      "screenshots": {
+        "mobile-index-320.png": "283578ad0e4a37238a56d9eebfd3e27f6d424917452cb4dfebb2a1b2db43537f",
+        "mobile-sample-order-320.png": "3923e1f4534d1f7049688662a9f027bc56aa4d563d4f5cd5c72489037bdb2751",
+        "mobile-sample-receipt-320.png": "5f975d122c4d19c83baa66df30679fe2250b665783d806320202f4306a54790d",
+        "mobile-exact-sku-320.png": "a065b09554dc894b1df4b2c09a9faaa543546dfaad78eef05f3752434447e7db",
+        "mobile-sold-out-320.png": "a66a8d1d59e567b166e1a002aa7f61635449df4bc5f38da38de6a335e92f3740"
+      },
+      "touch_emulation": true,
+      "console_errors": [],
+      "external_requests": [],
+      "filtered_export_pairs": 0,
+      "sample": {
+        "variant": "so101-12v-eu",
+        "total_cents": 51892,
+        "near_match_total_cents": 50918,
+        "sold_out_disabled": true,
+        "charged": false
+      },
+      "csv": {
+        "sku": "TF-750",
+        "quantity": 2,
+        "total_cents": 7174,
+        "sold_out_disabled": true,
+        "unknown_stock_disabled": true,
+        "paged_selection": "TF-500",
+        "charged": false,
+        "zip_files": 5,
+        "preserved_on_tab_change": true,
+        "exact_sold_out": {
+          "sku": "TEA-1",
+          "suggestion_bottom": 351
+        }
+      }
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "views": {
+        "index": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "brand-detail": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "receipts": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "method": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh-detail": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "notices": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "allbirds-access": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "restricted": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "empty": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-measured": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-restricted": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-rate-limited": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-unknown": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-checkout": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-hasUcp": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-ucp404": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-ucpOther": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "search": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "ucp-path": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "setup-commands": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-example": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-invalid": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-product": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "your-store": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "your-store-zh": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "sandbox-tab": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-order": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-us": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-unavailable": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-receipt": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-importer": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-unknown": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-sold-out": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-input": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-receipt": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-export": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh-csv": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "exact-sku": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "sold-out": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        },
+        "back-at-index": {
+          "width": 768,
+          "overflow": 0,
+          "issues": []
+        }
+      },
+      "clipboard_checks": [],
+      "screenshots": {},
+      "touch_emulation": false,
+      "console_errors": [],
+      "external_requests": [],
+      "filtered_export_pairs": 0,
+      "sample": {
+        "variant": "so101-12v-eu",
+        "total_cents": 51892,
+        "near_match_total_cents": 50918,
+        "sold_out_disabled": true,
+        "charged": false
+      },
+      "csv": {
+        "sku": "TF-750",
+        "quantity": 2,
+        "total_cents": 7174,
+        "sold_out_disabled": true,
+        "unknown_stock_disabled": true,
+        "paged_selection": "TF-500",
+        "charged": false,
+        "zip_files": 5,
+        "preserved_on_tab_change": true,
+        "exact_sold_out": {
+          "sku": "TEA-1",
+          "suggestion_bottom": 344
+        }
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "views": {
+        "index": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "brand-detail": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "receipts": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "method": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh-detail": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "notices": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "allbirds-access": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "restricted": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "empty": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-measured": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-restricted": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-rate-limited": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-unknown": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-checkout": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-hasUcp": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-ucp404": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "filter-ucpOther": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "search": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "ucp-path": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "setup-commands": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-example": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-invalid": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "own-product": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "your-store": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "your-store-zh": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "sandbox-tab": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-order": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-us": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-unavailable": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "sample-receipt": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-importer": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-unknown": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-sold-out": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-input": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-receipt": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "csv-export": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "zh-csv": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "exact-sku": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "sold-out": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        },
+        "back-at-index": {
+          "width": 1024,
+          "overflow": 0,
+          "issues": []
+        }
+      },
+      "clipboard_checks": [],
+      "screenshots": {},
+      "touch_emulation": false,
+      "console_errors": [],
+      "external_requests": [],
+      "filtered_export_pairs": 0,
+      "sample": {
+        "variant": "so101-12v-eu",
+        "total_cents": 51892,
+        "near_match_total_cents": 50918,
+        "sold_out_disabled": true,
+        "charged": false
+      },
+      "csv": {
+        "sku": "TF-750",
+        "quantity": 2,
+        "total_cents": 7174,
+        "sold_out_disabled": true,
+        "unknown_stock_disabled": true,
+        "paged_selection": "TF-500",
+        "charged": false,
+        "zip_files": 5,
+        "preserved_on_tab_change": true,
+        "exact_sold_out": {
+          "sku": "TEA-1",
+          "suggestion_bottom": 387
+        }
+      }
+    }
+  ],
+  "chrome": "159.0.8154.113",
+  "console_errors": 0,
+  "external_requests": 0,
+  "overflow_views": 0
+}

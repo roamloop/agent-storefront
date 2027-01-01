@@ -1,0 +1,217 @@
+{
+  "version": "1.0.0",
+  "wheel": {
+    "name": "agent_storefront-1.0.0-py3-none-any.whl",
+    "bytes": 165222,
+    "sha256": "bb788e5a39b9bfddb389ce6f20d664a2d49c9a5e04be4d5f26ae1b40350c75ba",
+    "tests_per_run": 222,
+    "runs": 6
+  },
+  "index": {
+    "brands": 50,
+    "ranked": 30,
+    "median_score": 80.0,
+    "statuses": {
+      "measured": 30,
+      "partial": 1,
+      "rate-limited": 4,
+      "restricted": 10,
+      "robots-unconfirmed": 1,
+      "unavailable": 4
+    },
+    "ucp_detected": 29,
+    "ucp_unranked": 5,
+    "links_opened": 0,
+    "direct_links": 25,
+    "observations_including_prior": 427,
+    "ucp_responses": {
+      "detected": 29,
+      "HTTP 404 at /.well-known/ucp": 14,
+      "unobserved": 6,
+      "restricted": 1
+    },
+    "fingerprint_sha256": "7f62699282dbe0517459253f235500f2e93fb43ab61453f02a7e7dac5e831a9b",
+    "response_hashes": 424
+  },
+  "browser": {
+    "file_sha256": "b3e43e7dceceb8163dea0d26a54b1bc02693552ade812aa891ef29b844e712be",
+    "screenshot_files": 39,
+    "chrome": "159.0.8154.113",
+    "interactive_views": 205,
+    "layout_sweep": 3060,
+    "brand_drawers": 200,
+    "filtered_export_pairs": 16,
+    "clipboard_checks": 16
+  },
+  "stage_2": {
+    "findings": 14,
+    "regressions_failed_before_passed_after": 30,
+    "shared_csv_cases": 18,
+    "chrome_prior_failed_assertions": 135,
+    "chrome_current_passed_assertions": 186,
+    "first_action_bottom_px": {
+      "1440": 393,
+      "390": 341,
+      "320": 328
+    }
+  },
+  "round_2": {
+    "regressions_failed_before_passed_after": 27,
+    "prior_failed_assertions": 149,
+    "chrome_prior_failed_assertions": 156,
+    "chrome_current_passed_assertions": 279
+  },
+  "round_3": {
+    "regressions_failed_before_passed_after": 20,
+    "prior_failed_assertions": 200,
+    "chrome_prior_failed_assertions": 306,
+    "chrome_current_passed_assertions_per_browser": 774,
+    "browser_versions": [
+      "159.0.8154.113",
+      "148.0.7778.96"
+    ]
+  },
+  "round_4": {
+    "tests": 14,
+    "targeted_screenshots": 6,
+    "additional_generated_decisions": 4608,
+    "tests_failed_before": 13,
+    "prior_failed_assertions": 809,
+    "decisions": {
+      "replay": {
+        "cases": 350,
+        "sha256": "a5b67ab2f161bf91534f4afcf82bd8db3cf38aa09aa136978edf20f0d1da704f"
+      },
+      "fuzz": {
+        "cases": 1152,
+        "sha256": "8e4e9ab6ea1d8d289730fc94fbed4719bbea3ef4a5ef742605985ccb5a80c349"
+      }
+    },
+    "prior_chrome_failures": 399,
+    "prior_generated_failures_per_viewport": [
+      659,
+      659,
+      659
+    ],
+    "chrome_checks_per_browser": 1080,
+    "generated_per_browser": 3456,
+    "browser_versions": [
+      "159.0.8154.113",
+      "148.0.7778.96"
+    ],
+    "decision_mismatches": 0
+  },
+  "round_5": {
+    "tests": 17,
+    "prior_failed_assertions": {
+      "311": 76,
+      "314": 80
+    },
+    "reconstructed_mutations": 5983,
+    "focused_decisions": 125,
+    "different_actions": 0,
+    "unexpected_offers": 0,
+    "ascii_fold": {
+      "count": 1112064,
+      "changed": 26,
+      "wrong": 0,
+      "sha256": "82420df3aabb99e4ff6d6819fd970c513e73dd723176b3e0de1f77b0ff85bada"
+    },
+    "browser_versions": [
+      "159.0.8154.113",
+      "148.0.7778.96"
+    ],
+    "checks_per_browser": 552,
+    "prior_failed_checks": 375,
+    "targeted_screenshots": 4
+  },
+  "round_6": {
+    "tests": 12,
+    "prior_failed_assertions": {
+      "311": 395,
+      "314": 521
+    },
+    "formats": [
+      "csv",
+      "flat",
+      "major",
+      "compiled"
+    ],
+    "shared_cases": 870,
+    "decisions_sha256": "e2d3ded2008e0098154f95003d49b28d57fa6d5669c46ce84d52841b7b4da2a5",
+    "pairs": {
+      "cases": 1152,
+      "sha256": "ae81c240f592b186fc3f74aaf73e6ed428858a0d19f2c73fbc860f4b44fc229f",
+      "failures": 0,
+      "unexpected_offers": 0
+    },
+    "scalars_per_field": 1112064,
+    "browsers": [
+      "159.0.8154.113",
+      "148.0.7778.96"
+    ],
+    "file_imports_per_browser": 258,
+    "receipt_downloads_per_browser": 36,
+    "browser_mismatches": 0
+  },
+  "archived_live_sessions": [
+    {
+      "file": "mcp-shopify.json",
+      "sha256": "8274f71f229a8e0281715064174c49b36fb4c655890ab4881b21c1dbd39b6d51",
+      "store": "www.allbirds.com",
+      "tools_called": 6,
+      "sku_sha256": "9811cb8498c4e419f2fc1a3f625f4e87cc6ab594f220de87d4c82fa405b886fb",
+      "variant_id_sha256": "44310ebd80a2b51881cd37349a1ee512ff2c42b8cdaaf7c3da602eaf696a7c95",
+      "price": "110.00",
+      "currency": "USD",
+      "ready_and_first_four_calls_ms": 7261,
+      "elapsed_to_search_ms": 3398
+    },
+    {
+      "file": "mcp-woocommerce.json",
+      "sha256": "dd73b0d849ad07db98179c883761c424f39bf53efb59eaaba74dc89cd3720a36",
+      "store": "www.nutribullet.com",
+      "tools_called": 5,
+      "sku_sha256": "e3e8b3fd099e25ac302fd8455269fa2b0dd0a73021dc2a7c39ff8afe830b2a6b",
+      "variant_id_sha256": "65fc768292b46f1738a3203481993e4a3090c38801ab6da889a83e9e0722d8ba",
+      "price": "29.99",
+      "currency": "USD",
+      "ready_and_first_four_calls_ms": 32776,
+      "elapsed_to_search_ms": 28650
+    }
+  ],
+  "merchant_patch": {
+    "example_files": 7,
+    "schema_pins": 14,
+    "validated": [
+      "UCP business profile",
+      "ACP DiscoveryResponse",
+      "MCP registry metadata",
+      "UCP search request",
+      "UCP fixture catalog response"
+    ],
+    "bridge_http": "200 OK"
+  },
+  "classic_sandbox": {
+    "acp_calls": 4,
+    "ucp_checks": 9,
+    "mcp_transports": [
+      "stdio",
+      "streamable-http"
+    ],
+    "standalone_receipt_downloads": 12,
+    "classic_views": 156,
+    "quote_combinations": 40
+  },
+  "license_inventory": {
+    "runtime_dependencies": 0,
+    "dev_tools": 10,
+    "resolved_distributions": 47
+  },
+  "offline_mcp_replay": {
+    "sdk": "2.4.1",
+    "tools": 6,
+    "merchant_requests": 0
+  },
+  "terminal_ms": 3681
+}

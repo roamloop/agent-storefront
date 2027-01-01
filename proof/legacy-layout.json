@@ -1,0 +1,1011 @@
+{
+  "sha256": "9d8b2929bd6f95522efb1728ea8b75ef22a6ffea02c93e1f8d79bff62b541a7e",
+  "engine": "Chrome headless",
+  "network": "offline",
+  "devices": "simulated touch at mobile CSS widths",
+  "runs": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "language": "en",
+      "external_requests": 0,
+      "views": {
+        "home": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "sold": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "camera": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "changed": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "receipt": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 25
+        },
+        "sites": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop1": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop2": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "shop3": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop4": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop5": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "shop6": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "export0": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export1": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export2": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export3": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export4": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "import": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 9
+        },
+        "invalid": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 10
+        },
+        "own": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 83
+        },
+        "unknown": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "setstock": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 16
+        },
+        "noCurrency": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "confirm": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 16
+        },
+        "confirmed": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "switched": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        }
+      },
+      "total_minor_units": 51892
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "language": "zh",
+      "external_requests": 0,
+      "views": {
+        "home": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "sold": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "camera": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "changed": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "receipt": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 25
+        },
+        "sites": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop1": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop2": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "shop3": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop4": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop5": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "shop6": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "export0": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export1": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export2": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export3": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export4": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "import": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 9
+        },
+        "invalid": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 10
+        },
+        "own": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 83
+        },
+        "unknown": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "setstock": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 16
+        },
+        "noCurrency": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "confirm": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 16
+        },
+        "confirmed": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "switched": {
+          "width": 1440,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        }
+      },
+      "total_minor_units": 51892
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "en",
+      "external_requests": 0,
+      "views": {
+        "home": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "sold": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "camera": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "changed": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "receipt": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 25
+        },
+        "sites": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop1": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop2": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "shop3": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop4": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop5": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "shop6": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "export0": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export1": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export2": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export3": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export4": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "import": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 9
+        },
+        "invalid": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 10
+        },
+        "own": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 82
+        },
+        "unknown": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 83
+        },
+        "setstock": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 16
+        },
+        "noCurrency": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "confirm": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 16
+        },
+        "confirmed": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "switched": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        }
+      },
+      "total_minor_units": 51892
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "zh",
+      "external_requests": 0,
+      "views": {
+        "home": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "sold": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "camera": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "changed": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "receipt": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 25
+        },
+        "sites": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop1": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop2": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "shop3": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop4": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop5": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "shop6": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "export0": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export1": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export2": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export3": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export4": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "import": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 9
+        },
+        "invalid": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 10
+        },
+        "own": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 82
+        },
+        "unknown": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 83
+        },
+        "setstock": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 16
+        },
+        "noCurrency": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "confirm": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 16
+        },
+        "confirmed": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "switched": {
+          "width": 390,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        }
+      },
+      "total_minor_units": 51892
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "language": "en",
+      "external_requests": 0,
+      "views": {
+        "home": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "sold": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "camera": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "changed": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "receipt": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 25
+        },
+        "sites": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop1": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop2": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "shop3": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop4": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop5": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "shop6": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "export0": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export1": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export2": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export3": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export4": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "import": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 9
+        },
+        "invalid": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 10
+        },
+        "own": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 82
+        },
+        "unknown": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 83
+        },
+        "setstock": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 16
+        },
+        "noCurrency": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "confirm": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 16
+        },
+        "confirmed": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "switched": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        }
+      },
+      "total_minor_units": 51892
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "language": "zh",
+      "external_requests": 0,
+      "views": {
+        "home": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "sold": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "camera": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "changed": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        },
+        "receipt": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 25
+        },
+        "sites": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop1": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop2": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "shop3": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop4": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 93
+        },
+        "shop5": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "shop6": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 95
+        },
+        "export0": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export1": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export2": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export3": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "export4": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 32
+        },
+        "import": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 9
+        },
+        "invalid": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 10
+        },
+        "own": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 82
+        },
+        "unknown": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 83
+        },
+        "setstock": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 16
+        },
+        "noCurrency": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "confirm": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 16
+        },
+        "confirmed": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 85
+        },
+        "switched": {
+          "width": 320,
+          "horizontal": 0,
+          "bad": [],
+          "elements": 84
+        }
+      },
+      "total_minor_units": 51892
+    }
+  ],
+  "version": "159.0.8154.113"
+}

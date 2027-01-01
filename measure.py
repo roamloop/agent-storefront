@@ -4,9 +4,10 @@ import argparse
 import concurrent.futures
 import json
 import subprocess
+import sys
 from pathlib import Path
 
-SHOPS = (
+ARCHIVED_ORDER = (
     "www.allbirds.com",
     "www.gymshark.com",
     "www.brooklinen.com",
@@ -16,17 +17,19 @@ SHOPS = (
 )
 
 
-def one(domain):
+def one(url):
     r = subprocess.run(
-        ["agent-storefront", "scan", "https://" + domain, "--timeout", "10", "--summary"],
+        ["agent-storefront", "scan", url, "--timeout", "10", "--summary"],
         timeout=135,
         check=False,
         capture_output=True,
         text=True,
     )
+    domain = url.removeprefix("https://")
     if r.returncode:
         raise RuntimeError(f"{domain}: {r.stderr.splitlines()[-1][:128]}")
     doc = json.loads(r.stdout)
+    doc.pop("base_url", None)
     print(
         domain,
         doc["robots"]["http_status"],
@@ -40,11 +43,11 @@ def one(domain):
     return doc
 
 
-def get_all(out):
+def get_all(out, targets):
     if out.exists():
         raise ValueError("Select a fresh output path for every network run.")
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        docs = list(pool.map(one, SHOPS))
+        docs = list(pool.map(one, targets.values()))
     out.write_text(json.dumps(docs, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
@@ -54,7 +57,7 @@ REPORT = ROOT / "BENCHMARK_2026_12.md"
 
 
 def render(docs):
-    if [d["store_name"] for d in docs] != list(SHOPS):
+    if [d["store_name"] for d in docs] != list(ARCHIVED_ORDER):
         raise ValueError("Shop order or denominator changed")
     rows = []
     for r in docs:
@@ -86,7 +89,7 @@ def render(docs):
             f"{r['elapsed_ms'] / 1000:.2f}",
         ]
         shop = r["store_name"]
-        rows.append(f"| [{shop}](https://{shop}/) | " + " | ".join(map(str, data)) + " |")
+        rows.append(f"| {shop} | " + " | ".join(map(str, data)) + " |")
 
     def count(k):
         return sum(d["evidence"][k] for d in docs)
@@ -96,7 +99,7 @@ def render(docs):
     totals = sum(d["variants_found"] for d in docs)
     priced = sum(d["priced_available_with_currency"] for d in docs)
     supported = [
-        f"[{d['store_name']}](https://{d['store_name']}/.well-known/ucp)"
+        d["store_name"]
         for d in docs
         if "mcp" in d["ucp_transports"] and d["documents"]["mcp_index"]["http_status"] == 404
     ]
@@ -110,6 +113,8 @@ def render(docs):
 |---|---:|---:|---:|---:|---:|---:|---:|:---|---:|---:|---:|---:|
 {chr(10).join(rows)}
 
+This independent snapshot has no affiliation, sponsorship or endorsement from any named merchant or platform. Names and trademarks belong to their owners and identify the observations only. Request a re-check, correction or removal at [yorukagari@proton.me](mailto:yorukagari@proton.me).
+
 ## What the rows mean
 
 Read on {min(d["scanned_at_utc"] for d in docs)[:10]} UTC. {len(docs)} robots responses and {n} other HTTP responses. The [receipts](src/agent_storefront/field.json) preserve paths, timestamps, status, media type, match result, successful response size and SHA-256. They omit product copy, cookies, query logs and response bodies. Web data change. The saved arithmetic is reproducible offline. Rechecking a body needs a new request.
@@ -121,7 +126,7 @@ Read on {min(d["scanned_at_utc"] for d in docs)[:10]} UTC. {len(docs)} robots re
 
 ## Reproduce
 
-From an installed checkout, `python measure.py` verifies the saved report offline. `agent-storefront scan https://www.allbirds.com --timeout 10 --summary` reads one shop. `python measure.py --live next.json` queries the fixed set once and writes a new summary. It never overwrites this snapshot. A maximum of three different shops are read in parallel. Within a shop, requests are sequential with at least one second in between. Robots restrictions are honored. No redirects, logins, payment attempts, merchant tool calls or retries after a refusal. Use your own authorized catalog for a transaction rehearsal.
+`python measure.py` verifies this archived report offline. To read your own shop, replace the reserved address in `agent-storefront scan https://your-store.example.com --timeout 10 --summary`. A maximum of three different shops are read in parallel. Within a shop, requests are sequential with at least one second in between. Robots restrictions are honored. No redirects, logins, payment attempts, merchant tool calls or retries after a restricted response, rate limit or challenge. Use your own authorized catalog for a transaction rehearsal.
 
 ## 给商家
 
@@ -133,11 +138,20 @@ From an installed checkout, `python measure.py` verifies the saved report offlin
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--live", metavar="NEW_FILE", type=Path)
-    parser.add_argument("--write", action="store_true", help="Render the saved run only")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--live", metavar="NEW_FILE", type=Path)
+    parser.add_argument(
+        "--targets", type=Path, help="JSON map of labels to authorized HTTPS store origins"
+    )
+    options.add_argument("--write", action="store_true", help="Render the saved run only")
     args = parser.parse_args()
     if args.live:
-        get_all(args.live)
+        sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+        from targets import operator_targets
+
+        get_all(args.live, operator_targets(parser, args.targets, origins_only=True))
+    elif args.targets is not None:
+        parser.error("--targets requires --live NEW_FILE")
     else:
         report = render(json.loads(SAVED.read_text(encoding="utf-8")))
         if args.write:

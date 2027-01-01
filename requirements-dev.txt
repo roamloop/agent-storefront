@@ -1,0 +1,13 @@
+# Optional development environment tested with CPython 3.14 on macOS.
+# Core tests need only Python 3.11+. Browser tests also require Google Chrome.
+# Resolved dependencies and licenses are documented in THIRD_PARTY_NOTICES.md.
+build==1.6.1
+jsonschema==4.26.0
+mcp==2.4.1
+openapi-spec-validator==0.9.0
+playwright==1.66.1
+PyYAML==6.0.5
+referencing==0.37.0
+ruff==0.17.8
+setuptools==84.2.1
+uv==0.14.0
