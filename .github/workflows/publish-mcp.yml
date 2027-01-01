@@ -57,9 +57,17 @@ jobs:
                   and package["runtimeHint"] == "uvx"
                   and package["transport"] == {"type": "stdio"}
                   and package["packageArguments"] == [
-                      {"type": "positional", "value": "mcp", "isRequired": True}
+                      {"type": "positional", "value": "mount", "isRequired": True},
+                      {
+                          "type": "positional",
+                          "valueHint": "store_url",
+                          "description": "Your authorized HTTPS store URL",
+                          "isRequired": True,
+                          "default": "https://your-store.example.com",
+                          "format": "string",
+                      },
                   ]):
-              raise SystemExit("Expected Agent Storefront over stdio with the mcp subcommand")
+              raise SystemExit("Expected Agent Storefront over stdio with mount <store_url>")
           if marker not in Path("README.md").read_text().splitlines():
               raise SystemExit("Add the ownership marker before building the PyPI release")
 
