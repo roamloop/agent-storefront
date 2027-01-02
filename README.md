@@ -1,5 +1,7 @@
 # Agent Storefront
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-roamloop-agent-storefront-96803487/badge.svg)](https://www.tensorblock.co/mcp/servers/github-roamloop-agent-storefront-96803487)
+
 <!-- mcp-name: io.github.roamloop/agent-storefront -->
 
 **See which SKU your agent picks.** Open a CSV, choose a variant and get an itemized test receipt on this device.
