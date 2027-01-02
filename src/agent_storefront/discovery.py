@@ -6,6 +6,7 @@ import json
 import re
 from urllib.parse import urlsplit
 
+from .catalog import CatalogValueError, catalog_json
 from .markup import policy_kinds, snippet
 from .observations import document_result
 from .products import many, obj, seq, text
@@ -44,7 +45,7 @@ def _valid_acp(data):
     )
 
 
-def _result(data):
+def _result(data, *, catalog=False):
     """Handle structured MCP results and JSON carried in text blocks."""
     result = obj(obj(data).get("result"))
     if result.get("isError"):
@@ -57,7 +58,9 @@ def _result(data):
         if not isinstance(raw, str):
             continue
         try:
-            value = json.loads(raw)
+            value = catalog_json(raw) if catalog else json.loads(raw)
+        except CatalogValueError:
+            raise
         except (ValueError, RecursionError):
             value = {"answer": raw}
         rows.extend(many(value))
@@ -149,8 +152,9 @@ class Discovery:
             body["params"] = {"name": name, "arguments": args}
         elif path == UCP_MCP and self.profile:
             body["params"] = {"arguments": self.meta}
-        doc = self.http.get(label, path, body, catalog=name in ("search_catalog", "get_product"))
-        data = obj(doc.json())
+        catalog = name in ("search_catalog", "get_product")
+        doc = self.http.get(label, path, body, catalog=catalog)
+        data = obj(doc.json(catalog=catalog))
         err = obj(data.get("error"))
         if path == UCP_MCP and err.get("code") == -32001:
             self.last_ucp = "profile_error"
@@ -193,7 +197,7 @@ class Discovery:
         if name not in self.tools(native=True):
             return None
         _, data = self._rpc("ucp_" + name, UCP_MCP, name, {**self.meta, **arguments})
-        result = _result(data)
+        result = _result(data, catalog=name in ("search_catalog", "get_product"))
         if result:
             self.last_ucp = "returned"
         elif self.last_ucp != "profile_error":

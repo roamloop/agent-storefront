@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 from . import USER_AGENT
 from .catalog import (
     CatalogCurrencyError,
+    catalog_json,
     load_catalog_file,
     parse_catalog_csv,
     parse_catalog_records,
@@ -161,7 +162,7 @@ def _http_get(url, timeout_s):
         )
 
 
-def _json(doc):
+def _json(doc, *, catalog=False):
     if (
         doc.status != 200
         or doc.error
@@ -169,7 +170,7 @@ def _json(doc):
     ):
         return {}
     try:
-        obj = json.loads(doc.text)
+        obj = catalog_json(doc.text) if catalog else json.loads(doc.text)
         return obj if isinstance(obj, dict) else {}
     except (ValueError, RecursionError):
         return {}
@@ -366,7 +367,9 @@ def scan_live_store(raw_url, timeout_s=6.0, max_products=5, *, summary_only=Fals
                 report["ucp_version"] = _json(doc)["ucp"]["version"]
     cat_path = f"/products.json?limit={max_products}"
     catalog = read(cat_path)
-    products = parse_shopify_products_json(_json(catalog), origin)[:max_products]
+    products = parse_shopify_products_json(
+        _json(catalog, catalog=True), origin, strict=True
+    )[:max_products]
     report["documents"]["products"] = catalog.record(cat_path, bool(products))
     if products:
         report["source_type"] = "shopify_products_json"

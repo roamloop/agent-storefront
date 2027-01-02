@@ -12,6 +12,7 @@ from pathlib import Path
 
 from evidence import store_origin, terminal_record
 
+from agent_storefront import __version__
 from agent_storefront.transport import utc
 
 
@@ -42,7 +43,7 @@ def run(out, store):
         os.close(master)
     display = bytes(transcript).replace(b"\r\n", b"\n").decode()
     # Ignore any installer diagnostics that could include local build paths.
-    display = display[display.index("Agent Storefront 1.0.0") :].strip()
+    display = display[display.index(f"Agent Storefront {__version__}") :].strip()
     result = {
         "utc": now,
         "command": args,

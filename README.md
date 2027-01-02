@@ -2,6 +2,8 @@
 
 <!-- mcp-name: io.github.roamloop/agent-storefront -->
 
+[![Agent Storefront MCP server](https://glama.ai/mcp/servers/roamloop/agent-storefront/badges/score.svg)](https://glama.ai/mcp/servers/roamloop/agent-storefront)
+
 **See which SKU your agent picks.** Open a CSV, choose a variant and get an itemized test receipt on this device.
 
 **[Open the live Explorer](https://roamloop.github.io/storefront/) → Try a sample order → Get test receipt.** Works offline too — save [studio-v1.html](studio-v1.html) to open locally. No account, server or upload is needed. [中文快速开始](#中文快速开始)
@@ -14,7 +16,7 @@ Two EU/UK kits with Express and 10% off come to **USD 518.92**. Choose the US pl
 
 ## Run the offline demo
 
-With Python 3.11+, install from [PyPI](https://pypi.org/project/agent-storefront/) or the [v1.0.0 GitHub Release](https://github.com/roamloop/agent-storefront/releases/tag/v1.0.0):
+Use Python 3.11 or newer. For this checkout, run `uvx --from . agent-storefront export-ui --source demo --out demo.html`. Once published, the [v1.0.1 release](https://github.com/roamloop/agent-storefront/releases/tag/v1.0.1) and [PyPI](https://pypi.org/project/agent-storefront/) will provide the packaged version.
 
 ```sh
 uvx agent-storefront export-ui --source demo --out demo.html
@@ -34,7 +36,8 @@ Weekender,Black,WK-BLK,98.00,USD,false,true
 ```
 
 - Use UTF-8 and one row per variant. Every row needs the header’s column count, a `title` or `name` and a distinct `variant_id` or `sku`. Use `product_id` or `handle` to keep product identity stable across edits. Quote titles containing commas or line breaks.
-- In JSON, use strings for IDs and SKUs when spelling matters. Numeric `81.0` becomes `"81"`, numeric zero becomes `"0"`, and `"81.0"` stays distinct. Numbers must be integers between −9,007,199,254,740,991 and 9,007,199,254,740,991. A byte order mark belongs at the start of the file. Inside a field it counts as data.
+- In JSON, use strings for IDs, handles, SKUs, option values and variant labels when spelling matters. Numeric `81.0` becomes `"81"`, numeric zero becomes `"0"`, and `"81.0"` stays distinct. Numbers must be integers between −9,007,199,254,740,991 and 9,007,199,254,740,991. A byte order mark belongs at the start of the file. Inside a field it counts as data.
+- Stock and shipping flags accept booleans, familiar text such as `yes` or `no`, and JSON numbers exactly equal to 0 or 1. Unknown stock blocks a receipt. Unknown shipping keeps the delivery fee. If more than one option matches, choose the variant explicitly.
 - Supply one price per row using `price` and an ISO currency, integer `price_cents` and a currency, or `price_usd` for USD. Priced rows support **AUD, CAD, CHF, CNY, EUR, GBP, HKD, INR, NOK, NZD, SEK, SGD, USD**. A product uses one currency across its variants. Different products may use different currencies. Quote one currency at a time.
 - Unsupported priced units and mixed units within one product fail import. CSV diagnostics count physical lines including the header and blank lines. Missing price, currency or confirmed stock prevents a test receipt. A local UCP search omits variants without a supported price and currency.
 - The browser accepts **4 MB and 5,000 variants**. The CLI accepts **8 MB** files. **HTML and ZIP exports contain** the imported catalog data. Review before sharing. Keep buyer and payment details out of the file.
@@ -74,7 +77,7 @@ For this build use the installed executable. Keep just `demo` for the offline wo
 
 Expect only `so101-12v-eu` at USD 254 each, total **USD 518.92**. The local tools are `store_search_catalog`, `store_get_ucp_manifest`, `store_create_checkout`, `store_get_checkout`, `store_update_checkout`, `store_issue_test_token`, `store_complete_checkout` and `store_cancel_checkout`. Test tokens work only for the matching local quote.
 
-After the v1 release is available on PyPI, the equivalent demo command is below. `uvx` may download the package on first use. The demo itself makes no network requests.
+To run the packaged demo, use the command below. `uvx` may download the package on first use. The demo itself makes no network requests.
 
 ```sh
 uvx agent-storefront mcp --source demo
@@ -208,9 +211,9 @@ At 04:08:07–04:08:25 UTC, a separate [MCP comparison](proof/mcp-shopify.json) 
 
 **选择规格**　搜索最多输入 180 个 Unicode 码点，含空格。可以输入完整的 SKU 或规格 ID、商品全名加完整编号，或输入完整的规格值（如 `750 ml`）。编号优先按原样匹配。编号、商品名和规格值都只忽略 ASCII 字母的大小写，其他字符须完全一致。多种商品名与规格组合都匹配时，请手动点选。已售罄的规格可点选查看，输入完整 SKU 或编号后也可按回车查看，试算收据按钮仍停用。搜索框不接受换行，切换语言会保留搜索内容。
 
-**导入编号**　JSON 中的数字编号必须是安全整数。数字 `81.0` 会转成 `"81"`，数字 `0` 会保留为 `"0"`。需要保留前导零或小数点时，请使用字符串。字节顺序标记（BOM）只应放在文件开头，字段里的标记会被视为内容。
+**导入编号**　JSON 中的编号、商品标识（`handle`）、SKU、规格值和规格名称如果使用数字，必须是安全整数。数字 `81.0` 会转成 `"81"`，数字 `0` 会保留为 `"0"`。需要保留前导零或小数点时，请使用字符串。字节顺序标记（BOM）只应放在文件开头，字段里的标记会被视为内容。库存和配送标记支持布尔值、常用文本和数值恰好等于 0 或 1 的 JSON 数字。库存不明确时无法生成收据，配送要求不明确时保留运费。
 
-**安装与运行**　2027 年 1 月 1 日核对时，PyPI 上只有 0.2.0，尚未发布本次 1.0.0。只有完整的本地交付目录包含上文的 wheel。安装后执行 `agent-storefront export-ui --source demo --out demo.html`，打开文件即可试算。也可点「导入 CSV」选择自己的商品表。浏览器支持 4 MB、最多 5,000 个规格，命令行支持 8 MB。一个商品的所有规格须使用同一币种。**导出的 HTML 和 ZIP 包含商品数据**，分享前请先检查。
+**安装与运行**　在源码目录执行 `uvx --from . agent-storefront export-ui --source demo --out demo.html`，打开文件即可试算。[v1.0.1 发布](https://github.com/roamloop/agent-storefront/releases/tag/v1.0.1)后也可从 PyPI 安装。也可点「导入 CSV」选择自己的商品表。浏览器支持 4 MB、最多 5,000 个规格，命令行支持 8 MB。一个商品的所有规格须使用同一币种。**导出的 HTML 和 ZIP 包含商品数据**，分享前请先检查。
 
 - **8 个本地工具**　运行 `agent-storefront mcp --source demo` 供 MCP 客户端连接。让助手用 `store_search_catalog` 搜索有货的 EU/UK，按两件、加急、优惠码 `AGENT10` 生成报价。结果应只有 `so101-12v-eu`，合计 518.92 美元。
 - **6 个店铺工具**　在「我的店铺」输入自营或获授权的 HTTPS 网址，替换 `agent-storefront mount https://your-store.example.com` 中的示例地址。通过 `store_search` 查询指定 SKU，使用 `store_ask_policy` 了解退货政策。确认规格后再生成由买家打开的链接。
@@ -232,14 +235,23 @@ python -m unittest discover -s tests -v
 python measure.py
 ```
 
-Full evidence checks require the complete local handoff with its wheel (attached to Release v1.0.0), screenshots and browser ledgers. Run `shasum -a 256 -c proof/SHA256SUMS` before regenerating files. Run `python scripts/verify.py` to verify the archived results. With Chrome and the [development tools](requirements-dev.txt), run `python tests/chrome_explorer.py`, `python tests/chrome_widths.py`, `python tests/chrome_stage2.py proof/stage2-chrome.json`, `python tests/chrome_round2.py proof/round2-chrome.json`, `python tests/chrome_round3.py proof/round3-chrome.json` and `python tests/chrome_round4.py proof/round4-chrome.json` for a fresh browser pass. After installing the wheel, `python tests/chrome_package.py` checks standalone HTML, downloaded receipts and ZIP contents with a [multilingual sample](tests/multilingual.csv). Rebuilding evidence changes checksums.
+The files in `proof/` record the original v1 handoff. Their checksums and the full `scripts/verify.py` report require that source snapshot, wheel and browser ledgers. For a new local build, use the [development tools](requirements-dev.txt) and Chrome. These commands keep fresh output separate from the archive.
+
+```sh
+python -m build
+python scripts/verify.py --wheel dist/agent_storefront-1.0.1-py3-none-any.whl
+python scripts/build_pages.py
+python tests/chrome_round7.py --source build/pages/index.html
+```
+
+The Pages build stages `index.html` and `og-preview.png` under `build/pages/`. Add `--render-preview` to regenerate the image from the sample order. Round 7 checks original files, CLI output, downloaded receipts and browser ZIP round trips. After installing the wheel, run `python tests/chrome_package.py` to check standalone HTML with a [multilingual catalog](tests/multilingual.csv).
+
+For the wider browser suite, run `python tests/chrome_explorer.py --out build/checks`, `python tests/chrome_widths.py --out build/checks/widths.json` and `python tests/chrome_stage2.py build/checks/stage2.json`. Each of `tests/chrome_round2.py` through `tests/chrome_round6.py` also takes an output JSON path.
 
 The historical `scripts/brands.json` is for offline replay. Both source-only live collectors require an operator-supplied `--targets FILE` mapping store labels to authorized HTTPS URLs, for example `{"Example":"https://your-store.example.com"}`. The legacy `measure.py --live NEW_FILE` accepts origins only. `scripts/index.py --measure --out NEW_DIR` accepts product pages too. Both validate the full file before any store read.
 
 
 ## Glama MCP Listing
-
-[![Agent Storefront MCP server](https://glama.ai/mcp/servers/roamloop/agent-storefront/badges/score.svg)](https://glama.ai/mcp/servers/roamloop/agent-storefront)
 
 Browse tool definitions, view maintenance metadata, or test the server using [MCP Inspector](https://glama.ai/mcp/inspector) via the [Glama listing](https://glama.ai/mcp/servers/roamloop/agent-storefront). Also available via PyPI (`uvx agent-storefront mcp`) and the Official MCP Registry (`io.github.roamloop/agent-storefront`).
 

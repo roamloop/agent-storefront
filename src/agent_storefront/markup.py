@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import json
 import re
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
+from .catalog import catalog_json, catalog_scalar
 from .products import amount, code, many, obj, product, text, variant
 from .transport import page_url
 
@@ -107,7 +107,7 @@ class _Reader(HTMLParser):
             try:
                 raw = "".join(self.ld).strip().removeprefix("<!--").removesuffix("-->")
                 if len(self.docs) < 80 and len(raw) <= 1_500_000:
-                    self.docs.append(json.loads(raw))
+                    self.docs.append(catalog_json(raw))
             except (ValueError, RecursionError):
                 pass
             self.ld = None
@@ -137,13 +137,44 @@ def _nodes(data):
             stack.extend(reversed(list(node.values())[:500]))
 
 
+_AVAILABILITY = {
+    "instock": True,
+    "limitedavailability": True,
+    "available": True,
+    "outofstock": False,
+    "soldout": False,
+    "discontinued": False,
+    "unavailable": False,
+    "backorder": False,
+    "preorder": False,
+}
+_SCHEMA_AVAILABILITY = {
+    **{
+        f"{scheme}://{host}/{status}{suffix}": value
+        for scheme in ("http", "https")
+        for host in ("schema.org", "www.schema.org")
+        for status, value in _AVAILABILITY.items()
+        if status not in ("available", "unavailable")
+        for suffix in ("", "/")
+    },
+    **{
+        f"schema:{status}": value
+        for status, value in _AVAILABILITY.items()
+        if status not in ("available", "unavailable")
+    },
+}
+
+
 def _available(value):
-    label = text(value).rsplit("/", 1)[-1].lower().replace(" ", "").replace("_", "")
-    if label in ("instock", "limitedavailability", "available"):
-        return True
-    if label in ("outofstock", "soldout", "discontinued", "unavailable", "backorder", "preorder"):
-        return False
-    return None
+    raw = text(value)
+    if not raw:
+        return None
+    low = raw.lower()
+    if low in _SCHEMA_AVAILABILITY:
+        return _SCHEMA_AVAILABILITY[low]
+    if "/" in raw or ":" in raw:
+        return None
+    return _AVAILABILITY.get(low.replace(" ", "").replace("_", ""))
 
 
 def _shipping(node):
@@ -261,7 +292,7 @@ class Page:
                 for target in many(n.get("itemOffered"))[:100]:
                     if key := self._key(self.resolve(target)):
                         self.offers_for.setdefault(key, []).append(n)
-                if n.get("name") and (n.get("sku") or n.get("productID")):
+                if n.get("name") and (n.get("sku") is not None or n.get("productID") is not None):
                     named_offers.append(n)
         grouped = set()
         for g in groups[:30]:
@@ -293,7 +324,12 @@ class Page:
 
     @staticmethod
     def _key(p):
-        return text(p.get("@id") or p.get("sku") or p.get("productID") or p.get("name"))
+        return (
+            text(p.get("@id"))
+            or catalog_scalar(p.get("sku"), "sku")
+            or catalog_scalar(p.get("productID"), "productID")
+            or text(p.get("name"))
+        )
 
     def _product(self, p, children):
         title = text(p.get("name"))
@@ -304,9 +340,9 @@ class Page:
         url = page_url(self.origin, p.get("url")) or self.url
         handle = urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
         pid = (
-            p.get("productGroupID")
-            or p.get("productID")
-            or p.get("sku")
+            catalog_scalar(p.get("productGroupID"), "productGroupID")
+            or catalog_scalar(p.get("productID"), "productID")
+            or catalog_scalar(p.get("sku"), "sku")
             or p.get("@id")
             or handle
             or title
@@ -323,8 +359,15 @@ class Page:
                     self.currencies.add(unit)
                 if "Offer" in _types(offer) and unit and amount(price, unit) is not None:
                     self.signals.add("offer")
-                sku = offer.get("sku") or child.get("sku")
-                vid = sku or child.get("productID") or offer.get("@id") or child.get("@id")
+                sku = catalog_scalar(offer.get("sku"), "sku") or catalog_scalar(
+                    child.get("sku"), "sku"
+                )
+                vid = (
+                    sku
+                    or catalog_scalar(child.get("productID"), "productID")
+                    or offer.get("@id")
+                    or child.get("@id")
+                )
                 variants.append(
                     variant(
                         vid,

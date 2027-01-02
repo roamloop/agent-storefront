@@ -14,7 +14,7 @@ The local handoff also includes two dated, minimized MCP sessions in `proof/`. S
 
 ## Runtime
 
-Agent Storefront 1.0.0 is distributed under [Apache-2.0](LICENSE). It has **no third-party Python runtime dependencies**. Python 3.11 or later and its standard library are supplied by the operator under the [Python license and included component notices](https://docs.python.org/3/license.html) (PSF-2.0 and the terms documented there). The standalone HTML needs a modern browser. It does not bundle a browser, fonts, external scripts or UI libraries.
+Agent Storefront 1.0.1 is distributed under [Apache-2.0](LICENSE). It has **no third-party Python runtime dependencies**. Python 3.11 or later and its standard library are supplied by the operator under the [Python license and included component notices](https://docs.python.org/3/license.html) (PSF-2.0 and the terms documented there). The standalone HTML needs a modern browser. It does not bundle a browser, fonts, external scripts or UI libraries.
 
 ## Build and development
 

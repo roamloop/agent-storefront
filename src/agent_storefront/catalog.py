@@ -19,12 +19,46 @@ CURRENCIES = frozenset(
 MAX_CENTS = 10**10
 QUERY_LIMIT = 180
 MAX_SAFE_ID = 2**53 - 1
+# The offline Studio receives these same keys and spellings at export time.
+ID_FIELDS = ("id", "variant_id", "product_id", "sku", "handle")
+FLAG_TEXT = {
+    "true": True,
+    "yes": True,
+    "1": True,
+    "instock": True,
+    "in_stock": True,
+    "false": False,
+    "no": False,
+    "0": False,
+    "out": False,
+    "outofstock": False,
+    "soldout": False,
+    "discontinued": False,
+    "out_of_stock": False,
+}
+# Match the whole availability URL. A suffix such as "/1" or "/no" proves nothing.
+FLAG_TEXT.update(
+    {
+        f"{scheme}://schema.org/{status}{suffix}": FLAG_TEXT[status]
+        for scheme in ("http", "https")
+        for status in ("instock", "outofstock", "soldout", "discontinued")
+        for suffix in ("", "/")
+    }
+)
+# Use a fixed alphabet for generated URL keys. The Unicode tables behind
+# Python's \w and the browser's letter classes change between releases.
+SLUG_BREAK = (
+    r"[^A-Za-z0-9_.À-ÖØ-öø-ÿĀ-ɏΑ-ΡΣ-Ωα-ωА-яЁёא-תء-ي०-९"
+    r"ぁ-ゖァ-ヺー㐀-䶿一-鿿가-힣-]+"
+)
 
 
 def catalog_query(value):
     """Validate the original Unicode code points before trimming or discovery."""
     if not isinstance(value, str) or len(value) > QUERY_LIMIT:
         raise ValueError(f"Use a text query of at most {QUERY_LIMIT} Unicode characters")
+    if "\r" in value or "\n" in value:
+        raise ValueError("Use a single line for the catalog query")
     return value.strip()
 
 
@@ -46,60 +80,91 @@ def _currency(value):
     return c if re.fullmatch("[A-Z]{3}", c) else None
 
 
-def _stock(value):
-    s = str(value).strip().lower().rstrip("/").rsplit("/", 1)[-1]
-    if s in {"true", "yes", "1", "instock", "in_stock"}:
-        return True
-    if s in {"false", "no", "0", "out", "outofstock", "soldout", "discontinued", "out_of_stock"}:
-        return False
-    return None
+def stock_flag(value):
+    """Only a literal boolean, exact zero/one or a known text value can confirm a flag."""
+    if type(value) is bool:
+        return value
+    if type(value) in (int, Decimal):
+        return bool(value) if value in (0, 1) else None
+    if not isinstance(value, str) or "\ufeff" in value:
+        return None
+    return FLAG_TEXT.get(value.strip().lower())
 
 
 def _str(value):
     return str(value if value is not None else "").strip()
 
 
-def _catalog_record(record, number):
-    """Canonicalize only identifier fields, before alias checks or grouping."""
+class CatalogValueError(ValueError):
+    """A key or choice cannot be represented without guessing its spelling."""
+
+
+def catalog_scalar(value, field, number=None):
+    """Keep text opaque. A float has already lost the original token's precision."""
+    if value is None or isinstance(value, str):
+        return _str(value)
+    if type(value) is int and -MAX_SAFE_ID <= value <= MAX_SAFE_ID:
+        return str(value)
+    if (
+        type(value) is Decimal
+        and value.is_finite()
+        and -MAX_SAFE_ID <= value <= MAX_SAFE_ID
+        and value == value.to_integral_value()
+    ):
+        return str(int(value))
+    where = f" at row {number}" if number is not None else ""
+    raise CatalogValueError(f"Use text or a safe integer for {field}{where}")
+
+
+def catalog_record(record, number=None):
+    """Canonicalize identifiers before alias checks, fallbacks or grouping."""
     row = record.copy()
-    for field in ("id", "variant_id", "product_id", "sku"):
-        if field not in row:
-            continue
-        value = row[field]
-        if value is None or isinstance(value, str):
-            row[field] = _str(value)
-        elif (
-            type(value) in (int, float, Decimal)
-            and (not isinstance(value, Decimal) or value.is_finite())
-            and -MAX_SAFE_ID <= value <= MAX_SAFE_ID
-            and value == int(value)
-        ):
-            row[field] = str(int(value))
-        else:
-            raise ValueError(f"Use text or a safe integer for {field} at row {number}")
+    for field in ID_FIELDS:
+        if field in row:
+            row[field] = catalog_scalar(row[field], field, number)
     return row
 
 
-def _variant_id(row, number):
-    explicit, other = row.get("variant_id"), row.get("id")
+def _record_id(row, field, number):
+    explicit, other = row.get(field), row.get("id")
     if explicit and other and explicit != other:
-        raise ValueError(f"Product {number} has conflicting variant_id and id values")
-    return explicit or other or row.get("sku", "")
+        raise ValueError(f"Product {number} has conflicting {field} and id values")
+    return explicit or other or ""
 
 
-def option_values(row):
-    """Copy explicit variant option values without propagating extra source fields."""
+def option_values(row, number=None):
+    """A lost option can turn an ambiguous search into a confirmed purchase."""
 
     def items(key):
         data = row.get(key)
-        return data if isinstance(data, list) else []
+        if _blank(data):
+            return []
+        if not isinstance(data, list):
+            raise CatalogValueError(f"Expected a list of {key}")
+        return data
 
-    values = [*items("option_values"), *(row.get(f"option{i}") for i in (1, 2, 3))]
-    values.extend(o.get("value") for o in items("selectedOptions") if isinstance(o, dict))
-    values.extend(
-        o.get("option") or o.get("value") for o in items("attributes") if isinstance(o, dict)
-    )
-    return list(dict.fromkeys(_str(v) for v in values if type(v) in (str, int) and _str(v)))
+    values = []
+    for value in items("option_values"):
+        if _blank(value):
+            raise CatalogValueError("Expected a value in option_values")
+        values.append(catalog_scalar(value, "option_values", number))
+    for key in ("option1", "option2", "option3"):
+        values.append(catalog_scalar(row.get(key), key, number))
+    for key, field in (
+        ("selectedOptions", "value"),
+        ("attributes", "option"),
+        ("options", "label"),
+    ):
+        for entry in items(key):
+            if not isinstance(entry, dict):
+                raise CatalogValueError(f"Expected an option object in {key}")
+            value = entry.get(field)
+            if key == "attributes" and _blank(value):
+                value = entry.get("value")
+            if _blank(value):
+                raise CatalogValueError(f"Expected a value in {key}")
+            values.append(catalog_scalar(value, key, number))
+    return list(dict.fromkeys(filter(None, values)))
 
 
 def _safe_link(value, base):
@@ -161,9 +226,12 @@ def _read_price(row, number, *defaults):
     return value, cur
 
 
-def _read_stock(row, number):
-    flags = {_stock(row[k]) for k in ("in_stock", "available") if not _blank(row.get(k))}
+def read_stock(row, number=None, *, fields=("in_stock", "available")):
+    """Conflicts invalidate a local row and cannot confirm a remote offer."""
+    flags = {stock_flag(row[k]) for k in fields if not _blank(row.get(k))}
     if len(flags) > 1:
+        if number is None:
+            return None
         raise ValueError(f"Conflicting in_stock and available values at row {number}")
     return next(iter(flags), None)
 
@@ -175,13 +243,15 @@ def _identified(rows):
     for number, row in rows:
         if not isinstance(row, dict):
             raise TypeError(f"Expected a catalog object at row {number}")
-        row = _catalog_record(row, number)
-        title = _str(row.get("title") or row.get("name"))
+        row = catalog_record(row, number)
+        title = catalog_scalar(row.get("title"), "title", number) or catalog_scalar(
+            row.get("name"), "name", number
+        )
         if not title:
             raise ValueError(f"Missing title at row {number}")
-        handle = _str(row.get("handle"))
-        explicit = _str(row.get("product_id")) or handle
-        slug = re.sub(r"[^\w.-]+", "-", title.lower()).strip("-") or "product"
+        handle = row.get("handle", "")
+        explicit = row.get("product_id") or handle
+        slug = re.sub(SLUG_BREAK, "-", title).lower().strip("-") or "product"
         if explicit:
             reserved.add(explicit)
         else:
@@ -205,7 +275,7 @@ def _parse_records(rows, store_name, base_url):
     seen = set()
     for number, row, title, handle, pid in _identified(rows):
         sku = row.get("sku", "")
-        vid = _variant_id(row, number)
+        vid = _record_id(row, "variant_id", number) or sku
         if len(vid) > QUERY_LIMIT:
             raise ValueError(
                 f"Use at most {QUERY_LIMIT} characters for variant_id/SKU at row {number}"
@@ -237,14 +307,15 @@ def _parse_records(rows, store_name, base_url):
             {
                 "variant_id": vid,
                 "sku": sku,
-                "title": _str(row.get("variant") or row.get("variant_title")),
+                "title": catalog_scalar(row.get("variant"), "variant", number)
+                or catalog_scalar(row.get("variant_title"), "variant_title", number),
                 "price_cents": price,
                 "currency": cur,
-                "in_stock": _read_stock(row, number),
-                "requires_shipping": _stock(row.get("requires_shipping")) is not False,
+                "in_stock": read_stock(row, number),
+                "requires_shipping": stock_flag(row.get("requires_shipping")) is not False,
             }
         )
-        if values := option_values(row):
+        if values := option_values(row, number):
             p["variants"][-1]["option_values"] = values
     products = list(grouped.values())
     if not products:
@@ -306,25 +377,26 @@ def parse_catalog_csv(csv_text, store_name="Custom Store", base_url=DEFAULT_ORIG
     return _parse_records(records(), store_name, base_url)
 
 
-def parse_shopify_products_json(payload, base_url, currency=None):
+def parse_shopify_products_json(payload, base_url, currency=None, *, strict=False):
     """Shopify products.json quotes major units, frequently omitting ISO currency."""
     products = []
     if not isinstance(payload, dict) or not isinstance(payload.get("products"), list):
         return products
     for number, p in enumerate(payload["products"], 1):
-        if not isinstance(p, dict) or not p.get("title") or not isinstance(p.get("variants"), list):
+        if not isinstance(p, dict) or not isinstance(p.get("variants"), list):
             continue
-        p = _catalog_record(p, number)
-        pid = p.get("product_id") or p.get("id") or _str(p.get("handle"))
-        if not pid:
+        p = catalog_record(p, number)
+        pid = _record_id(p, "product_id", number) or p.get("handle", "")
+        title = catalog_scalar(p.get("title"), "title", number)
+        if not pid or not title:
             continue
         variants = []
         unit = None
         for v in p["variants"]:
             if not isinstance(v, dict):
                 continue
-            v = _catalog_record(v, number)
-            vid = _variant_id(v, number)
+            v = catalog_record(v, number)
+            vid = _record_id(v, "variant_id", number) or v.get("sku", "")
             if not vid:
                 continue
             price, cur = _read_price(
@@ -334,23 +406,23 @@ def parse_shopify_products_json(payload, base_url, currency=None):
             variants.append(
                 {
                     "variant_id": vid,
-                    "title": _str(v.get("title")),
+                    "title": catalog_scalar(v.get("title"), "title", number),
                     "sku": v.get("sku", ""),
                     "price_cents": price,
                     "currency": cur,
-                    "in_stock": _read_stock(v, number),
-                    "requires_shipping": _stock(v.get("requires_shipping")) is not False,
+                    "in_stock": read_stock(v, number),
+                    "requires_shipping": stock_flag(v.get("requires_shipping")) is not False,
                 }
             )
-            if values := option_values(v):
+            if values := option_values(v, number):
                 variants[-1]["option_values"] = values
         if variants:
-            handle = _str(p.get("handle"))
+            handle = p.get("handle", "")
             products.append(
                 {
                     "product_id": pid,
                     "handle": handle,
-                    "title": _str(p["title"]),
+                    "title": title,
                     "vendor": _str(p.get("vendor")),
                     "category": _str(p.get("product_type")),
                     "description": "",
@@ -359,6 +431,16 @@ def parse_shopify_products_json(payload, base_url, currency=None):
                     "variants": variants,
                 }
             )
+    if strict and (
+        len(products) != len(payload["products"])
+        or any(
+            not isinstance(source, dict)
+            or not isinstance(source.get("variants"), list)
+            or len(p["variants"]) != len(source["variants"])
+            for p, source in zip(products, payload["products"])
+        )
+    ):
+        raise ValueError("Each imported product and variant needs an identifier")
     return products
 
 
@@ -381,7 +463,7 @@ class _LdScripts(HTMLParser):
     def handle_data(self, data):
         if self.on:
             try:
-                self.objects.extend(_as_list(json.loads(data)))
+                self.objects.extend(_as_list(catalog_json(data)))
             except (ValueError, RecursionError):
                 pass
 
@@ -406,7 +488,9 @@ def parse_jsonld_products(html, base_url):
             for number, offer in enumerate(offers, 1):
                 if not isinstance(offer, dict) or "Offer" not in _as_list(offer.get("@type")):
                     continue
-                sku = _str(offer.get("sku") or (obj.get("sku") if len(offers) == 1 else ""))
+                sku = catalog_scalar(offer.get("sku"), "sku", number)
+                if not sku and len(offers) == 1:
+                    sku = catalog_scalar(obj.get("sku"), "sku", number)
                 if not sku:
                     continue
                 price, cur = _read_price(
@@ -417,19 +501,19 @@ def parse_jsonld_products(html, base_url):
                     {
                         "variant_id": sku,
                         "sku": sku,
-                        "title": _str(offer.get("name")),
+                        "title": catalog_scalar(offer.get("name"), "name", number),
                         "price_cents": price,
                         "currency": cur,
-                        "in_stock": _stock(offer.get("availability")),
+                        "in_stock": stock_flag(offer.get("availability")),
                         "requires_shipping": True,
                     }
                 )
             if variants:
                 out.append(
                     {
-                        "product_id": _str(
-                            obj.get("productID") or obj.get("sku") or variants[0]["sku"]
-                        ),
+                        "product_id": catalog_scalar(obj.get("productID"), "productID")
+                        or catalog_scalar(obj.get("sku"), "sku")
+                        or variants[0]["sku"],
                         "title": _str(obj.get("name")),
                         "url": _safe_link(obj.get("url"), base_url),
                         "description": "",
@@ -443,7 +527,23 @@ def parse_jsonld_products(html, base_url):
 
 
 def _invalid_number(_token):
-    raise ValueError("Use finite JSON numbers")
+    raise CatalogValueError("Use finite JSON numbers")
+
+
+def _json_integer(token):
+    # Huge integers exceed Python's int-string limit. Keep the exact value so
+    # the affected field can reject it instead of dropping the entire response.
+    return int(token) if len(token) <= 17 else Decimal(token)
+
+
+def catalog_json(text):
+    """Decode local and mounted catalog tokens before any binary rounding."""
+    try:
+        return json.loads(
+            text, parse_int=_json_integer, parse_float=Decimal, parse_constant=_invalid_number
+        )
+    except InvalidOperation as exc:
+        raise CatalogValueError("Invalid JSON number") from exc
 
 
 def load_catalog_file(path: Path):
@@ -452,11 +552,7 @@ def load_catalog_file(path: Path):
     text = path.read_text(encoding="utf-8-sig")
     if path.suffix.lower() == ".csv":
         return parse_catalog_csv(text, "Local catalog")
-    # Never round a supplied JSON number to a binary float before validating it.
-    try:
-        data = json.loads(text, parse_float=Decimal, parse_constant=_invalid_number)
-    except InvalidOperation as exc:
-        raise ValueError("Invalid JSON number") from exc
+    data = catalog_json(text)
     if isinstance(data, list):
         return parse_catalog_records(data, "Local catalog")
     if (
@@ -481,12 +577,14 @@ def load_catalog_file(path: Path):
                 or not p["variants"]
             ):
                 raise ValueError("Each product needs variants")
-            p = _catalog_record(p, number)
+            p = catalog_record(p, number)
             item = {
                 k: _str(p.get(k))
-                for k in ("product_id", "title", "vendor", "category", "description", "handle")
+                for k in ("vendor", "category", "description", "handle")
                 if type(p.get(k)) in (str, int)
             }
+            item["product_id"] = _record_id(p, "product_id", number) or p.get("handle", "")
+            item["title"] = catalog_scalar(p.get("title"), "title", number)
             if not item.get("product_id") or not item.get("title"):
                 raise ValueError("Catalog products require product_id and title")
             item["url"] = _safe_link(p.get("url"), base) if p.get("url") else ""
@@ -495,19 +593,19 @@ def load_catalog_file(path: Path):
             for v in p["variants"]:
                 if not isinstance(v, dict) or "price_cents" not in v or "price" in v:
                     raise ValueError("Use price_cents throughout a compiled catalog")
-                v = _catalog_record(v, number)
+                v = catalog_record(v, number)
                 price, cur = _read_price(v, number, p.get("currency"), data.get("currency"))
                 var = {
-                    "variant_id": _variant_id(v, number),
+                    "variant_id": _record_id(v, "variant_id", number) or v.get("sku", ""),
                     "price_cents": price,
                     "currency": cur,
-                    "in_stock": _read_stock(v, number),
+                    "in_stock": read_stock(v, number),
                 }
-                var["title"] = v.get("title") if isinstance(v.get("title"), str) else ""
+                var["title"] = catalog_scalar(v.get("title"), "title", number)
                 var["sku"] = v.get("sku", "")
-                var["requires_shipping"] = _stock(v.get("requires_shipping")) is not False
+                var["requires_shipping"] = stock_flag(v.get("requires_shipping")) is not False
                 unit = check_unit(cur, price is not None, number, unit)
-                if values := option_values(v):
+                if values := option_values(v, number):
                     var["option_values"] = values
                 item["variants"].append(var)
             products.append(item)
@@ -518,14 +616,7 @@ def load_catalog_file(path: Path):
             "source_type": "catalog_json",
             "products": products,
         }
-    products = parse_shopify_products_json(data, base)
-    # Network discovery can skip unidentified products. Local compilation must
-    # account for every supplied row before the compiler writes anything.
-    if len(products) != len(data["products"]) or any(
-        len(p["variants"]) != len(source["variants"])
-        for p, source in zip(products, data["products"])
-    ):
-        raise ValueError("Each imported product and variant needs an identifier")
+    products = parse_shopify_products_json(data, base, strict=True)
     return {
         "store_name": name,
         "base_url": base,

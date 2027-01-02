@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .catalog import QUERY_LIMIT, CatalogCurrencyError, catalog_query
+from .catalog import QUERY_LIMIT, CatalogCurrencyError, CatalogValueError, catalog_query
 from .compiler import BUILTIN_DEMO_CATALOG, StorefrontRuntime, compile_storefront_bundle
 from .rpc import stdio
 from .scanner import load_catalog_file, scan_live_store
@@ -224,7 +224,9 @@ def main(argv=None):
         return 2
     except (ValueError, TypeError, RecursionError) as exc:
         print(
-            str(exc) if type(exc) in (ValueError, CatalogCurrencyError) else "Invalid catalog",
+            str(exc)
+            if type(exc) in (ValueError, CatalogCurrencyError, CatalogValueError)
+            else "Invalid catalog",
             file=sys.stderr,
         )
         return 2

@@ -10,7 +10,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from unittest.mock import patch
 
-from agent_storefront import USER_AGENT
+from agent_storefront import USER_AGENT, __version__
 from agent_storefront.cli import main
 from agent_storefront.contracts import build_ucp_manifest
 from agent_storefront.discovery import BUY, POLICY
@@ -533,7 +533,7 @@ class TestLiveTools(Offline):
         rows = [json.loads(x) for x in capture.getvalue().splitlines()]
         self.assertEqual(len(rows), 3)
         self.assertEqual(rows[0]["error"]["code"], -32700)
-        self.assertEqual(rows[1]["result"]["serverInfo"]["version"], "1.0.0")
+        self.assertEqual(rows[1]["result"]["serverInfo"]["version"], __version__)
         self.assertEqual(len(rows[2]["result"]["tools"]), 6)
         with redirect_stderr(StringIO()):
             self.assertEqual(main(["mount", BASE, "--cache-ttl", "-1"]), 2)

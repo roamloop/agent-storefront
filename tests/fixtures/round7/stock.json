@@ -1,0 +1,4 @@
+[
+  {"title":"Stand","variant_id":"70","sku":"CONTROL","price_usd":"10","in_stock":true},
+  {"title":"Tea","variant_id":"80","sku":"TEA-1","price_usd":"10","in_stock":1.0}
+]

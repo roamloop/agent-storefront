@@ -6,6 +6,7 @@ import io
 import json
 import re
 import runpy
+import struct
 import sys
 import tempfile
 import threading
@@ -22,7 +23,7 @@ from evidence import digest, public_record
 from test_hardening import indexer
 from test_live import BASE, GRAPH, OTHER, WOO, Network, Offline, gql, graph, response, woo
 
-from agent_storefront import scanner
+from agent_storefront import __version__, scanner
 from agent_storefront.audit import audit
 from agent_storefront.catalog import CURRENCIES, parse_catalog_csv
 from agent_storefront.cli import main
@@ -649,6 +650,30 @@ class TestFieldwork(Offline):
 
 
 class TestPromise(unittest.TestCase):
+    def test_pages_social_preview_and_reserved_hero(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(sys, "argv", ["build_pages.py", "--out", tmp]),
+            patch.object(sys, "path", sys.path.copy()),
+            redirect_stdout(io.StringIO()),
+        ):
+            runpy.run_path(str(ROOT / "scripts" / "build_pages.py"), run_name="__main__")
+            page = (Path(tmp) / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(page, EXPLORER)
+            png = (Path(tmp) / "og-preview.png").read_bytes()
+            self.assertEqual(png, (ROOT / "og-preview.png").read_bytes())
+            self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(struct.unpack(">II", png[16:24]), (1200, 630))
+        tags = dict(re.findall(r'<meta (?:property|name)="([^"]+)" content="([^"]+)"', page))
+        self.assertIn("Agent Storefront", tags["og:title"])
+        self.assertTrue(tags["og:description"])
+        self.assertEqual(tags["og:url"], "https://roamloop.github.io/storefront/")
+        self.assertEqual(tags["og:image"], tags["og:url"] + "og-preview.png")
+        self.assertEqual(tags["twitter:card"], "summary_large_image")
+        hero = page.partition('<section class="hero"')[2].partition("</section>")[0]
+        self.assertIn("mount https://your-store.example.com", hero)
+        self.assertNotIn("allbirds.com", hero.lower())
+
     def test_04_keyboard_does_not_activate_close(self):
         code = EXPLORER.split("e.target===el('q')&&shown.length")[-1].split(
             "openBrand(shown[0],shown)"
@@ -662,8 +687,12 @@ class TestPromise(unittest.TestCase):
         self.assertIn("518.92", README)
         self.assertIn("8 local", README)
         self.assertIn("6 mounted", README)
-        first = re.search(r"!\[.*?\]\((.*?)\)", README)[1]
-        self.assertIn("sample-order", first)
+        glama = "https://glama.ai/mcp/servers/roamloop/agent-storefront"
+        badge = f"[![Agent Storefront MCP server]({glama}/badges/score.svg)]({glama})"
+        self.assertIn(badge, README.splitlines()[:6])
+        self.assertEqual(README.count(badge), 1)
+        first_screenshot = re.search(r"^!\[.*?\]\((.*?)\)", README, re.MULTILINE)[1]
+        self.assertIn("sample-order", first_screenshot)
         self.assertNotIn("uvx --from .", EXPLORER)
         self.assertNotIn("Run in the project folder", EXPLORER)
         self.assertIn("https://github.com/roamloop/agent-storefront", EXPLORER)
@@ -708,7 +737,9 @@ class TestPromise(unittest.TestCase):
 
     def test_14_export_disclosure_and_install_scope(self):
         self.assertIn("HTML and ZIP exports contain", README)
-        self.assertIn("github.com/roamloop/agent-storefront/releases/tag/v1.0.0", README.lower())
+        self.assertIn(
+            f"github.com/roamloop/agent-storefront/releases/tag/v{__version__}", README.lower()
+        )
         self.assertIn("4 MB", README)
         self.assertIn("8 MB", README)
         self.assertIn("5,000", README)

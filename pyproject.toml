@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-storefront"
-version = "1.0.0"
+version = "1.0.1"
 description = "Mount live storefronts as read-only MCP tools for product search, policy answers and checkout links."
 readme = "PACKAGE.md"
 license = "Apache-2.0"

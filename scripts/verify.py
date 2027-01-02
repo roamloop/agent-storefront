@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import base64
 import csv
 import hashlib
@@ -15,6 +16,7 @@ import zipfile
 from collections import Counter
 from datetime import datetime
 from decimal import Decimal
+from email import message_from_bytes
 from pathlib import Path
 
 if __name__ == "__main__":
@@ -1041,23 +1043,26 @@ def patch():
     }
 
 
-def wheel():
+def check_wheel(path):
+    """Verify a fresh local build independently of the archived browser and network ledger."""
     pkg = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
     meta = json.loads((ROOT / "server.json").read_bytes())
     assert __version__ == pkg["version"] == meta["version"] == meta["packages"][0]["version"]
-    assert __version__ == "1.0.0"
+    assert path.name == f"agent_storefront-{__version__}-py3-none-any.whl"
+    assert pkg["name"] == meta["packages"][0]["identifier"] == "agent-storefront"
+    assert not pkg.get("dependencies")
     assert meta["packages"][0]["packageArguments"][1]["default"] == "https://your-store.example.com"
-    assert list(ROOT.rglob("*.whl")) == [WHEEL]
-    with zipfile.ZipFile(WHEEL) as z:
+    with zipfile.ZipFile(path) as z:
         assert z.testzip() is None
+        assert len(z.namelist()) == len(set(z.namelist()))
         record_path = f"agent_storefront-{__version__}.dist-info/RECORD"
         records = list(csv.reader(io.StringIO(z.read(record_path).decode("utf-8"))))
         assert Counter(r[0] for r in records) == Counter(z.namelist())
-        for path, digest, size in records:
-            if path == record_path:
+        for name, digest, size in records:
+            if name == record_path:
                 assert not digest and not size
                 continue
-            payload = z.read(path)
+            payload = z.read(name)
             encoded = (
                 base64.urlsafe_b64encode(hashlib.sha256(payload).digest()).decode().rstrip("=")
             )
@@ -1071,17 +1076,34 @@ def wheel():
                 z.read(f"agent_storefront-{__version__}.dist-info/licenses/{name}")
                 == (ROOT / name).read_bytes()
             )
-        md = z.read(f"agent_storefront-{__version__}.dist-info/METADATA").decode()
+        raw = z.read(f"agent_storefront-{__version__}.dist-info/METADATA")
+        headers = message_from_bytes(raw)
+        assert headers["Name"] == pkg["name"] and headers["Version"] == __version__
+        assert headers["Requires-Python"] == pkg["requires-python"]
+        assert not headers.get_all("Requires-Dist")
+        md = raw.decode()
         assert "License-File: THIRD_PARTY_NOTICES.md" in md
         assert "Requires-Dist:" not in md and "<!-- mcp-name: " + meta["name"] + " -->" in md
         assert (ROOT / pkg["readme"]).read_text(encoding="utf-8").strip() in md
         assert "proof/" not in md and "uvx --from ." not in md
         assert "https://github.com/roamloop/agent-storefront" in md
         assert not any("/proof/" in n or n.startswith("proof/") for n in z.namelist())
+    return {
+        "name": path.name,
+        "bytes": path.stat().st_size,
+        "sha256": sha(path),
+        "record_entries": len(records),
+        "runtime_dependencies": headers.get_all("Requires-Dist", []),
+    }
+
+
+def wheel():
+    assert list(ROOT.rglob("*.whl")) == [WHEEL]
+    checked = check_wheel(WHEEL)
     saved = load("package-checks.json")
     assert saved["build"]["wheel_sha256"] == sha(WHEEL)
     assert saved["build"]["wheel_bytes"] == WHEEL.stat().st_size
-    assert saved["build"]["wheel_record_entries_checked"] == len(records)
+    assert saved["build"]["wheel_record_entries_checked"] == checked["record_entries"]
     assert saved["build"]["second_wheel_sha256"] == sha(WHEEL)
     assert saved["offline_uvx_demo"]["tools"] == 8
     assert saved["studio_sha256"] == sha(ROOT / "studio-v1.html")
@@ -1213,6 +1235,14 @@ def compatibility():
 
 def main():
     assert __debug__, "Run with Python assertions enabled"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--wheel", type=Path, help="Check only the specified local wheel and source"
+    )
+    args = parser.parse_args()
+    if args.wheel:
+        print(json.dumps(check_wheel(args.wheel), indent=2))
+        return
     if not WHEEL.is_file() or not (PROOF / "terminal-mount.json").is_file():
         raise SystemExit(
             "Full evidence checks require the local handoff with proof/ and its wheel. "

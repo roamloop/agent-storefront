@@ -16,7 +16,9 @@ For the bilingual Explorer, run `agent-storefront export-ui --out studio-v1.html
 
 Search with the whole SKU or variant ID, optionally after the complete product title. You can also enter whole option values, such as `Blue Large` for two separate fields. Keep searches within 180 Unicode code points. Copy non-ASCII characters exactly in IDs, titles and options. Choose a row for suggestions, ties and sold-out options.
 
-Use strings for JSON identifiers to preserve spelling. Numeric IDs must be safe integers. Numeric `81.0` becomes `"81"` and the string `"81.0"` stays distinct. Keep byte order marks at the start of the file.
+Use strings for IDs, handles, SKUs, option values and variant names to preserve their spelling. JSON numbers in these fields must be safe integers. Numeric `81.0` becomes `"81"` and the string `"81.0"` stays distinct. Keep byte order marks at the start of the file.
+
+Stock and shipping flags accept booleans, text such as `yes` and `no`, and JSON numbers exactly equal to zero or one. Unknown stock blocks a receipt. Unknown shipping retains the delivery fee.
 
 ## Connect an MCP client
 

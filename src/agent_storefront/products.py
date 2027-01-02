@@ -8,7 +8,15 @@ from decimal import Decimal, InvalidOperation
 from html import unescape
 from urllib.parse import quote
 
-from .catalog import catalog_query, option_values
+from .catalog import (
+    CatalogValueError,
+    catalog_query,
+    catalog_record,
+    catalog_scalar,
+    option_values,
+    read_stock,
+    stock_flag,
+)
 from .transport import page_url
 
 
@@ -49,14 +57,12 @@ def text(x, n=200):
         return re.sub(
             r"[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]", "", " ".join(plain.split())[:n]
         )
-    return str(x)[:n] if type(x) in (int, float) else ""
+    return str(x)[:n] if type(x) in (int, float, Decimal) else ""
 
 
 def _spelling(value):
     """Do not decode entities, collapse spaces or clip a field into a different key."""
-    if type(value) not in (str, int):
-        return ""
-    raw = str(value).strip()
+    raw = catalog_scalar(value, "catalog field")
     # Do not print terminal controls or silently join the pieces around them.
     return re.sub(r"[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069\ud800-\udfff]", "�", raw)
 
@@ -111,7 +117,7 @@ def variant(vid, name, sku, price, currency, stock, *, minor=None, link=False):
 
 def product(pid, handle, title, url, variants, *, more=False):
     return {
-        "product_id": text(pid) or None,
+        "product_id": _spelling(pid) or None,
         "handle": text(handle) or None,
         "title": _spelling(title),
         "url": url,
@@ -126,50 +132,111 @@ def connection(doc):
     return seq(obj(doc).get("nodes")) or [obj(e).get("node") for e in seq(obj(doc).get("edges"))]
 
 
+def _shopify_id(record, alias, resource):
+    """Check both declared identifiers before trusting a platform-specific cart key."""
+    keys = {numeric_id(record[key], resource) for key in ("id", alias) if record.get(key)}
+    if len(keys) != 1 or "" in keys:
+        raise CatalogValueError("Missing, invalid or conflicting Shopify IDs")
+    return keys.pop()
+
+
+def _shopify_variant(row, currency, plan):
+    v = catalog_record(row)
+    vid = _shopify_id(v, "variant_id", "ProductVariant")
+    price = v.get("price")
+    item = variant(
+        vid,
+        v.get("title"),
+        v.get("sku"),
+        obj(price).get("amount", price),
+        obj(price).get("currencyCode") or v.get("currency") or currency,
+        read_stock(v, fields=("availableForSale", "available", "in_stock")),
+        link=v.get("requiresSellingPlan") is not True and plan is not True,
+    )
+    if values := option_values(v):
+        item["option_values"] = values
+    return item
+
+
+def unconfirmed(item, withdrawn=()):
+    """Keep manual choices and withdrawals, without positive stock or link evidence."""
+    return {
+        **item,
+        "incomplete": True,
+        "variants": [
+            {
+                **v,
+                "in_stock": False
+                if v["in_stock"] is False or v["variant_id"] in withdrawn
+                else None,
+                "checkout_link": False,
+            }
+            for v in item["variants"]
+        ],
+    }
+
+
+def _checked_page(products, incomplete):
+    """Compare canonical identities before any product can enter the session cache."""
+    out = []
+    seen_products, seen_variants = {}, set()
+    for view in products:
+        pid = view["product_id"]
+        if seen_products.get(pid) == view:
+            continue  # The same node can occur in several results.
+        ids = {v["variant_id"] for v in view["variants"]}
+        if (
+            pid in seen_products
+            or len(ids) != len(view["variants"])
+            or seen_variants.intersection(ids)
+        ):
+            incomplete = True
+        seen_products[pid] = view
+        seen_variants.update(ids)
+        out.append(view)
+    return [unconfirmed(p) for p in out] if incomplete else out
+
+
 def shopify(nodes, origin, currency=None):
     """GraphQL connections and products.json share one conservative projection."""
     out = []
+    incomplete = len(seq(nodes)) > 32
     for raw in seq(nodes)[:32]:
         p = obj(raw)
-        pid = numeric_id(p.get("id"), "Product")
-        handle, title = text(p.get("handle")), _spelling(p.get("title"))
-        if not (title and pid and handle):
+        handle, title = _spelling(p.get("handle")), _spelling(p.get("title"))
+        if not (title and handle):
+            incomplete = True
             continue
+        try:
+            pid = _shopify_id(catalog_record(p), "product_id", "Product")
+        except CatalogValueError:
+            incomplete = True
+            if "id" not in p and "product_id" not in p and isinstance(p.get("variants"), dict):
+                # An unidentified GraphQL stub can still provide a currency hint.
+                continue
+            pid = None
         url = page_url(origin, p.get("onlineStoreUrl")) or page_url(
             origin, "/products/" + quote(handle, safe="-_")
         )
         items = []
         vs = p.get("variants")
         records = connection(vs)
+        if len(records) > 100:
+            incomplete = True
         for row in records[:100]:
-            v = obj(row)
-            vid = numeric_id(v.get("id"))
-            if not vid:
-                continue
-            price = v.get("price")
-            unit = obj(price).get("currencyCode") or v.get("currency") or currency
-            items.append(
-                variant(
-                    vid,
-                    v.get("title"),
-                    v.get("sku"),
-                    obj(price).get("amount", price),
-                    unit,
-                    v.get("availableForSale", v.get("available")),
-                    link=v.get("requiresSellingPlan") is not True
-                    and p.get("requiresSellingPlan") is not True,
-                )
-            )
-            if values := option_values(v):
-                items[-1]["option_values"] = values
+            try:
+                items.append(_shopify_variant(obj(row), currency, p.get("requiresSellingPlan")))
+            except CatalogValueError:
+                # An unseen identifier could outrank any visible option on this page.
+                incomplete = True
         more = obj(obj(vs).get("pageInfo")).get("hasNextPage") or len(records) > 100
         # An empty page can still withdraw eligibility for previously seen options.
-        if items or p.get("requiresSellingPlan") is True:
+        if items or records or p.get("requiresSellingPlan") is True:
             view = product(pid, handle, title, url, items, more=more)
             # Keep the product rule separate from option-level stock and eligibility.
             view["requires_selling_plan"] = boolean(p.get("requiresSellingPlan"))
             out.append(view)
-    return out
+    return _checked_page(out, incomplete)
 
 
 def partial_shopify(nodes, origin, known, detail=None):
@@ -203,38 +270,43 @@ def partial_shopify(nodes, origin, known, detail=None):
             for v in variants
             if obj(v).get("availableForSale") is False
         }
-        item = {**prior, "incomplete": True, "variants": []}
+        item = unconfirmed(prior, withdrawn)
         if p.get("requiresSellingPlan") is True:
             item["requires_selling_plan"] = True
-        for v in prior["variants"]:
-            # Never turn an incomplete read into fresh positive stock evidence.
-            sold = v["in_stock"] is False or v["variant_id"] in withdrawn
-            item["variants"].append(
-                {**v, "in_stock": False if sold else None, "checkout_link": False}
-            )
         out.append(item)
     return out
 
 
 def woo_variant(row, title=None):
-    p = obj(row)
+    p = catalog_record(obj(row))
     money = obj(p.get("prices"))
     unit, exponent = money.get("currency_code"), money.get("currency_minor_unit")
     value = money.get("price") if type(exponent) is int else None
     vid = numeric_id(p.get("id"))
+    if not vid:
+        raise CatalogValueError("Missing or invalid WooCommerce ID")
     result = variant(
         vid,
         title or p.get("name"),
         p.get("sku"),
         value,
         unit,
-        p.get("is_in_stock"),
+        stock_flag(p.get("is_in_stock")),
         minor=exponent,
         link=p.get("is_purchasable") is True
         and p.get("type") in ("simple", "variation")
         and not p.get("has_options")
         and not p.get("is_password_protected"),
     )
+    # Parent terms describe the offered range, not a buyer's chosen option.
+    if p.get("type") in ("simple", "variable") and isinstance(p.get("attributes"), list):
+        p["attributes"] = [
+            a
+            for a in p["attributes"]
+            if not (
+                isinstance(obj(a).get("terms"), list) and "option" not in a and "value" not in a
+            )
+        ]
     if values := option_values(p):
         result["option_values"] = values
     return result
@@ -243,21 +315,16 @@ def woo_variant(row, title=None):
 def woocommerce(rows, origin):
     out = []
     for row in seq(rows)[:32]:
-        p = obj(row)
+        p = catalog_record(obj(row))
         pid = numeric_id(p.get("id"))
-        if not pid or not p.get("name") or not isinstance(p.get("prices"), dict):
+        if not p.get("name") or not isinstance(p.get("prices"), dict):
             continue
         variants = []
         if p.get("type") == "variable":
             for opt in seq(p.get("variations"))[:100]:
                 v = obj(opt)
-                vid = numeric_id(v.get("id"))
-                details = [
-                    text(obj(a).get("value") or obj(a).get("option"))
-                    for a in seq(v.get("attributes"))
-                ]
-                if vid:
-                    variants.append(woo_variant(v, " / ".join(filter(None, details))))
+                details = option_values(v)
+                variants.append(woo_variant(v, " / ".join(details)))
         else:
             variants.append(woo_variant(p))
         result = product(
@@ -278,22 +345,55 @@ def woocommerce(rows, origin):
     return out
 
 
+def _ucp_has_more(data, count):
+    raw = obj(data).get("pagination")
+    if raw is None:
+        return False
+    if not isinstance(raw, dict):
+        return True
+    has_next = raw.get("has_next_page") if "has_next_page" in raw else raw.get("hasNextPage")
+    if has_next is True:
+        return True
+    if has_next is not None and type(has_next) is not bool:
+        return True
+    total = raw.get("total_count") if "total_count" in raw else raw.get("totalCount")
+    if type(total) is int and total > count:
+        return True
+    if total is not None and type(total) is not int:
+        return True
+    if has_next is not False:
+        for key in ("cursor", "next_cursor", "nextCursor", "endCursor"):
+            val = raw.get(key)
+            if isinstance(val, str) and val.strip():
+                return True
+            if val is not None and not isinstance(val, str):
+                return True
+    return False
+
+
 def ucp_products(data, origin, shopify_store):
     results = []
-    for item in seq(obj(data).get("products"))[:20]:
-        p = obj(item)
-        raw_id = text(p.get("id"))
-        pid = numeric_id(raw_id, "Product") if shopify_store else raw_id
-        if not pid or not p.get("title"):
-            continue
+    rows = seq(obj(data).get("products"))
+    incomplete = len(rows) > 20 or _ucp_has_more(data, len(rows))
+    for item in rows[:20]:
+        p = catalog_record(obj(item))
+        pid = _shopify_id(p, "product_id", "Product") if shopify_store else p.get("id")
+        if not pid:
+            raise CatalogValueError("Missing UCP product ID")
+        if not _spelling(p.get("title")):
+            # Keep exact variant IDs visible, but a nameless product invalidates the page.
+            incomplete = True
         url = page_url(origin, p.get("url"))
         handle = url.rstrip("/").rsplit("/", 1)[-1] if url else None
         variants = []
-        for row in seq(p.get("variants"))[:100]:
-            v = obj(row)
+        records = seq(p.get("variants"))
+        if len(records) > 100:
+            incomplete = True
+        for row in records[:100]:
+            v = catalog_record(obj(row))
             price = obj(v.get("price"))
             currency = code(price.get("currency"))
-            vid = numeric_id(v.get("id")) if shopify_store else _spelling(v.get("id"))
+            vid = _shopify_id(v, "variant_id", "ProductVariant") if shopify_store else v.get("id")
             if vid:
                 variants.append(
                     variant(
@@ -302,16 +402,16 @@ def ucp_products(data, origin, shopify_store):
                         v.get("sku"),
                         price.get("amount") if currency else None,
                         currency,
-                        obj(v.get("availability")).get("available"),
+                        stock_flag(obj(v.get("availability")).get("available")),
                         minor=digits(currency),
                         link=shopify_store,
                     )
                 )
                 if values := option_values(v):
                     variants[-1]["option_values"] = values
-        result = product(
-            pid, handle, p.get("title"), url, variants, more=len(seq(p.get("variants"))) > 100
-        )
+            else:
+                incomplete = True
+        result = product(pid, handle, p.get("title"), url, variants, more=len(records) > 100)
         if not variants:
             low = obj(obj(p.get("price_range")).get("min"))
             c = code(low.get("currency"))
@@ -319,7 +419,7 @@ def ucp_products(data, origin, shopify_store):
                 currency=c, from_price=amount(low.get("amount"), c, minor=digits(c)) if c else None
             )
         results.append(result)
-    return results
+    return _checked_page(results, incomplete)
 
 
 def normalized(value):
@@ -389,7 +489,7 @@ def _parents(products, query):
 
 def _values(variant, raw="", parent="", *, key=_confirmation_key):
     """Use the declared fields, falling back only to delimited display values."""
-    label = str(variant.get("title") or "").strip()
+    label = catalog_scalar(variant.get("title"), "title")
     parts = [key(part) for part in re.split(r" / | · | \| ", label) if part.strip()]
     declared = [key(part) for part in option_values(variant)]
     if (

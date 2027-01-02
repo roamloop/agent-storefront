@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from . import __version__
 from .acp import VERSION
 from .bridge import project
 from .contracts import UCP, build_ucp_manifest
@@ -104,7 +105,7 @@ def generate(shop, target):
     note = {
         "preserved": "The store already declares UCP services. Keep its upstream profile and signing keys current. The included copy is a snapshot for comparison.",
         "catalog_service": (
-            "Install Agent Storefront 1.0.0 in your WSGI environment. Route only POST "
+            f"Install Agent Storefront {__version__} in your WSGI environment. Route only POST "
             "`/ucp/catalog/search` to `catalog_service:application` with the full path intact. "
             "Use a single worker with a request limit at the proxy. Test the route with "
             '`{"query":""}` and JSON content type before publishing the UCP profile. '

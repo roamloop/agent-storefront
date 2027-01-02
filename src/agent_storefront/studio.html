@@ -357,7 +357,7 @@ fieldmore:['Try your own shop','换成自己的店'],
 ownscan:['Replace the domain in agent-storefront scan https://your-store.example.com > shop.json. Open shop.json under Try a quote if it includes products.','替换为自家域名，运行 agent-storefront scan https://your-store.example.com > shop.json。若有商品，回到「试算订单」打开这份文件。'],
 savefield:['Save field data ↓','下载实测记录 ↓'],filetitle:['Take the files','带走接入文件'],
 build:['Download all · ZIP','全部下载 · ZIP'],saveone:['Save file','下载文件'],copy:['Copy','复制'],
-foot:['RoamLoop  /  Agent Storefront  1.0','漫游回路  /  Agent Storefront  1.0'],reset:['Reset workspace','重置工作区'],
+foot:['RoamLoop  /  Agent Storefront  __VERSION__','漫游回路  /  Agent Storefront  __VERSION__'],reset:['Reset workspace','重置工作区'],
 donetitle:['Test receipt','模拟收据'],save:['Download receipt · JSON','下载收据 · JSON'],
 editTitle:['Confirm this variant','确认这个规格'],editState:['Stock','库存'],editUnit:['Unit price','单价'],editISO:['Currency','币种'],
 editHelp:['Use your price list. Changes stay in this tab until you export. They apply to this variant only.','请对照自己的价目表。只更新这个规格，导出前仅在本页保留。'],
@@ -600,7 +600,14 @@ function showMatches(){
   const label=v.sku&&v.sku!==v.variant_id?v.sku+' / '+v.variant_id:(v.sku||v.variant_id);
   const price=v.currency&&v.price_cents!=null?amount(v.price_cents,v.currency):'';
   b.append(node('small',[label,stock,price].filter(Boolean).join(' · '),v.in_stock===false?'unavailable':''));
-  b.onclick=()=>{i=p;j=n;qty=1;renderCatalog();$('variant').focus({preventScroll:true})};
+  b.onclick=()=>{
+   i=p;j=n;qty=1;renderCatalog();$('variant').focus({preventScroll:true});
+   // On short phones bring the confirmed selection and total into the same view.
+   const jump=$('jump');
+   if(!$('inventory').hidden&&jump.getBoundingClientRect().bottom>innerHeight){
+    jump.scrollIntoView({block:'nearest'});
+   }
+  };
   results.append(b);
  }
  if(!results.childElementCount){
@@ -1041,13 +1048,14 @@ function csvRows(input){
 }
 function stockFlag(x){
  if(typeof x==='boolean')return x;
- const v=trimQuery(x).toLowerCase().replace(/\/+$/,'').split('/').pop();
- return ['true','yes','1','instock','in_stock'].includes(v)?true:
-  ['false','no','0','out','outofstock','soldout','discontinued','out_of_stock'].includes(v)?false:null
+ // Only exact numeric tokens became strings in the JSON reviver. Containers
+ // and unverified numbers must never reach String() or Boolean().
+ if(typeof x!=='string'||x.includes('\ufeff'))return null;
+ const v=trimQuery(x).toLowerCase();
+ return Object.hasOwn(data.flagText,v)?data.flagText[v]:null;
 }
 const clean=trimQuery;
-const idFields=['id','variant_id','product_id','sku'];
-function integerId(value,source){
+function integerToken(value,source){
  // Number alone can round a fractional token to an integer or underflow to zero.
  // Keep invalid values numeric so the record check can report their row and field.
  if(!Number.isSafeInteger(value)||!source)return value;
@@ -1057,22 +1065,37 @@ function integerId(value,source){
  if(places>0&&/[1-9]/.test((whole+fraction).slice(-places)))return value;
  return String(value);
 }
+function priceToken(source){
+ // Match Decimal's fixed-point spelling within the accepted scale. Avoid
+ // exponent expansion outside that range and never round through Number.
+ if(source==='-0')return '0';
+ if(!source||!/[eE]/.test(source))return source;
+ const [mantissa,exponent]=source.split(/[eE]/);
+ const [whole,fraction='']=mantissa.split('.');
+ const places=fraction.length-Number(exponent);
+ if(places<0||places>6||whole.startsWith('-'))return source;
+ const digits=(whole+fraction).replace(/^0+/,'').padStart(places+1,'0');
+ return places?digits.slice(0,-places)+'.'+digits.slice(-places):digits;
+}
+function catalogScalar(value,field,row){
+ if(value==null)return '';
+ if(typeof value!=='string')throw Object.assign(Error('identifier'),{row,field});
+ return trimQuery(value);
+}
 function catalogRecord(record,row){
- for(const field of idFields){
-  if(record[field]==null)continue;
-  if(typeof record[field]!=='string')throw Object.assign(Error('identifier'),{row,field});
-  record[field]=trimQuery(record[field]);
+ for(const field of data.idFields){
+  if(record[field]!=null)record[field]=catalogScalar(record[field],field,row);
  }
  return record;
 }
 function identify(rows){
  // Keep the same slug as the CLI. For a collision, append the exact UTF-8 title bytes.
- const reserved=new Set(),titles=new Map();
+ const reserved=new Set(),titles=new Map(),slugBreak=new RegExp(data.slugBreak,'gu');
  for(const r of rows){
   const p=catalogRecord(r.record,r.number);
-  r.title=clean(p.title||p.name);
+  r.title=catalogScalar(p.title,'title',r.number)||catalogScalar(p.name,'name',r.number);
   r.explicit=clean(p.product_id)||clean(p.handle);
-  r.slug=r.title.toLowerCase().replace(/[^\p{L}\p{N}_.-]+/gu,'-').replace(/^-+|-+$/g,'')||'product';
+  r.slug=r.title.replace(slugBreak,'-').toLowerCase().replace(/^-+|-+$/g,'')||'product';
   if(r.explicit)reserved.add(r.explicit);
   else{
    if(!titles.has(r.slug))titles.set(r.slug,new Set());
@@ -1088,22 +1111,35 @@ function identify(rows){
  }
  return rows;
 }
-function optionValues(v){
- const list=x=>Array.isArray(x)?x:[];
- const fields=[...list(v.option_values),v.option1,v.option2,v.option3,
-   ...list(v.selectedOptions).map(o=>o?.value),...list(v.attributes).map(o=>o?.option||o?.value)];
- return [...new Set(fields.filter(x=>typeof x==='string'||Number.isSafeInteger(x)).map(clean).filter(Boolean))];
+const supplied=v=>v!=null&&(typeof v!=='string'||trimQuery(v)!=='');
+function optionValues(v,row){
+ const invalid=field=>{throw Object.assign(Error('options'),{row,field})};
+ function list(field){
+  if(!supplied(v[field]))return [];
+  if(!Array.isArray(v[field]))invalid(field);
+  return v[field];
+ }
+ const fields=list('option_values').map(x=>supplied(x)?catalogScalar(x,'option_values',row):invalid('option_values'));
+ for(const key of ['option1','option2','option3'])fields.push(catalogScalar(v[key],key,row));
+ for(const [key,field] of [['selectedOptions','value'],['attributes','option'],['options','label']]){
+  for(const o of list(key)){
+   if(!o||typeof o!=='object'||Array.isArray(o))invalid(key);
+   const value=key==='attributes'&&!supplied(o.option)?o.value:o[field];
+   if(!supplied(value))invalid(key);
+   fields.push(catalogScalar(value,key,row));
+  }
+ }
+ return [...new Set(fields.filter(Boolean))];
 }
 function parseCatalog(src,csv){
  const prices=['price','price_cents','price_usd'];
- // Preserve the source decimals instead of a rounded Number when parsing JSON.
+ // Include array entries such as option_values[0], whose reviver key is "0".
+ // Leave unverified numbers numeric so each field can reject or defer them.
  const input=csv?csvRows(src):JSON.parse(src,(k,v,context)=>{
   if(typeof v!=='number')return v;
-  if(idFields.includes(k))return integerId(v,context?.source);
-  return prices.includes(k)?context?.source??v:v;
+  return prices.includes(k)?priceToken(context?.source)??v:integerToken(v,context?.source);
  });
  const raw=Array.isArray(input);
- const supplied=v=>v!=null&&(typeof v!=='string'||trimQuery(v)!=='');
  if(!raw&&!Array.isArray(input?.products))throw Error('catalog');
  const products=new Map(),seen=new Set(),currencies=new Map();
  const add=(p,v,row,title,pid)=>{
@@ -1117,7 +1153,7 @@ function parseCatalog(src,csv){
   const fields=prices.filter(k=>supplied(v[k]));
   if(fields.length>1)fail('price');
   const field=fields[0];
-  if(field&&!['number','string'].includes(typeof v[field]))fail('price');
+  if(field&&typeof v[field]!=='string')fail('price');
   const unit=[v.currency,p.currency,input.currency].find(supplied);
   if(unit!==undefined&&typeof unit!=='string')fail('currency',{cur:clean(unit)});
   const cur=clean(unit).toUpperCase()||(field==='price_usd'?'USD':null);
@@ -1141,8 +1177,9 @@ function parseCatalog(src,csv){
   if(flags.size>1)fail('stock');
   if(!products.has(pid))products.set(pid,{title,product_id:pid,vendor:clean(p.vendor),variants:[]});
   if(products.get(pid).title!==title)fail('product');
-  const values=optionValues(v);
-  products.get(pid).variants.push({variant_id:vid,sku,...(values.length?{option_values:values}:{}),title:clean(raw?(v.variant||v.variant_title):v.title),
+  const values=optionValues(v,row);
+  const label=raw?catalogScalar(v.variant,'variant',row)||catalogScalar(v.variant_title,'variant_title',row):catalogScalar(v.title,'title',row);
+  products.get(pid).variants.push({variant_id:vid,sku,...(values.length?{option_values:values}:{}),title:label,
    currency:cur,price_cents:price,in_stock:flags.values().next().value??null,
    requires_shipping:stockFlag(v.requires_shipping)!==false});
  };
@@ -1153,10 +1190,11 @@ function parseCatalog(src,csv){
  }else for(const [n,p] of input.products.entries()){
   if(!Array.isArray(p.variants)||!p.variants.length)throw Error('variant');
   catalogRecord(p,n+1);
+  if(p.id&&p.product_id&&p.id!==p.product_id)throw Object.assign(Error('conflictingProductIds'),{row:n+1});
   const pid=p.product_id||p.id||clean(p.handle);
   // Flat rows can extend a product. Separate nested products must stay distinct.
   if(products.has(pid))throw Object.assign(Error('duplicateProduct'),{row:n+1});
-  for(const v of p.variants)add(p,catalogRecord(v,n+1),n+1,clean(p.title),pid);
+  for(const v of p.variants)add(p,catalogRecord(v,n+1),n+1,catalogScalar(p.title,'title',n+1),pid);
  }
  if(!products.size||seen.size>5000)throw Error('catalog');
  const units=new Set(Array.from(products.values()).flatMap(p=>p.variants.map(v=>v.currency)));
@@ -1179,7 +1217,9 @@ function importProblem(err,csv){
   csv:txt('Quote the entire field and double any literal quote.','请用双引号包裹整个字段，字段内的双引号需写两次。'),
   price:txt('Use one valid price, price_usd or integer price_cents.','每行只填 price、price_usd 或整数 price_cents 中的一项。'),
   conflictingIds:txt('Conflicting variant_id and id values.','规格的 variant_id 与 id 不一致。'),
+  conflictingProductIds:txt('Conflicting product_id and id values.','商品的 product_id 与 id 不一致。'),
   identifier:txt('Use text or a safe integer for '+err.field+'.','请将 '+err.field+' 填写为文本或安全整数。'),
+  options:txt('Check the list of options in '+err.field+'.','请检查 '+err.field+' 中的规格列表。'),
   identifierLength:txt('Use up to '+data.queryLimit+' characters for the ID or SKU.','规格 ID 或 SKU 不能超过 '+data.queryLimit+' 个字符。'),
   variant:txt('Each variant needs a unique SKU or ID.','请为每个规格填写唯一的 SKU 或 ID。')
  };

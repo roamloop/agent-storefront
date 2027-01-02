@@ -107,7 +107,7 @@ class TestExamples(unittest.TestCase):
         registry = json.loads((ROOT / "server.json").read_bytes())
         package = registry["packages"][0]
         self.assertEqual(
-            {__version__, metadata["version"], registry["version"], package["version"]}, {"1.0.0"}
+            {__version__, metadata["version"], registry["version"], package["version"]}, {"1.0.1"}
         )
         self.assertEqual(package["packageArguments"][1]["default"], ORIGIN)
         self.assertFalse(metadata.get("dependencies"))

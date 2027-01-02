@@ -296,6 +296,11 @@ class LiveRuntime(ToolServer):
             print("  " + handoff["checkout_url"], file=out)
         elif result["status"] == "ok":
             print("  No automatic link. Select one confirmed, in-stock variant ID.", file=out)
+        elif result["status"] == "incomplete":
+            print(
+                "  No automatic link. The catalog is incomplete. Confirm the variant at the store.",
+                file=out,
+            )
         else:
             msg = {
                 "restricted": "This request returned a restriction. No further reads.",

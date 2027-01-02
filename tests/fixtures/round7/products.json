@@ -1,0 +1,6 @@
+{"products":[
+  {"id":41,"title":"Stand","handle":"stand","variants":[
+    {"id":70,"title":"Original","sku":"CONTROL","price":"10","currency":"USD","available":true}]},
+  {"id":42,"title":"Tea","handle":"tea","variants":[
+    {"id":80,"title":"81","sku":"SMALL","price":"10","currency":"USD","available":true},
+    {"id":81.0,"title":"Large","sku":"LARGE","price":"22","currency":"USD","available":false}]}]}

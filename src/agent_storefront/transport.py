@@ -18,6 +18,7 @@ from threading import RLock
 from urllib.parse import quote, unquote, urljoin, urlsplit
 
 from . import USER_AGENT
+from .catalog import CatalogValueError, catalog_json
 from .observations import ACCESS_RESULTS, access_result, receipt_outcome
 from .scanner import normalize_store_url
 
@@ -218,13 +219,16 @@ class Response:
     def ok(self):
         return self.status == 200 and not self.error
 
-    def json(self):
+    def json(self, *, catalog=False):
         if not self.ok or not (
             self.media.endswith(("/json", "+json", "/json-seq"))
             or self.media == "text/event-stream"
         ):
             return None
         raw = self.text
+        # Keep exact numbers in catalog data, including streamed MCP results.
+        # Discovery documents are passed through as ordinary JSON.
+        decode = catalog_json if catalog else json.loads
         if self.media == "text/event-stream":
             # A stream can carry progress events before the response to our RPC.
             for event in re.split(r"\r?\n\r?\n", raw, maxsplit=128):
@@ -234,7 +238,9 @@ class Response:
                 if not payload or payload == "[DONE]":
                     continue
                 try:
-                    value = json.loads(payload)
+                    value = decode(payload)
+                except CatalogValueError:
+                    raise
                 except (ValueError, RecursionError):
                     continue
                 if (
@@ -245,7 +251,9 @@ class Response:
                     return value
             return None
         try:
-            return json.loads(raw)
+            return decode(raw)
+        except CatalogValueError:
+            raise
         except (ValueError, RecursionError):
             return None
 

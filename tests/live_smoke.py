@@ -17,6 +17,7 @@ from evidence import public_record, store_origin
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from agent_storefront import __version__
 from agent_storefront.observations import ACCESS_RESULTS
 
 
@@ -62,7 +63,7 @@ async def exercise(options, *, fixture_server=None):
     async with stdio_client(params) as streams, ClientSession(*streams[:2]) as session:
         init = await session.initialize()
         names = [t.name for t in (await session.list_tools()).tools]
-        assert len(names) == 6 and init.server_info.version == "1.0.0"
+        assert len(names) == 6 and init.server_info.version == __version__
         proof = {
             "start_utc": start_utc,
             "mode": "synthetic HTTP fixtures"

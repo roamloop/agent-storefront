@@ -8,7 +8,7 @@ from collections import OrderedDict
 from dataclasses import dataclass
 from urllib.parse import quote, urlencode, urlsplit
 
-from .catalog import catalog_query
+from .catalog import CatalogValueError, catalog_query
 from .discovery import Discovery
 from .markup import Page, policy_kinds, snippet
 from .products import (
@@ -22,7 +22,9 @@ from .products import (
     partial_shopify,
     seq,
     shopify,
+    _ucp_has_more,
     ucp_products,
+    unconfirmed,
     woo_variant,
     woocommerce,
 )
@@ -119,10 +121,18 @@ class Shop:
                     for alias in (p["product_id"], p["handle"])
                 )
             ]
+        pending = {}
         for p in items:
             pid = p["product_id"] or p["handle"]
             if not pid:
                 continue
+            if pid in pending and p.get("incomplete"):
+                # A conflicting page withdraws the whole ID. Keep both sets of
+                # unconfirmed variants so replaying an older query cannot lose one.
+                prior = pending[pid]
+                p = {**prior, "variants": prior["variants"] + p["variants"]}
+            pending[pid] = p
+        for pid, p in pending.items():
             previous = self._known.get(pid)
             if previous and previous.latest > observed:
                 continue
@@ -217,7 +227,7 @@ class Shop:
             doc = self.http.get(label, path, body, catalog=True)
             if doc.status in (404, 405, 410) and self.http.ttl:
                 self._missing_graphql[path] = doc.received_at + self.http.ttl
-            data = obj(doc.json())
+            data = obj(doc.json(catalog=True))
             root = obj(data.get("data"))
             # HTTP 200 and hasNextPage=false do not establish field completeness.
             # Treat the entire errored page as uncertain, including missing nodes.
@@ -265,9 +275,13 @@ class Shop:
         path = "/products.json?limit=20"
         if detail and not numeric_id(detail, "Product") and re.fullmatch(r"[\w-]{1,130}", detail):
             path = "/products/" + quote(detail, safe="") + ".json"
-        data = obj(self.http.get("products_json", path, catalog=True).json())
+        doc = self.http.get("products_json", path, catalog=True)
+        data = obj(doc.json(catalog=True))
         raw = [data.get("product")] if data.get("product") else data.get("products")
         items = shopify(raw, self.origin, data.get("currency"))
+        if seq(raw) and not items:
+            # A nonempty feed with no usable identities is not an empty store.
+            raise CatalogValueError("Unidentified products")
         if items:
             self.platform, self.source, self.catalog_path = "Shopify", "shopify_products_json", path
             self._catalog_reads.add("products_json")
@@ -292,7 +306,7 @@ class Shop:
         else:
             args = {"slug": detail} if detail else {"search": query} if query else {}
             path = WOO + "?" + urlencode({**args, "per_page": 12})
-        data = self.http.get("woo", path, catalog=True).json()
+        data = self.http.get("woo", path, catalog=True).json(catalog=True)
         items = woocommerce([data] if isinstance(data, dict) else data, self.origin)
         if not items and not (data == [] and query):
             return []
@@ -313,7 +327,7 @@ class Shop:
                 + "?"
                 + urlencode({"type": "variation", "include": ",".join(ids), "per_page": len(ids)})
             )
-            rows = self.http.get("woo_variations", path, catalog=True).json()
+            rows = self.http.get("woo_variations", path, catalog=True).json(catalog=True)
             if seq(rows):
                 self._catalog_reads.add("woo_variations")
             for v in seq(rows):
@@ -331,6 +345,42 @@ class Shop:
         self._currency_hints.clear()
         if self.http.stop:
             return []
+        try:
+            items = self._fetch_catalog(query, detail, sample)
+        except CatalogValueError:
+            # No trustworthy key to scope this failure. Require fresh evidence,
+            # including for explicit links that were previously eligible.
+            self._incomplete = True
+            self._known.clear()
+            return []
+        if any(p.get("incomplete") for p in items):
+            self._incomplete = True
+            # A malformed product ID must also withdraw an earlier observation
+            # of the same handle, even when an older query is replayed.
+            known = {p["handle"]: p for p in self.recent_products(platform=self.platform)}
+            items = [
+                unconfirmed(known[p["handle"]])
+                if not p["product_id"] and p["handle"] in known
+                else p
+                for p in items
+            ]
+        if detail:
+            key = detail.removeprefix("gid://shopify/Product/")
+            items = [p for p in items if key in (p["product_id"], p["handle"])]
+        if self.http.stop:
+            # Display any observations made before a partial response, without offering a stale link.
+            for p in items:
+                for v in p["variants"]:
+                    v["checkout_link"] = False
+            return items
+        items = self._remember(items)
+        if self._incomplete:
+            return items  # Preserve each manual row instead of substituting one cached record.
+        # A recently refreshed offer may supersede an older cached query response.
+        latest = {p["product_id"] or p["handle"]: p for p in self.recent_products()}
+        return [latest.get(p["product_id"] or p["handle"], p) for p in items]
+
+    def _fetch_catalog(self, query, detail, sample):
         d = self.discovery
         d.document("ucp")
         if d.shopify:
@@ -348,7 +398,10 @@ class Shop:
                 "search_catalog", {"catalog": {"query": query, "pagination": {"limit": 6}}}
             )
         items = ucp_products(result, self.origin, d.shopify)
-        if items:
+        more_ucp = not detail and _ucp_has_more(result, len(seq(obj(result).get("products"))))
+        if more_ucp:
+            self._incomplete = True
+        if items or more_ucp:
             self._catalog_reads.add("ucp_get_product" if detail else "ucp_search_catalog")
             self.source, self.catalog_path = "ucp_mcp", "/api/ucp/mcp"
             self.platform = "Shopify" if d.shopify else "UCP"
@@ -372,20 +425,7 @@ class Shop:
                         self.catalog_path = urlsplit(
                             next(p.url for p in self.pages if p.products)
                         ).path
-        items = items or []
-        if detail:
-            key = detail.removeprefix("gid://shopify/Product/")
-            items = [p for p in items if key in (p["product_id"], p["handle"])]
-        if self.http.stop:
-            # Display any observations made before a partial response, without offering a stale link.
-            for p in items:
-                for v in p["variants"]:
-                    v["checkout_link"] = False
-            return items
-        items = self._remember(items)
-        # A recently refreshed offer may supersede an older cached query response.
-        latest = {p["product_id"] or p["handle"]: p for p in self.recent_products()}
-        return [latest.get(p["product_id"] or p["handle"], p) for p in items]
+        return items or []
 
     def search(self, query="", max_price=None, in_stock_only=False):
         # Catalog and detail caches must retain complete products. Only narrow a fresh view.

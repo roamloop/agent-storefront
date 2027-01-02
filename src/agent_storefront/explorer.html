@@ -7,6 +7,16 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about:; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>Agent Storefront · Try a sample order</title>
+<meta property="og:title" content="Agent Storefront · See which SKU your agent picks">
+<meta property="og:description" content="Try a sample order or open your own catalog. Choose an exact variant and get an itemized test receipt on your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://roamloop.github.io/storefront/">
+<meta property="og:image" content="https://roamloop.github.io/storefront/og-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SO-101 arm kit, SKU __SKU__. Two EU/UK kits with Express and 10% off total USD 518.92 on the test receipt.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
   --ink:#141921;--muted:#596274;--dim:#657083;--line:#e1e5eb;--surface:#f6f8fb;
@@ -477,7 +487,7 @@ details[open]>summary .ix{transform:rotate(180deg)}
 .slipRow span:last-child{color:#293449;font:13px var(--mono)}
 #sampleDiscount{color:var(--green)}
 #sampleTotal{display:block;border-top:1px dashed #bfc9da;padding-top:12px;margin-top:14px;font:630 24px/1.25 var(--mono);letter-spacing:-.045em}
-.compactTerms,.mobileUcp{display:none}
+.compactSku,.compactTerms,.mobileUcp{display:none}
 #observations{border-top:1px solid var(--line);scroll-margin-top:10px;padding-top:24px}
 .overview{gap:16px}
 .studyTitle{gap:14px;flex-wrap:wrap}
@@ -544,7 +554,7 @@ details[open]>summary .ix{transform:rotate(180deg)}
 @media(max-width:715px){
  .repo .ix{display:none}
  .aux .methods{display:none}
- .artLabel small{display:none}
+ .artLabel small{letter-spacing:-.04em}
 }
 @media(max-width:650px){
  .top .wrap{gap:0}
@@ -566,6 +576,7 @@ details[open]>summary .ix{transform:rotate(180deg)}
  .samplePrint figcaption{background:none;box-shadow:none;border:0;padding:0 0 0 7px}
  .samplePrint figcaption:after,.artLabel,.slipRow,.slipHead .ix{display:none}
  .slipHead{margin:0;border:0;padding:0;font-size:13px;color:#465675;letter-spacing:0;font-weight:560}
+ .compactSku{display:block;color:#1e304c;font:600 13px/1.5 var(--mono);letter-spacing:-.02em}
  #scopeNote i{display:none}#scopeNote span{display:block}
  .compactTerms{display:block;font-size:14px;color:#263852;letter-spacing:-.02em}
  #sampleTotal{font-size:21px;border:0;margin:4px 0 0;padding:0}
@@ -672,10 +683,11 @@ details[open]>summary .ix{transform:rotate(180deg)}
     <figure class="samplePrint">
       <div class="sampleArt">
         <div id="heroArm" aria-hidden="true"></div>
-        <div class="artLabel"><span data-t="kit"></span><small>KRS-SO101-12V-EU</small></div>
+        <div class="artLabel"><span data-t="kit"></span><small>__SKU__</small></div>
       </div>
       <figcaption>
         <div class="slipHead"><span data-t="testReceipt"></span><i data-i="receipt"></i></div>
+        <small class="compactSku">__SKU__</small>
         <div class="slipRow"><span data-t="lineProduct"></span><span id="sampleItems"></span></div>
         <div class="slipRow"><span data-t="lineDelivery"></span><span id="sampleShipping"></span></div>
         <div class="slipRow"><span>AGENT10</span><span id="sampleDiscount"></span></div>
@@ -907,7 +919,7 @@ const words = {
   reading:['HTTP statuses reflect a single UTC snapshot of rate-limited, read-only requests to public endpoints. User-Agent: AgentStorefront/1.0. No checkout or payment actions were performed.','HTTP 状态仅反映本次 UTC 快照中的公开端点响应。观测限速、只读，使用 User-Agent: AgentStorefront/1.0。未执行任何结账或付款操作。'],
   corrections:['Corrections & opt-out','更正与退出'],
   request:['Merchants may request a re-check, a correction or removal from this snapshot.','商家可申请复核、更正或从本次快照中移除记录。'],
-  build:['v1.0 · Your store','v1.0 · 我的店铺'],ownHeading:['Prepare commands','准备店铺命令'],
+  build:['v__VERSION__ · Your store','v__VERSION__ · 我的店铺'],ownHeading:['Prepare commands','准备店铺命令'],
   ownIntro:['Use a store you run or have permission to connect. This page works offline.','仅用于自营或获授权的店铺。此页面在本地生成命令，不会访问店铺。'],
   address:['Store URL','店铺网址'],generate:['Create commands','生成命令'],
   ownHelp:['Use HTTPS. Query parameters and fragments are removed.','请使用 HTTPS 网址。查询参数和片段会自动移除。'],

@@ -50,6 +50,7 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
 .skuRow .terms .yes{color:#087653}
 .skuRow .terms .limited{color:#925918}
 @media(max-width:650px){
+ #jump{scroll-margin-bottom:12px}
  #inventory{padding:0 5px 5px}
  .inventoryHead{min-height:49px;padding:3px 0 3px 8px;gap:3px}
  #inventoryTitle{font-size:16px}
@@ -60,6 +61,12 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
  .skuRow .terms strong{font-size:13px}
  .skuRow .identity span,.skuRow .terms span{font-size:12.5px}
  .skuRow .marker{height:14px;width:14px}
+}
+/* Keep the SKU search and quote visible together on short phones. */
+@media(max-width:365px) and (max-height:500px){
+ #inventoryRows .skuRow{min-height:50px;padding-block:4px}
+ #inventory:not([hidden])+.choices{margin-top:8px}
+ #inventory:not([hidden])+.choices #jump{scroll-margin-bottom:6px}
 }
 
 /* Compare actual demo variants without overwriting an imported catalog. */

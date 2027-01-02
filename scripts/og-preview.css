@@ -1,0 +1,38 @@
+/* Social card. Keep the Explorer's own mark, product drawing, SKU and quote. */
+body {
+  background: #eef4ff radial-gradient(#bdcdeb 1.2px, transparent 1.3px) 0 0 / 24px 24px;
+}
+body > :not(.top, #index), .top .wrap > :not(.logo),
+#index > :not(.hero), .promise {display:none!important}
+#index, .hero, .samplePrint, .top, .top .wrap {
+  display:contents;
+}
+.logo {
+  position:absolute; left:42px; top:44px; width:562px; gap:15px; justify-content:center;
+  letter-spacing:-.044em; font-size:50px; font-weight:680;
+}
+.logo svg {width:61px;height:61px}
+.sampleArt {position:absolute; left:42px; top:132px; width:562px}
+#heroArm {margin:0; width:100%; z-index:0}
+.artLabel {margin-top:9px; font-size:34px; line-height:1.15; letter-spacing:-.035em}
+.artLabel small {margin-top:11px; font:500 27px/1.2 var(--mono); color:#354568; letter-spacing:-.02em}
+.artLabel small::before {content:"SKU "; color:#596a8a}
+.samplePrint figcaption {
+  position:absolute; right:63px; top:46px; width:490px;
+  padding:41px 43px 43px; background:white; border:1px solid #d7e0f1;
+  border-radius:16px 16px 3px 3px;
+  box-shadow:0 16px 36px #18377415,0 4px 12px #142c580a;
+}
+.samplePrint figcaption::after {height:14px;background-size:24px 12px}
+.slipHead {
+  font-size:39px; font-weight:650; letter-spacing:-.035em; line-height:1.3;
+  padding-bottom:22px; margin-bottom:26px; border-bottom:2px solid #dde4ef;
+}
+.slipHead .ix {width:43px; height:43px; stroke-width:1.8}
+.slipRow {font-size:27px; line-height:1.6; margin:12px 0; color:#39455a; letter-spacing:-.016em}
+.slipRow span:last-child {font-size:28px; letter-spacing:-.03em; color:#182338}
+#sampleDiscount {color:#087653}
+#sampleTotal {
+  margin-top:30px; border-top:2px dashed #bac7dc;
+  padding-top:30px; font-size:61px; line-height:1.2; letter-spacing:-.06em;
+}
